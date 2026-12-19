@@ -1,17 +1,9 @@
 """Dedup guarantee: a second collection run adds new data, never duplicates.
 
-Uses a throwaway SQLite file, pointed at via DATABASE_URL before app imports.
+The throwaway SQLite DB is configured in conftest.py before app imports.
 """
 
 from __future__ import annotations
-
-import os
-import tempfile
-
-_tmp = tempfile.NamedTemporaryFile(suffix=".db", delete=False)
-_tmp.close()
-os.environ["DATABASE_URL"] = f"sqlite:///{_tmp.name}"
-os.environ["ENABLE_LIVE_SOURCES"] = "false"  # seed collector only -> deterministic
 
 from sqlalchemy import func, select  # noqa: E402
 

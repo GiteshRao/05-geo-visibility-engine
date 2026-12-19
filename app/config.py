@@ -19,7 +19,12 @@ class Settings(BaseSettings):
     openai_model_sov_secondary: str = "gpt-4o"
     openai_model_label: str = "gpt-4o-mini"
     openai_model_content: str = "gpt-4o-mini"
+    openai_enable_web_search: bool = True  # use Responses API + web search for citations
     embedding_model: str = "text-embedding-3-small"
+
+    # Question-grouping thresholds: min cosine similarity to join a cluster.
+    group_dense_threshold: float = 0.78  # OpenAI embeddings (dense)
+    group_sparse_threshold: float = 0.28  # TF-IDF lexical fallback (sparse)
 
     # Reddit OAuth (reserved until the access request is approved)
     reddit_client_id: str = ""

@@ -1,22 +1,36 @@
-"""FastAPI application: REST API + dashboard entrypoint."""
+"""FastAPI application: REST API + dashboard + weekly scheduler."""
 
 from __future__ import annotations
 
+import logging
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
-from fastapi.responses import HTMLResponse
+from fastapi import Depends, FastAPI, Header, HTTPException
+from sqlalchemy.orm import Session
 
 from app.config import get_settings
-from app.db import init_db
+from app.dashboard import router as dashboard_router
+from app.db import get_db, init_db
+from app.pipeline.run_all import run_full_pipeline
+from app.scheduler import start_scheduler
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 settings = get_settings()
+_scheduler = None
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    global _scheduler
     init_db()
-    yield
+    _scheduler = start_scheduler()
+    try:
+        yield
+    finally:
+        if _scheduler is not None:
+            _scheduler.shutdown(wait=False)
 
 
 app = FastAPI(
@@ -25,6 +39,7 @@ app = FastAPI(
     version="0.1.0",
     lifespan=lifespan,
 )
+app.include_router(dashboard_router)
 
 
 @app.get("/health", tags=["ops"])
@@ -34,16 +49,16 @@ def health() -> dict:
         "openai_configured": settings.has_openai,
         "reddit_oauth_configured": settings.has_reddit_oauth,
         "live_sources": settings.enable_live_sources,
+        "scheduler": _scheduler is not None,
     }
 
 
-@app.get("/", response_class=HTMLResponse, include_in_schema=False)
-def index() -> str:
-    return (
-        "<!doctype html><html><head><meta charset='utf-8'>"
-        "<title>GEO Visibility Engine</title></head><body>"
-        "<h1>GEO Visibility Engine</h1>"
-        "<p>Scaffold is live. Dashboard lands in a later phase.</p>"
-        "<p><a href='/docs'>API docs</a> | <a href='/health'>health</a></p>"
-        "</body></html>"
-    )
+@app.post("/run", tags=["ops"])
+def trigger_run(
+    x_api_key: str | None = Header(default=None),
+    db: Session = Depends(get_db),
+) -> dict:
+    """Run the full pipeline now (same work the weekly job does)."""
+    if settings.service_api_key and x_api_key != settings.service_api_key:
+        raise HTTPException(status_code=401, detail="invalid service api key")
+    return run_full_pipeline(db)

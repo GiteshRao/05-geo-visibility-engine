@@ -39,6 +39,7 @@ class Settings(BaseSettings):
     # Scheduling
     run_hour_utc: int = 2
     run_day_of_week: str = "mon"
+    run_on_startup: bool = True  # one-shot run on boot when the database is empty
 
     # Optional shared secret for the manual trigger endpoint
     service_api_key: str = ""

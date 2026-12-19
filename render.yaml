@@ -13,5 +13,9 @@ services:
         sync: false
       - key: ENABLE_LIVE_SOURCES
         value: "true"
+      - key: RUN_ON_STARTUP
+        value: "true"
+      - key: SERVICE_API_KEY
+        sync: false
       - key: PYTHON_VERSION
         value: "3.12.7"

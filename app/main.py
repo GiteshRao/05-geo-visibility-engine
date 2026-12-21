@@ -57,6 +57,7 @@ def health() -> dict:
     from app.monitor import last_weekly
     return {
         "archive": weekly.archive_state,
+        "weekly_revision": 2,
         "weekly": last_weekly(),
         "status": "ok",
         "openai_configured": settings.has_openai,
@@ -70,12 +71,16 @@ def health() -> dict:
 _jobs = {}
 
 
-def _background_run(job, scheduled=False):
+def _background_run(job, scheduled=False, resume=False):
     from app import monitor
     from app.db import SessionLocal
     try:
         with SessionLocal() as db:
-            result = run_full_pipeline(db, lambda stage: job.update(stage=stage))
+            if resume:
+                job.update(stage="Retrying missing answers")
+                result = weekly.resume(db)
+            else:
+                result = run_full_pipeline(db, lambda stage: job.update(stage=stage))
             monitor.record(db, result, scheduled=scheduled)
             sov = result["sov"]
             rows = list(sov["results"].values())
@@ -137,14 +142,17 @@ def weekly_start(tasks: BackgroundTasks, x_workflow_token: str | None = Header(N
         raise HTTPException(503, "Archive unavailable")
     if not pipeline_lock.acquire(blocking=False):
         raise HTTPException(409, "Pipeline busy")
-    if (last_weekly() or {}).get("day") == date.today().isoformat():
+    last = last_weekly() or {}
+    same_day = last.get("day") == date.today().isoformat()
+    resume = same_day and last.get("status") == "partial" and last.get("fresh",0) > 0
+    if same_day and not resume:
         pipeline_lock.release()
         return {"status":"already measured"}
     job_id = uuid4().hex
     if len(_jobs) >= 16:
         _jobs.pop(next(iter(_jobs)))
     job = _jobs[job_id] = dict(status="running", stage="Starting")
-    tasks.add_task(_background_run, job, True)
+    tasks.add_task(_background_run, job, True, resume)
     return {"id":job_id}
 
 

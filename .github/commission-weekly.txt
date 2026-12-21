@@ -1,1 +1,2 @@
 Initial production verification of the weekly collector.
+Verify scoped topic filtering and same-day partial measurement recovery.

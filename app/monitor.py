@@ -143,7 +143,10 @@ def record(db, result, scheduled=False):
             warn(delivery)
     weekly = states.get(day, {}).get("weekly")
     if scheduled:
-        if not result.get("collect", {}).get("fetched"):
+        if result.get("resume"):
+            warnings.extend(a for a in states[day]["warnings"]
+                            if not any(a["text"].startswith(model+" returned ") for model in sov.get("results", {})))
+        elif not result.get("collect", {}).get("fetched"):
             warn("No signals fetched. Check the provider before relying on this run.")
         counts = sov.get("results", {})
         weekly = {"status": "failed", "fresh": 0}
@@ -152,6 +155,9 @@ def record(db, result, scheduled=False):
             complete = fresh == len(counts) * sov["questions"] and not warnings
             weekly = {"status": "complete" if complete else "partial", "fresh": fresh,
                       "added": result.get("collect",{}).get("new",0)}
+            if result.get("resume"):
+                weekly["recovered"] = fresh - result["resume"]["fresh"]
+                weekly["excluded"] = result["resume"].get("excluded",0)
     states[day] = dict(delivery=delivery, warnings=warnings, weekly=weekly)
     root = exports.OUTPUT_DIR
     root.mkdir(parents=True, exist_ok=True)

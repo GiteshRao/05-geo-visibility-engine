@@ -35,3 +35,10 @@ def test_forum_intents():
 
     assert forum_intent("Post partum hair loss??") == forum_intent("Hair fall after pregnancy?")
     assert forum_intent("How to dilute minoxidil liquid, no foam?") is None
+
+
+def test_haircare_scope():
+    assert not tavily.relevant("What actually works for age spots: serums, peels, lasers or cryotherapy?")
+    assert not tavily.relevant("Scalp psoriasis shampoo v nice hair: is there a solution?")
+    assert not tavily.relevant("What serum helps with fine lines?")
+    assert tavily.relevant("Which serum helps with thinning hair in India?")

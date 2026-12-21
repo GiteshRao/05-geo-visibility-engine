@@ -2,7 +2,6 @@
 import json
 import logging
 import os
-from datetime import date
 from functools import lru_cache
 
 import httpx
@@ -65,7 +64,21 @@ def restore(db):
                 if payload["version"] != 1 or not payload["data"]["ai_answers"]:
                     raise ValueError("Invalid archive")
                 history = payload["history"]
-                if restore_empty(db, payload["data"]):
+                data = payload["data"]
+                from app.collectors.tavily import relevant
+                excluded = {r["id"] for r in data["signals"]
+                            if r["source"] == "tavily" and not relevant(r["title"])}
+                if excluded:
+                    data["signals"] = [r for r in data["signals"] if r["id"] not in excluded]
+                    data["signal_group_map"] = []
+                    data["question_groups"] = []
+                if restore_empty(db, data):
+                    if excluded:
+                        from app.pipeline.grouping import build_groups
+                        build_groups(db)
+                        last = history[max(history)].get("weekly") if history else None
+                        if last:
+                            last["excluded"] = len(excluded)
                     exports.OUTPUT_DIR.mkdir(exist_ok=True, parents=True)
                     (exports.OUTPUT_DIR/"monitor.json").write_text(json.dumps(history),encoding="utf8")
                 archive_state = "restored"
@@ -75,3 +88,20 @@ def restore(db):
             LOG.exception("Weekly archive unavailable. Keeping bundled assessment read-only for scheduling")
             archive_state = "unavailable"
     restore_empty(db)
+
+
+def resume(db):
+    """Keep the original collection and only request missing answers in this batch."""
+    from sqlalchemy import select
+    from app.models import PipelineRun
+    from app.pipeline.sov import run_sov
+    previous = monitor.last_weekly()
+    day = previous["day"]
+    start = db.scalar(select(PipelineRun.started_at).where(
+        PipelineRun.kind=="sov", PipelineRun.run_date==day
+    ).order_by(PipelineRun.id.desc()).limit(1))
+    if start is None:
+        raise ValueError("Cannot identify original batch")
+    sov = run_sov(db, run_date=day, resume_since=start)
+    return dict(run_date=day, sov=sov, resume=previous, websites={},
+                collect={"new":previous.get("added",0)})

@@ -21,7 +21,7 @@ def export_public(db):
                AiAnswer: AiAnswer.run_id.in_(real_runs),
                ShareOfVoice: ShareOfVoice.model != "offline-stub",
                PipelineRun: PipelineRun.id == select(PipelineRun.id).order_by(
-                   PipelineRun.started_at.desc()).limit(1).scalar_subquery()}
+                   PipelineRun.started_at.desc(), PipelineRun.id.desc()).limit(1).scalar_subquery()}
     data = {}
     for model in TABLES:
         cols = [c for c in model.__table__.columns if c.name not in EXCLUDED]

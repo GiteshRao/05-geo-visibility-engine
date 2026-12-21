@@ -77,6 +77,10 @@ MEDICAL_EXCLUDE = re.compile(
 def relevant(title):
     if re.match(r"(home )?remedies for (baldness/)?hair loss$", title, re.I):
         return True
+    if not re.search(r"hair|scalp|dandruff|shampoo|alopecia|bald|seasonal shed|hard water|thinning",title,re.I):
+        return False
+    if re.search(r"\b(psoriasis|eczema|cryotherapy|chemotherapy|transplant|age spots?|hair removal|laser)\b",title,re.I):
+        return False
     if MEDICAL_EXCLUDE.search(title):
         return False
     if re.search(r"lash|eyebrow|beard|weight loss injections and regretted", title, re.I):

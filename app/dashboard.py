@@ -38,7 +38,7 @@ templates = Jinja2Templates(directory=str(Path(__file__).parent / "templates"))
 
 def _summary(db: Session) -> dict:
     last_run = db.scalar(
-        select(PipelineRun).order_by(PipelineRun.started_at.desc()).limit(1)
+        select(PipelineRun).order_by(PipelineRun.started_at.desc(), PipelineRun.id.desc()).limit(1)
     )
     return {
         "signals": db.scalar(select(func.count()).select_from(SignalGroupMap)) or 0,

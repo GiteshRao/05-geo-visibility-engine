@@ -34,7 +34,7 @@ def run():
     for _ in range(30):
         try:
             health = request(SITE+"/health")
-            if health.get("archive") in ("initial","restored"):
+            if health.get("weekly_revision")==2 and health.get("archive") in ("initial","restored"):
                 break
         except OSError:
             pass

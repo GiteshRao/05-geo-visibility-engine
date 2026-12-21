@@ -1,18 +1,21 @@
 # Pilgrim GEO / AEO Visibility Engine
 
+**[Open the live dashboard](https://pilgrim-geo-visibility-veq6.onrender.com/)** · No login required for review. The free server may take a minute to wake.
+
 A weekly dashboard for Pilgrim's brand team. It groups shopper questions about hair fall and hair growth, recommends content to review and measures which brands appear in AI answers for shoppers in India.
 
 [Executive PDF](output/Pilgrim-GEO-Assessment.pdf) | [Three-minute demo](ASSESSMENT.md) | [Question groups](output/questions.csv) | [Brand measurements](output/share_of_voice.csv) | [Content drafts](output/content/)
 
 ## Explore the assessment without API keys
 
-Choose **Code > Download ZIP** on GitHub and extract the archive. Open [output/dashboard.html](output/dashboard.html) in a browser and select **Executive report**. Keep the PDF in the same folder. GitHub's file viewer displays the HTML source.
+Start with **Executive report** for the decision, then open **Evaluation & Reliability** for the evidence. The hosted dashboard can advance beyond the submitted snapshot.
+
+For offline review, choose **Code > Download ZIP** on GitHub and extract the archive. Open [output/dashboard.html](output/dashboard.html) in a browser and select **Executive report**. Keep the PDF in the same folder. GitHub's file viewer displays the HTML source.
 
 1. **AI answers** compares Gemini and Groq responses to the same buyer question.
-2. **Forum insights** links 30 question groups to 42 distinct discussions across four domains. Ten groups have multiple mentions. The remaining 20 are individual observations.
+2. **Forum insights** links 30 question groups to 45 distinct discussions across four domains. Eleven groups have multiple mentions and 19 are individual observations. Thirteen groups include a 2026 opening post.
 3. **Action center** ranks topics using discussion frequency, recency, Indian search suggestions and competitor mentions. **Content studio** includes three drafts with source links.
 4. **Monitoring** compares identical model and question pairs across measurement dates.
-
 5. **Evaluation & Reliability** shows coverage, matched answer changes, India search references and blind review. Run `python -m scripts.evaluate` to rebuild [the evaluation report](EVALUATION.md). Reviews stay in browser storage. Export labels before switching devices.
 
 Filters and CSV exports work offline. New measurements, draft generation and server-side saves require the live application.
@@ -78,33 +81,29 @@ flowchart LR
   D --> I
   J[Separate assisted citation and ranking runs] --> I
   I --> K[CSV, Markdown, PDF and HTML]
+  L[GitHub Actions] --> M[Render weekly run]
+  M --> N[Public checkpoint branch]
+  N -->|Restore on cold start| H
 ```
 
 FastAPI serves the dashboard. SQLAlchemy stores signals, groups and benchmark history. SQLite is the local default. APScheduler runs the weekly pipeline in one server process. Auxiliary sources, rankings and reports use the output directory.
 
 ### Measurement rules
 
-- Normalize and hash incoming discussions before inserting. Recompute similarity groups and rank by frequency, then opportunity score. Unknown dates are left blank.
-- Ask the same questions without naming Pilgrim. Count brand aliases in each answer and returned URLs once per brand. Divide by successful answers and show each model separately. A failed request is missing evidence.
+- Normalize and hash incoming discussions before inserting. Exclude medication and dosage topics from the editorial sample. Rank groups by thread count, breaking ties with recency and commercial relevance. Groups with an opening post in the past year get a freshness boost. Unknown dates are left blank.
+- Ask the same questions without naming Pilgrim. Count brand aliases in each answer and returned URLs once per brand. Divide by successful answers and show each model separately. A failed request gets one additional pass. The service retains any earlier answer from the same date and flags it in Monitoring.
 - Repeating a model on the same date replaces its measurement. A new date adds history. Compare only matching question and model pairs. Provider output can change even at low temperature.
 - Run `uv run python -m scripts.dashboard_snapshot` to refresh the saved dashboard and PDF after a live run. Run `uv run python -m scripts.assessment_check` to validate the submission. With Node installed, `node tests/action_center.cjs` exercises the offline dashboard logic.
 
-### Deployment
+### Hosting and recovery
 
-[Deploy the full application to Render](https://dashboard.render.com/blueprint/new?repo=https://github.com/GiteshRao/05-geo-visibility-engine)
+The assessment runs as one Render service. Public reads require no credentials. The owner can enter the service key in Content Studio for manual actions. Reviewers can rerun locally using their own provider keys. Never send a production key with the submission.
 
-The free Blueprint sets RESTORE_ASSESSMENT=true and creates a service key. On an empty SQLite database it loads the assessment once. The snapshot excludes raw post bodies, author fields, private Studio drafts and credentials. The live dashboard serves the PDF and all recorded measurements on the same domain.
+Render's free filesystem is temporary. GitHub Actions starts the hosted weekly measurement at 02:00 UTC on Mondays (07:30 IST) using a short-lived workflow identity. The restricted endpoint checks the repository, workflow and main branch. The workflow saves public question groups, answers, brand counts, assessment drafts and run history to `weekly.json` on `codex/weekly-data`. The service loads the checkpoint into an empty database on restart, with the submitted snapshot as fallback. Private Studio edits and unsaved manual runs remain temporary. Check the Actions run and archive commit to verify a backup.
 
-Set Tavily, Gemini and Groq keys in Render. Add SERPAPI_API_KEY and FIRECRAWL_API_KEY for fresh search suggestions and date enrichment. The owner enters the generated SERVICE_API_KEY in Content Studio to run generation or the pipeline. Never share credentials with reviewers.
+To retry an incomplete same-day batch, dispatch the weekly workflow on main. It reuses successful answers from the current batch and requests only missing or stale answers. A completed same-day batch is skipped.
 
-Free services sleep after inactivity and the filesystem is temporary. Edits can disappear on restart or redeployment, and sleeping workers can miss scheduled runs. Keep the local collector as the durable source for this demo.
-
-
-For Railway Websites, run `./scripts/railway_site.ps1` in PowerShell to validate and stage the two-file website locally. Use `./scripts/railway_site.ps1 -Publish` to sign in and publish it publicly. Use `-Refresh -Publish` on the collector machine to publish new measurements later. Requires Node, npm and the project virtual environment. Only the dashboard and companion PDF are deployed. Anyone with the link can access all embedded answer data. The public site has no runtime API or background jobs. Keep the collector running separately.
-
-The review archive contains a read-only site with an index page and companion PDF. For a live server, use a single always-on worker, durable database and persistent output volume. Configure the secrets privately and restrict write endpoints before granting access. The Render blueprint is a starting configuration. A sleeping instance can miss scheduled jobs. Confirm /health and a second dated measurement before claiming unattended production operation.
-
-
+Local installations use APScheduler. The hosted workflow is tied to this repository and Render service, so a fork cannot trigger the production collector.
 
 ### Citation tracking
 
@@ -135,7 +134,3 @@ Set ADVANCED_BATCH_SIZE to repeat the first N questions in pipeline runs. Zero d
 Open `/#executive` for the latest decision brief. The live PDF endpoint `/api/assessment.pdf` reads saved measurements without calling a provider. The pipeline and `python -m scripts.dashboard_snapshot` also write `output/Pilgrim-GEO-Assessment.pdf`. Keep the PDF beside dashboard.html when sharing offline.
 
 Use the fixed haircare series for trend comparisons. Assisted citations and first-pass product rankings are secondary diagnostics. Their dates, model coverage and question sets can differ. Branded questions explicitly prompt Pilgrim. Review partial samples and linked sources before drawing conclusions.
-
-## Weekly verification
-
-GitHub Actions requests the Render health endpoint on Mondays at 01:52 UTC and checks for a scheduled result after 02:00 UTC. It reports missing or partial measurements without using a provider key. A delayed workflow or a Render restart can still interrupt collection. Manual workflow dispatch checks connectivity only.

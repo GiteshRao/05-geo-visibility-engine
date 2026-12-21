@@ -52,7 +52,7 @@ def seed_pool_questions(db: Session) -> int:
     return added
 
 
-def run_sov(db: Session, run_date: str | None = None, models: list[str] | None = None) -> dict:
+def run_sov(db: Session, run_date: str | None = None, models: list[str] | None = None, *, resume_since=None) -> dict:
     run_date = run_date or date.today().isoformat()
     seed_pool_questions(db)
     questions = list(
@@ -61,6 +61,8 @@ def run_sov(db: Session, run_date: str | None = None, models: list[str] | None =
     models = models or default_models()
 
     pipeline = PipelineRun(kind="sov", run_date=run_date)
+    if resume_since is not None:
+        pipeline.started_at = resume_since
     db.add(pipeline)
     db.commit()
 
@@ -80,6 +82,11 @@ def run_sov(db: Session, run_date: str | None = None, models: list[str] | None =
         )}
         # Keep the published rows intact while waiting for remote providers.
         fresh = {}
+        if resume_since is not None:
+            fresh = {q: AnswerResult(text=r.answer_text, citations=r.citations or [])
+                     for q, r in previous.items() if q in questions and r.answer_text.strip()
+                     and r.created_at.replace(tzinfo=None) >= resume_since.replace(tzinfo=None)}
+        reused = set(fresh)
         for attempt in range(2):
             missing = [q for q in questions if q not in fresh]
             if not missing:
@@ -119,7 +126,8 @@ def run_sov(db: Session, run_date: str | None = None, models: list[str] | None =
                     db.add(row)
                 row.answer_text = result.text
                 row.citations = result.citations
-                row.created_at = utcnow()
+                if question not in reused:
+                    row.created_at = utcnow()
             answered += 1
             haystack = result.text + " " + " ".join(result.citations)
             brands = detect_brands(haystack)

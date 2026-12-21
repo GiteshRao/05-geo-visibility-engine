@@ -80,3 +80,42 @@ def test_weekly_round_trip(monkeypatch):
         assert weekly.archive_state == "restored"
         assert monitor.last_weekly()["fresh"] == 50
         assert snapshot(db)["answers"] == original["answers"]
+
+
+def test_weekly_identity_restricted_to_this_workflow(monkeypatch):
+    from types import SimpleNamespace
+    import pytest
+    from fastapi import HTTPException
+    from app import weekly
+    monkeypatch.setattr(weekly, "hosted", lambda: True)
+    monkeypatch.setattr(weekly, "signing_keys", lambda: SimpleNamespace(
+        get_signing_key_from_jwt=lambda token: SimpleNamespace(key="fixture")))
+    claims = dict(repository=weekly.REPO, repository_id="1505187349",
+                  workflow_ref=weekly.WORKFLOW, ref=weekly.REF, event_name="schedule")
+    def decoded(*args, **kwargs):
+        assert kwargs["audience"] == weekly.AUD and kwargs["issuer"] == weekly.ISSUER
+        assert kwargs["algorithms"] == ["RS256"]
+        return claims
+    monkeypatch.setattr(weekly.jwt, "decode", decoded)
+    weekly.authorize("test")
+    for key in list(claims):
+        with monkeypatch.context() as patch:
+            patch.setitem(claims,key,"untrusted")
+            with pytest.raises(HTTPException) as exc:
+                weekly.authorize("test")
+            assert exc.value.status_code == 403
+
+
+def test_archive_missing_does_not_erase_submission(monkeypatch):
+    from app import weekly
+    import httpx
+    from app.dashboard import snapshot
+    monkeypatch.setattr(weekly, "hosted", lambda: True)
+    monkeypatch.setattr(weekly, "archive_state", "initial")
+    def fail(*args, **kw):
+        raise httpx.ReadTimeout("offline")
+    monkeypatch.setattr(weekly.httpx, "get", fail)
+    with SessionLocal() as db:
+        weekly.restore(db)
+        assert weekly.archive_state == "unavailable"
+        assert len(snapshot(db)["answers"]) == 100

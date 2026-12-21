@@ -95,3 +95,25 @@ def test_retry_only_missing_and_keep_previous(monkeypatch):
         assert sum(calls.values()) == result["questions"] + 2
         assert first.answer_text == previous
         assert all(s.total_questions == result["questions"] for s in db.scalars(select(ShareOfVoice)))
+
+
+def test_resume_only_requests_stale_answers(monkeypatch):
+    from app.llm.registry import OfflineStubAdapter
+    from app.models import PipelineRun
+    from datetime import timedelta
+    calls = []
+    with SessionLocal() as db:
+        run_sov(db, models=[MODEL])
+        start = db.scalar(select(PipelineRun.started_at).where(PipelineRun.kind=="sov"))
+        first = db.scalar(select(AiAnswer))
+        first.created_at = start - timedelta(hours=1)
+        db.commit()
+        expected = first.question
+        fn = OfflineStubAdapter.answer
+        def trace(self, q):
+            calls.append(q)
+            return fn(self,q)
+        monkeypatch.setattr(OfflineStubAdapter,"answer",trace)
+        result = run_sov(db, models=[MODEL], resume_since=start)
+        assert calls == [expected]
+        assert result["results"][MODEL]["fresh"] == 25

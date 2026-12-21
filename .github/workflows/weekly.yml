@@ -1,0 +1,41 @@
+name: Verify weekly Render collection
+on:
+  schedule:
+    - cron: '52 1 * * 1'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  weekly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    steps:
+      - name: Wake the service and check the scheduled measurement
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          from datetime import datetime, timezone
+          import json, os, time, urllib.request
+          url = 'https://pilgrim-geo-visibility-veq6.onrender.com/health'
+          today = datetime.now(timezone.utc).date().isoformat()
+          for check in range(26):
+              try:
+                  with urllib.request.urlopen(url, timeout=80) as response:
+                      data = json.load(response)
+              except (OSError, ValueError):
+                  time.sleep(30)
+                  continue
+              if not data.get('scheduler'):
+                  raise SystemExit('Scheduler offline')
+              run = data.get('weekly') or {}
+              print('Scheduled measurement', run, flush=True)
+              if os.environ['EVENT'] == 'workflow_dispatch':
+                  break
+              if run.get('day') == today:
+                  if run.get('status') != 'complete':
+                      raise SystemExit('Check coverage in Monitoring')
+                  break
+              time.sleep(55)
+          else:
+              raise SystemExit('No weekly completion recorded. Check Render logs.')
+          PY

@@ -73,6 +73,8 @@ def looks_like_question(text: str) -> bool:
     cleaned = normalize_text(text)
     if not cleaned:
         return False
+    if cleaned.startswith(("home remedies for ", "remedies for ")) or "please suggest" in cleaned:
+        return True
     if "?" in cleaned:
         return True
     first = cleaned.split(" ", 1)[0]

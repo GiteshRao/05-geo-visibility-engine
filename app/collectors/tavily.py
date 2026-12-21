@@ -9,6 +9,8 @@ from app.collectors.base import RawSignal
 from app.config import get_settings
 
 FORUMS = {
+    "parenting.firstcry.com": "/qna/q/",
+    "indusladies.com": "/community/threads/",
     "hairlosstalk.com": "/interact/threads/",
     "hairrestorationnetwork.com": "/topic/",
     "mumsnet.com": "/talk/",
@@ -64,9 +66,11 @@ QUERIES = (
 
 
 def relevant(title):
+    if re.match(r"(home )?remedies for (baldness/)?hair loss\b", title, re.I):
+        return True
     if re.search(r"lash|eyebrow|beard|weight loss injections and regretted", title, re.I):
         return False
-    return ("?" in title or "help" in title.lower()) and bool(re.search(
+    return ("?" in title or "help" in title.lower() or "please suggest" in title.lower()) and bool(re.search(
         r"loss|fall|thinn|shed|grow|regrow|scalp|dandruff|minoxidil|biotin|hairline|"
         r"hard water|nizoral|ketoconazole|hair do you lose|rosemary|bald|alopecia", title, re.I
     ))
@@ -79,6 +83,9 @@ def parse_result(item, query):
     if parts.scheme != "https" or host not in FORUMS or not parts.path.startswith(FORUMS[host]):
         return None
     title = re.split(r" \| | - (?:Mumsnet|HairLossTalk|Hair Restoration|DesiDime)", item.get("title") or "", flags=re.I)[0].strip()
+    title = title.split(" – FirstCry Parenting")[0].strip()
+    if host == "parenting.firstcry.com" and re.search(r"baby|child|daughter|son\b|infant", title, re.I):
+        return None
     if not relevant(title):
         return None
     posted = None

@@ -12,9 +12,9 @@ Search for “Which serum is best for hair growth?” and read the two answers t
 
 ### 0:35–1:15 · Which questions deserve a response?
 
-Open **Forum insights**. Of the 30 exported groups, six have multiple mentions. The remaining 24 are early signals. Open the hard-water question and follow a thread to see the shopper's original concern. Then open **India search** to compare that concern with local search suggestions.
+Open **Forum insights**. Of the 30 exported groups, ten have multiple mentions. The remaining 20 are early signals. Open the hard-water question and follow a thread to see the shopper's original concern. Then open **India search** to compare that concern with local search suggestions.
 
-The forum sample comes from Mumsnet and HairLossTalk. It provides global context. It cannot establish Indian demand on its own. The suggestion counts measure coverage of the sampled searches, not monthly volume.
+The forum sample includes Mumsnet, HairLossTalk, IndusLadies and FirstCry. It provides global context. It cannot establish Indian demand on its own. The suggestion counts measure coverage of the sampled searches, not monthly volume.
 
 ### 1:15–1:55 · What should the team publish?
 
@@ -23,6 +23,8 @@ Open **Content studio** and show the [hard-water comparison](output/content/03-g
 Open **Action center**. Review the postpartum FAQ first, followed by the hair oil comparison and hair fall shampoo guide. Compare the dates of the original discussions with current Indian search suggestions. Ask an editor to check wording, sources and product claims before publication. A priority score guides review and cannot predict sales.
 
 ### 1:55–2:30 · Which sources do models select?
+
+Open **Evaluation & Reliability** to compare the two measurement dates, inspect changed answers and review the separate India AI Overview sample. Two searches returned 21 references in total. Three lookups remain unresolved.
 
 Open **Citations**. A separate experiment supplied search excerpts. Pilgrim pages appeared among the options in six of 50 answers and received zero citations. Of 93 citations overall, 81 matched excerpt wording. Open a matched quote. An exact phrase match does not validate every claim or demonstrate spontaneous citation.
 
@@ -36,7 +38,7 @@ If asked about **Advanced visibility**, show the completion count. Branded promp
 
 | Brief requirement | Evidence | Remaining limitation |
 |---|---|---|
-| 30 ranked question groups | [CSV](output/questions.csv) with 30 dates and 38 distinct discussion links | Only six groups recur. Some discussions are several years old. |
+| 30 ranked question groups | [CSV](output/questions.csv) with 29 recorded dates and 42 distinct discussion links | Ten groups recur. Some discussions are several years old. |
 | Three drafts | [Postpartum FAQ](output/content/01-g-hair-loss-postpartum-pregnancy.md), [shampoo guide](output/content/02-g-dandruff-shampoo-scalp-replacement.md), [water comparison](output/content/03-g-water-hair-hard-filtered.md) | Editorial examples. Human approval is still needed. |
 | Competitor benchmark | [CSV](output/share_of_voice.csv) with six brands across two models | The two dates share 50 comparable pairs. One Gemini response was recovered by a targeted retry. |
 | Citation evidence | [Linked pages](output/citations.csv) and the dashboard’s answer evidence | The unaided sample returned no source domains. |

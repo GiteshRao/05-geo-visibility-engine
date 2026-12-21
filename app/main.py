@@ -55,7 +55,9 @@ app.include_router(studio_router)
 
 @app.get("/health", tags=["ops"])
 def health() -> dict:
+    from app.monitor import last_weekly
     return {
+        "weekly": last_weekly(),
         "status": "ok",
         "openai_configured": settings.has_openai,
         "reddit_oauth_configured": settings.has_reddit_oauth,

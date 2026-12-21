@@ -31,9 +31,9 @@ BRANDS: dict[str, list[str]] = {
     "Pilgrim": ["pilgrim", "discoverpilgrim"],
     "Minimalist": ["minimalist", "be minimalist", "beminimalist"],
     "Mamaearth": ["mamaearth", "mama earth"],
-    "The Derma Co": ["the derma co", "dermaco", "derma co", "thedermaco"],
+    "The Derma Co": ["the derma co", "dermaco", "derma co", "thedermaco", "derma-co", "derma‑co"],
     "Plum": ["plum", "plum goodness"],
-    "WOW Skin Science": ["wow skin science", "wowskinscience", "wow hair"],
+    "WOW Skin Science": ["wow skin science", "wowskinscience", "wow hair", "wow's", "wow’s", "buywow"],
 }
 
 COMPETITORS: list[str] = [b for b in BRANDS if b != "Pilgrim"]

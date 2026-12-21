@@ -12,7 +12,7 @@ def test_fresh_assessment_service(monkeypatch):
     with TestClient(app) as c:
         snap = c.get("/api/snapshot").json()
         assert len(snap["answers"]) == 100
-        assert len(snap["questions"]) == 62
+        assert len(snap["questions"]) == 64
         assert len(snap["drafts"]) == 3
         assert c.get("/api/assessment.pdf").content.startswith(b"%PDF")
         assert c.post("/run").status_code == 401

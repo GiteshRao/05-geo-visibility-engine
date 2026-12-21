@@ -66,7 +66,7 @@ document.querySelectorAll('[data-jump]').forEach((btn,i)=>{
 if(stops.length)$('ring').style.background='conic-gradient('+stops.join(',')+')';
 $('export').onclick=()=>{
  const key=nav.find(a=>a.classList.contains('active')).hash.slice(1);
- const rows=key==='home'?overviewRows().map(r=>({date:$('date').value,model:$('scope').value||'All',...r})):
+ const rows=key==='evaluation'?data.evaluation.metrics:key==='home'?overviewRows().map(r=>({date:$('date').value,model:$('scope').value||'All',...r})):
  key==='executive'?data.executive.brands.map(b=>({date:data.executive.day,brand:b.name,mentions:b.hits,answers:data.executive.total,rate_pct:b.rate,change_pp:b.delta})):
  key==='advanced'?advancedExport():
  key==='monitor'?monitorExport():

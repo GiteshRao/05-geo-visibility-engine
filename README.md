@@ -9,9 +9,11 @@ A weekly dashboard for Pilgrim's brand team. It groups shopper questions about h
 Choose **Code > Download ZIP** on GitHub and extract the archive. Open [output/dashboard.html](output/dashboard.html) in a browser and select **Executive report**. Keep the PDF in the same folder. GitHub's file viewer displays the HTML source.
 
 1. **AI answers** compares Gemini and Groq responses to the same buyer question.
-2. **Forum insights** links 30 question groups to 38 distinct discussions on Mumsnet and HairLossTalk. Six groups have multiple mentions. The remaining 24 are individual observations.
+2. **Forum insights** links 30 question groups to 42 distinct discussions across four domains. Ten groups have multiple mentions. The remaining 20 are individual observations.
 3. **Action center** ranks topics using discussion frequency, recency, Indian search suggestions and competitor mentions. **Content studio** includes three drafts with source links.
 4. **Monitoring** compares identical model and question pairs across measurement dates.
+
+5. **Evaluation & Reliability** shows coverage, matched answer changes, India search references and blind review. Run `python -m scripts.evaluate` to rebuild [the evaluation report](EVALUATION.md). Reviews stay in browser storage. Export labels before switching devices.
 
 Filters and CSV exports work offline. New measurements, draft generation and server-side saves require the live application.
 
@@ -133,3 +135,7 @@ Set ADVANCED_BATCH_SIZE to repeat the first N questions in pipeline runs. Zero d
 Open `/#executive` for the latest decision brief. The live PDF endpoint `/api/assessment.pdf` reads saved measurements without calling a provider. The pipeline and `python -m scripts.dashboard_snapshot` also write `output/Pilgrim-GEO-Assessment.pdf`. Keep the PDF beside dashboard.html when sharing offline.
 
 Use the fixed haircare series for trend comparisons. Assisted citations and first-pass product rankings are secondary diagnostics. Their dates, model coverage and question sets can differ. Branded questions explicitly prompt Pilgrim. Review partial samples and linked sources before drawing conclusions.
+
+## Weekly verification
+
+GitHub Actions requests the Render health endpoint on Mondays at 01:52 UTC and checks for a scheduled result after 02:00 UTC. It reports missing or partial measurements without using a provider key. A delayed workflow or a Render restart can still interrupt collection. Manual workflow dispatch checks connectivity only.

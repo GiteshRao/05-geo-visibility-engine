@@ -140,6 +140,19 @@ def chat_client(model: str):
     return OpenAI(api_key=key, base_url=url, timeout=30, max_retries=2), model.split(":", 1)[1]
 
 
+def answer_links(message, text):
+    """Capture provider URL annotations even when the rendered text has no URL."""
+    from app.pipeline.citations import domain
+    urls = []
+    for annotation in getattr(message, "annotations", None) or []:
+        citation = (annotation.get("url_citation") if isinstance(annotation, dict)
+                    else getattr(annotation, "url_citation", None))
+        url = citation.get("url") if isinstance(citation, dict) else getattr(citation, "url", None)
+        if domain(url):
+            urls.append(url)
+    return _dedupe(urls + _URL.findall(text))
+
+
 class CompatibleAdapter(BaseAdapter):
     def __init__(self, model: str):
         self.name = model
@@ -153,7 +166,7 @@ class CompatibleAdapter(BaseAdapter):
         text = (response.choices[0].message.content or "").strip()
         if not text:
             raise ValueError("Empty model answer")
-        return AnswerResult(text, _dedupe(_URL.findall(text)))
+        return AnswerResult(text, answer_links(response.choices[0].message, text))
 
 
 def default_models() -> list[str]:

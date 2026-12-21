@@ -216,6 +216,8 @@ def snapshot(db: Session) -> dict:
         "sources": _sources(db),
         "drafts": _drafts(db),
     }
+    from app.evaluation import evaluate_snapshot
+    data["evaluation"] = evaluate_snapshot(data)
     data["executive"] = assess(data)
     return data
 

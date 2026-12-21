@@ -1,0 +1,64 @@
+{% set ev=data.evaluation %}
+<div class="page" id="evaluation" hidden>
+<style>
+#evaluation .card b{display:block;font-size:clamp(24px,3vw,38px);margin:9px 0}
+#evaluation meter{width:100%;height:12px;margin:8px 0;accent-color:#187a70}
+#evaluation summary{cursor:pointer;padding:12px 0;font-weight:600}
+#evaluation .proof{border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}
+#evaluation .proof a{display:inline-block;margin:4px 10px 4px 0}
+#evaluation .checklist{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+#evaluation input[type=checkbox]{width:auto;accent-color:#08776a}
+#evaluation pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto;font:inherit;line-height:1.6}
+#evaluation .result{font-weight:600;padding:12px 0}
+</style>
+<div class="eyebrow">Measurement quality · India</div>
+<h1>Evaluation &amp; Reliability</h1>
+<p>{{ev.dates|join(' → ') or 'Awaiting a benchmark'}} · Matched by exact question and model. Coverage includes retained answers.</p>
+<div class="grid">
+{% for m in ev.metrics[:4] %}
+<div class="card"><small>{{m.metric}}</small><b>{{m.rate}}</b>
+{% if m.denominator %}<meter aria-label="{{m.metric}}" min="0" max="{{m.denominator}}" value="{{m.count}}"></meter>{% endif %}
+<small>{{m.count}} / {{m.denominator}} · {{m.note}}</small></div>
+{% endfor %}
+</div>
+<section>
+<div class="title"><h2>What changed between runs?</h2><a href="#answers">AI answers ↗</a></div>
+<p>{{ev.empty}} matched pairs had no tracked brands on either date. Positive overlap excludes these shared absences.</p>
+<details><summary>{{ev.changes|length}} changes in brand mentions</summary>
+{% for c in ev.changes %}<div class="proof"><small>{{c.model}}</small><p>{{c.question}}</p>{{c.before|join(', ') or 'None'}} → {{c.after|join(', ') or 'None'}}</div>{% endfor %}
+</details></section>
+<section>
+<div class="title"><h2>Source evidence</h2><a href="#forums">Forum insights ↗</a></div>
+<p>{{ev.sources}} distinct example links across {{ev.hosts|length}} domains in the top groups. {{ev.metrics[4].count}} of {{ev.metrics[4].denominator}} groups have a recorded date.</p>
+<div class="flex">{% for host in ev.hosts %}<span class="tag">{{host}}</span>{% endfor %}</div>
+<p>Unaided answers with source links · {{ev.metrics[5].count}} / {{ev.metrics[5].denominator}}. <a href="#citations">Source-assisted results ↗</a></p>
+<h3>Google AI Overviews · India</h3>
+<p>{{ev.overview.day}} · {{ev.references}} references across {{ev.domains}} domains. This separate search sample does not affect brand visibility.</p>
+{% for r in ev.overview.rows %}
+<details class="proof"><summary>{{r.question}} · {% if r.pending %}Unresolved{% elif r.links %}{{r.links|length}} references{% else %}No references returned{% endif %}</summary>
+{% for link in r.links %}<a href="{{link}}" target="_blank" rel="noopener noreferrer">{{link.split('/')[2]}} ↗</a>{% else %}No source list was retrieved. This does not establish absence of an overview.{% endfor %}</details>
+{% endfor %}
+</section>
+<section>
+<h2>Brand detection</h2>
+<p>Development set · {{ev.cases}} synthetic examples used to tune detection. Real-world accuracy needs separate labels.</p>
+<div class="flex">{% for m in ev.metrics[8:] %}<span class="tag">{{m.metric}} · {{m.rate}}</span>{% endfor %}</div>
+<h3>Blind review of real answers</h3>
+<p>Read the answer and select all tracked brands mentioned, including source URLs. Leave all unchecked for none. Predictions appear after you submit. Reviews stay in this browser.</p>
+<div id="blindReview"></div>
+<div id="blindScore" class="result" role="status"></div>
+<button id="reviewExport">Download review labels</button>
+</section>
+<section>
+<h2>Editorial review</h2>
+<p>{{ev.metrics[7].count}} of {{ev.metrics[7].denominator}} drafts link to a matching discussion. Review the sources and claims before publishing. Checks are saved in this browser.</p>
+{% for draft in data.drafts %}<details class="proof draftCheck"><summary>{{draft.title}}</summary>
+<pre>{{draft.markdown}}</pre>
+{% for u in draft.sources if u.startswith('https://') %}<a target="_blank" rel="noopener noreferrer" href="{{u}}">Discussion {{loop.index}} ↗</a>{% endfor %}
+<div class="checklist">{% for label in ['Answers the question','Sources support the text','No medical promises','Ready for brand review'] %}<label><input type="checkbox"> {{label}}</label>{% endfor %}</div>
+<small></small></details>{% endfor %}
+</section>
+<section><h2>Scheduled collection</h2><p>{{data.monitor.schedule}} · <a href="#monitor">Check monitoring ↗</a></p>
+{% if data.monitor.weekly %}<p>Latest scheduled run · {{data.monitor.weekly.day}} · {{data.monitor.weekly.status}} · {{data.monitor.weekly.fresh}} fresh answers</p>{% else %}<p>No scheduled completion recorded on this instance.</p>{% endif %}
+<p>Free hosting can sleep. A scheduled time alone does not prove that a run completed. Check the latest measurement date and warnings.</p></section>
+</div>

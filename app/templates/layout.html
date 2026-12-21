@@ -19,7 +19,7 @@
 <a class="logo" href="#home" aria-label="Pilgrim overview"><span class="wordmark"></span></a>
 <div class="caption">Workspace</div>
 <nav>
-{% for key,ico,title in [('home','home','Overview'),('executive','chart','Executive report'),('advanced','star','Advanced visibility'),('monitor','calendar','Monitoring'),('actions','play','Action center'),('opportunities','layers','Opportunities'),('competitors','eye','Competitors'),('ai','chart','AI visibility'),('answers','star','AI answers'),('citations','layers','Citations'),('india','search','India search'),('forums','chat','Forum insights'),('drafts','edit','Content studio')] if (key != 'executive' or data.executive is defined) and (key != 'monitor' or data.monitor is defined) and (key != 'advanced' or data.advanced is defined) %}
+{% for key,ico,title in [('home','home','Overview'),('executive','chart','Executive report'),('advanced','star','Advanced visibility'),('evaluation','chart','Evaluation & Reliability'),('monitor','calendar','Monitoring'),('actions','play','Action center'),('opportunities','layers','Opportunities'),('competitors','eye','Competitors'),('ai','chart','AI visibility'),('answers','star','AI answers'),('citations','layers','Citations'),('india','search','India search'),('forums','chat','Forum insights'),('drafts','edit','Content studio')] if (key != 'evaluation' or data.evaluation is defined) and (key != 'executive' or data.executive is defined) and (key != 'monitor' or data.monitor is defined) and (key != 'advanced' or data.advanced is defined) %}
 <a href="#{{key}}">{{icon(ico)}}{{title}}</a>
 {% endfor %}
 </nav>

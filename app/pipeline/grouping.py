@@ -129,6 +129,10 @@ def _representative(signal_members: list[Signal]) -> Signal:
 
 # Normalize common paraphrases before lexical clustering.
 TOPICS = (
+    (r"menopaus.*(?:hair|thinning)|(?:hair|thinning).*menopaus", "What helps with thinning hair during menopause?"),
+    (r"remedies for (baldness/)?hair loss", "Which remedies do people consider for hair loss?"),
+    (r"(suggestions? for|recommend.*|which|best) shampoos?.*hair (loss|fall)|hair (fall|loss).*which shampoo", "Which shampoo should I consider for hair shedding?"),
+    (r"(successfully used|tried) hair growth products|hair loss.*which products", "Which products have people tried for hair loss?"),
     (r"post ?partum|after pregnancy|after giving birth", "When does postpartum hair shedding settle?"),
     (r"hard water", "Can hard water affect how my hair feels?"),
     (r"shampoo.*dandruff|dandruff.*shampoo", "How do I choose a shampoo for a flaky scalp?"),

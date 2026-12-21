@@ -59,6 +59,13 @@ def history():
     return json.loads(path.read_text(encoding="utf8")) if path.exists() else {}
 
 
+def last_weekly():
+    for day, row in sorted(history().items(), reverse=True):
+        if row.get("weekly"):
+            return dict(day=day, **row["weekly"])
+    return None
+
+
 def dashboard(answers, citations):
     cfg = get_settings()
     days = reports(answers, citations, cfg.alert_threshold_pp)
@@ -66,7 +73,7 @@ def dashboard(answers, citations):
         row = days.setdefault(day, {"date": day, "alerts": []})
         row["delivery"] = status["delivery"]
         row["alerts"].extend(status["warnings"])
-    return dict(days=[days[d] for d in sorted(days, reverse=True)], threshold=cfg.alert_threshold_pp,
+    return dict(weekly=last_weekly(), days=[days[d] for d in sorted(days, reverse=True)], threshold=cfg.alert_threshold_pp,
                 schedule=f"{cfg.run_day_of_week.upper()} {cfg.run_hour_utc:02d}:00 UTC",
                 email=cfg.enable_email_reports, citations=cfg.enable_citation_runs)
 
@@ -134,7 +141,15 @@ def record(db, result, scheduled=False):
             delivery = "Delivery failed"
         if delivery != "Sent":
             warn(delivery)
-    states[day] = dict(delivery=delivery, warnings=warnings)
+    weekly = states.get(day, {}).get("weekly")
+    if scheduled:
+        counts = sov.get("results", {})
+        weekly = {"status": "failed", "fresh": 0}
+        if counts and "offline-stub" not in counts:
+            fresh = sum(info.get("fresh", info["total_questions"]) for info in counts.values())
+            complete = fresh == len(counts) * sov["questions"] and not warnings
+            weekly = {"status": "complete" if complete else "partial", "fresh": fresh}
+    states[day] = dict(delivery=delivery, warnings=warnings, weekly=weekly)
     root = exports.OUTPUT_DIR
     root.mkdir(parents=True, exist_ok=True)
     tmp = root / "monitor.tmp"

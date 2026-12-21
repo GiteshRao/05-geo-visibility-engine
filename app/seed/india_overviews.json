@@ -1,0 +1,58 @@
+{
+  "day": "2026-12-21",
+  "rows": [
+    {
+      "question": "What is the best shampoo for hair fall in India?",
+      "links": [],
+      "overview": false,
+      "pending": true
+    },
+    {
+      "question": "Does rosemary oil really help with hair growth?",
+      "links": [
+        "https://acibademinternational.com/blog/rosemary-oil-for-hair-growth-what-the-evidence-actually-shows/",
+        "https://my.clevelandclinic.org/podcasts/health-essentials/rosemary-oil-the-secret-ingredient-for-hair-growth-with-shilpi-khetarpal-md",
+        "https://onlinedoctor.superdrug.com/rosemary-oil-for-hair-growth.html",
+        "https://patient.info/features/skin-conditions/does-rosemary-oil-actually-help-hair-grow",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12256010/",
+        "https://pubmed.ncbi.nlm.nih.gov/25842469/",
+        "https://www.goodrx.com/conditions/hair-loss/rosemary-oil-for-hair-growth",
+        "https://www.healthline.com/health/rosemary-oil-for-hair",
+        "https://www.youtube.com/watch?t=60&v=Od1-15ngbOY",
+        "https://www.youtube.com/watch?t=64&v=mzHMXQ96ZIs",
+        "https://www.youtube.com/watch?t=83&v=rSGNXBCi0-g"
+      ],
+      "overview": true,
+      "pending": false
+    },
+    {
+      "question": "What causes hair fall in Indian women?",
+      "links": [],
+      "overview": false,
+      "pending": true
+    },
+    {
+      "question": "Is onion oil effective for hair fall?",
+      "links": [],
+      "overview": false,
+      "pending": true
+    },
+    {
+      "question": "Does biotin help with hair fall?",
+      "links": [
+        "https://assureclinic.com/blog/biotin-for-hair-growth/",
+        "https://health.clevelandclinic.org/is-biotin-as-good-as-advertised-for-your-hair-loss",
+        "https://pantene.com/en-us/blogs/articles/is-biotin-good-for-hair",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11324195/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5582478/",
+        "https://www.healthline.com/health/biotin-hair-growth",
+        "https://www.hollandandbarrett.com/the-health-hub/vitamins-and-supplements/vitamins/vitamin-b/biotin-for-hair/",
+        "https://www.medicalnewstoday.com/articles/319427",
+        "https://www.youtube.com/shorts/j6JV01_bnRY",
+        "https://www.youtube.com/watch?t=246&v=Luwif-VNUcM"
+      ],
+      "overview": true,
+      "pending": false
+    }
+  ]
+}

@@ -7,6 +7,7 @@
 {% include 'brand.css' %}</style>
 <body><div id="readingProgress" aria-hidden="true"></div>
 {% include 'layout.html' %}
+{% if data.evaluation is defined %}{% include 'evaluation.html' %}{% endif %}
 {% if data.executive is defined %}{% include 'executive.html' %}{% endif %}
 {% if data.monitor is defined %}{% include 'monitor.html' %}{% endif %}
 {% include 'actions.html' %}
@@ -88,6 +89,7 @@ $('model').onchange=model;$('day').onchange=chart;model();
 {% include 'competitors.js' %}
 {% include 'opportunities.js' %}
 {% include 'studio.js' %}
+{% if data.evaluation is defined %}{% include 'evaluation.js' %}{% endif %}
 {% include 'motion.js' %}
 {% if data.monitor is defined %}{% include 'monitor.js' %}{% endif %}
 {% include 'actions.js' %}

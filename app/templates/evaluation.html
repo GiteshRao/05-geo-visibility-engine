@@ -59,6 +59,6 @@
 <small></small></details>{% endfor %}
 </section>
 <section><h2>Scheduled collection</h2><p>{{data.monitor.schedule}} · <a href="#monitor">Check monitoring ↗</a></p>
-{% if data.monitor.weekly %}<p>Latest scheduled run · {{data.monitor.weekly.day}} · {{data.monitor.weekly.status}} · {{data.monitor.weekly.fresh}} fresh answers</p>{% else %}<p>No scheduled completion recorded on this instance.</p>{% endif %}
-<p>Free hosting can sleep. A scheduled time alone does not prove that a run completed. Check the latest measurement date and warnings.</p></section>
+{% if data.monitor.weekly %}<p>Latest automation run · {{data.monitor.weekly.day}} · {{data.monitor.weekly.status}} · {{data.monitor.weekly.fresh}} fresh answers</p>{% else %}<p>No completed automation run recorded yet.</p>{% endif %}
+<p>GitHub Actions wakes the Render assessment service weekly and saves a public checkpoint. Check Monitoring for incomplete results.</p></section>
 </div>

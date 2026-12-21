@@ -37,8 +37,8 @@ These are development examples used to tune the detector. They target aliases an
 
 ## Question and draft evidence
 
-- 10/30 exported groups had multiple mentions. The rest are single observations.
-- 29 groups had dates. 42 unique example links came from indusladies.com (2), parenting.firstcry.com (2), www.hairlosstalk.com (14), www.mumsnet.com (24).
+- 11/30 exported groups had multiple mentions. The rest are single observations.
+- 29 groups had dates. 45 unique example links came from indusladies.com (2), parenting.firstcry.com (5), www.hairlosstalk.com (4), www.mumsnet.com (34).
 - 3/3 drafts linked to a matching source thread and passed the limited phrase screen.
 
 ## Interpretation

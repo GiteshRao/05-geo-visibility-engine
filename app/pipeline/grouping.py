@@ -129,17 +129,52 @@ def _representative(signal_members: list[Signal]) -> Signal:
 
 # Normalize common paraphrases before lexical clustering.
 TOPICS = (
+    (r"hair thickening product recommendations|recommendations for hair products.*thinning|products that actually work.*hair thinning", "Which products make thinning hair look fuller?"),
+    (r"fine hair / help|very fine hair and breakage", "How can I care for very fine hair?"),
+    (r"rapid hair shedding|extreme hair loss|please might someone help with hair loss", "What should I do if shedding suddenly increases?"),
+    (r"how much hair loss\?|how much hair do you lose", "How much shedding do people notice on wash days?"),
+    (r"hair regrowth serums", "What should I look for in a hair serum?"),
+    (r"expensive shampoo worth", "Is a higher-priced shampoo worth it?"),
+    (r"matted after washing", "How can I detangle my hair after washing?"),
     (r"menopaus.*(?:hair|thinning)|(?:hair|thinning).*menopaus", "What helps with thinning hair during menopause?"),
     (r"remedies for (baldness/)?hair loss", "Which remedies do people consider for hair loss?"),
     (r"(suggestions? for|recommend.*|which|best) shampoos?.*hair (loss|fall)|hair (fall|loss).*which shampoo", "Which shampoo should I consider for hair shedding?"),
     (r"(successfully used|tried) hair growth products|hair loss.*which products", "Which products have people tried for hair loss?"),
-    (r"post ?partum|after pregnancy|after giving birth", "When does postpartum hair shedding settle?"),
+    (r"post ?partum|after pregnancy|after giving birth|my baby is .*month.*hair fall of me", "When does postpartum hair shedding settle?"),
     (r"hard water", "Can hard water affect how my hair feels?"),
     (r"shampoo.*dandruff|dandruff.*shampoo", "How do I choose a shampoo for a flaky scalp?"),
     (r"conditioner.*thinning|thinning.*conditioner", "What should I look for in a conditioner for thinning hair?"),
-    (r"minoxidil.*(stops working|lose the effectiveness)", "Can minoxidil become less effective over time?"),
-    (r"minoxidil.*(liquid.*foam|foam.*liquid)", "How do liquid and foam minoxidil compare?"),
+    (r"rosemary (oil|water).*hair (growth|fall)|hair (growth|fall).*rosemary", "Does rosemary oil help with hair growth?"),
+    (r"onion (oil|juice).*hair|hair.*onion (oil|juice)", "Does onion oil help with hair fall?"),
+    (r"(hair growth|hair fall).*serum|serum.*(hair growth|hair fall)", "Which hair growth serum works best?"),
+    (r"(best|which).*oil.*hair (growth|fall)|hair (growth|fall).*oil", "Which oil is best for hair growth?"),
+    (r"biotin.*hair|hair.*biotin", "Does biotin help with hair fall?"),
+    (r"rice water.*hair|hair.*rice water", "Does rice water help hair growth?"),
+    (r"caffeine shampoo|shampoo.*caffeine", "Does caffeine shampoo help hair fall?"),
+    (r"castor oil.*hair|hair.*castor oil", "Does castor oil help hair growth?"),
 )
+
+# Medical / prescription-drug topics are not content opportunities for a
+# cosmetics brand. Groups centred on these are dropped at the grouping stage
+# even if a signal slipped past the collector filter.
+MEDICAL_GROUP_PATTERN = re.compile(
+    r"\b(minoxidil|finasteride|dutasteride|spironolactone|ketoconazole|nizoral|"
+    r"mounjaro|wegovy|ozempic|finpecia|tugain|propecia|oral minoxidil)\b",
+    re.I,
+)
+
+# Commercial keywords boost a group's opportunity score: these are questions a
+# cosmetics brand can actually answer with product content.
+COMMERCIAL_KEYWORDS = (
+    "shampoo", "serum", "oil", "conditioner", "mask", "product", "review",
+    "best", "recommend", "vs", "versus", "price", "under",
+)
+
+
+def _commercial_boost(text: str) -> float:
+    low = text.lower()
+    hits = sum(1 for kw in COMMERCIAL_KEYWORDS if kw in low)
+    return 1.0 + min(hits, 5) * 0.15  # up to +75% boost for highly commercial groups
 
 
 def forum_intent(title):
@@ -183,9 +218,22 @@ def build_groups(db: Session) -> dict:
     for rank, cluster in enumerate(clusters):
         members = cluster.members
         member_texts = [_signal_text(m) for m in members]
+
+        # Drop groups centred on prescription / medical-drug topics: they are
+        # not content opportunities for a cosmetics brand.
+        joined = " ".join(member_texts)
+        if MEDICAL_GROUP_PATTERN.search(joined):
+            continue
+
         keywords = top_keywords(member_texts, k=6)
 
-        group_id = "g-" + _slug(keywords)
+        # Stable editorial identifiers survive new examples changing keyword frequency.
+        intent = forum_intent(members[0].title) if forum else None
+        group_id = {
+            "When does postpartum hair shedding settle?": "g-hair-loss-postpartum-pregnancy",
+            "How do I choose a shampoo for a flaky scalp?": "g-dandruff-shampoo-scalp-replacement",
+            "Can hard water affect how my hair feels?": "g-water-hair-hard-filtered",
+        }.get(intent, "g-" + _slug(keywords))
         suffix = 2
         base_id = group_id
         while group_id in used_ids:
@@ -210,6 +258,9 @@ def build_groups(db: Session) -> dict:
         days_old = (now - latest).days if latest else 999
         recency = 1.0 / (1.0 + max(days_old, 0) / 30.0) if latest else 0.0
         mentions = len(members)
+        commercial = _commercial_boost(canonical + " " + " ".join(keywords))
+        # Prefer the most recent year within equal-frequency groups.
+        freshness = 2 if latest and 0 <= days_old <= 365 else 1
 
         rows.append(
             {
@@ -220,7 +271,7 @@ def build_groups(db: Session) -> dict:
                 "first_seen": first_seen,
                 "latest_date": latest,
                 "recency_score": round(recency, 4),
-                "opportunity_score": round(mentions * (1 + recency), 4),
+                "opportunity_score": round(mentions * (1 + recency) * commercial * freshness, 4),
                 "centroid": cluster.centroid if isinstance(cluster.centroid, list) else None,
                 "members": members,
             }

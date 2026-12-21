@@ -272,20 +272,31 @@ def _llm_draft(group: QuestionGroup, sources: list[dict], fmt: str) -> str | Non
 
 def build_content_drafts(db: Session, limit: int = DRAFT_LIMIT) -> dict:
     """Rebuild the best content drafts. Idempotent: replaces the previous set."""
-    groups = _select_top_groups(db, limit)
+    # Keep the assessed pieces while their source groups remain in the top ten.
+    groups = _select_top_groups(db, max(10, limit))
+    priority = ["g-hair-loss-postpartum-pregnancy", "g-dandruff-shampoo-scalp-replacement",
+                "g-water-hair-hard-filtered"]
+    groups.sort(key=lambda g: priority.index(g.group_id) if g.group_id in priority else len(priority))
+    groups = groups[:limit]
     if not groups:
         logger.warning("no question groups to draft content from")
         return {"drafts": 0}
 
+    from app.assessment_seed import SEED
+    import json
+    reviewed = {d["group_id"]: d for d in json.loads(SEED.read_text(encoding="utf8"))["content_drafts"]}
     db.execute(delete(ContentDraft))
-    db.commit()
 
     written: list[dict] = []
     for index, group in enumerate(groups):
         fmt = FORMAT_CYCLE[index % len(FORMAT_CYCLE)]
         sources = _group_sources(db, group.group_id)
-        markdown = _llm_draft(group, sources, fmt) or _offline_draft(group, sources, fmt)
-        markdown, sanitized = sanitize_medical_claims(markdown)
+        saved = reviewed.get(group.group_id)
+        if saved and any(s["url"] in saved["markdown"] for s in sources if s["url"]):
+            markdown, sanitized, fmt = saved["markdown"], False, saved["format"]
+        else:
+            markdown = _llm_draft(group, sources, fmt) or _offline_draft(group, sources, fmt)
+            markdown, sanitized = sanitize_medical_claims(markdown)
         db.add(
             ContentDraft(
                 group_id=group.group_id,

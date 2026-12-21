@@ -23,11 +23,17 @@ logger = logging.getLogger(__name__)
 
 
 def _sources():
-    """Active (name, fetch_fn) pairs, in priority order."""
+    """Active (name, fetch_fn) pairs, in priority order.
+
+    Tavily discovers forum threads (incl. Indian forums); PullPush + Arctic Shift
+    add the Indian subreddits the brief names. They run together so the question
+    groups reflect recent Indian consumer discussion, not only one source.
+    """
     settings = get_settings()
+    sources: list[tuple[str, object]] = []
     if settings.tavily_api_key:
-        return [("tavily", tavily.fetch)]
-    sources = [("seed", seed.fetch)]
+        sources.append(("tavily", tavily.fetch))
+    sources.append(("seed", seed.fetch))
     if settings.enable_live_sources:
         sources.append(("pullpush", pullpush.fetch))
         sources.append(("arctic_shift", arctic_shift.fetch))

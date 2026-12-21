@@ -9,6 +9,7 @@ from contextlib import asynccontextmanager
 from fastapi import BackgroundTasks, Depends, FastAPI, Header, HTTPException
 from sqlalchemy.orm import Session
 
+from app import weekly
 from app.config import get_settings
 from app.dashboard import router as dashboard_router
 from app.db import get_db, init_db
@@ -30,11 +31,9 @@ async def lifespan(app: FastAPI):
         raise RuntimeError("Set SERVICE_API_KEY before hosting the assessment")
     init_db()
     if settings.restore_assessment:
-        from app.assessment_seed import restore_empty
         from app.db import SessionLocal
         with SessionLocal() as db:
-            if restore_empty(db):
-                logger.info("Restored recorded assessment into empty SQLite database")
+            weekly.restore(db)
     _scheduler = start_scheduler()
     try:
         yield
@@ -57,6 +56,7 @@ app.include_router(studio_router)
 def health() -> dict:
     from app.monitor import last_weekly
     return {
+        "archive": weekly.archive_state,
         "weekly": last_weekly(),
         "status": "ok",
         "openai_configured": settings.has_openai,
@@ -70,16 +70,16 @@ def health() -> dict:
 _jobs = {}
 
 
-def _background_run(job):
+def _background_run(job, scheduled=False):
     from app import monitor
     from app.db import SessionLocal
     try:
         with SessionLocal() as db:
             result = run_full_pipeline(db, lambda stage: job.update(stage=stage))
-            monitor.record(db, result)
+            monitor.record(db, result, scheduled=scheduled)
             sov = result["sov"]
             rows = list(sov["results"].values())
-            job.update(status="done", stage="Complete",
+            job.update(status="done", stage="Complete", added=result["collect"]["new"],
                        fresh=sum(r["fresh"] for r in rows),
                        retained=sum(r["retained"] for r in rows),
                        expected=len(rows) * sov["questions"],
@@ -124,5 +124,36 @@ def trigger_run(
         result = run_full_pipeline(db)
         monitor.record(db, result)
         return result
+    finally:
+        pipeline_lock.release()
+
+
+@app.post("/weekly", tags=["ops"])
+def weekly_start(tasks: BackgroundTasks, x_workflow_token: str | None = Header(None)):
+    from datetime import date
+    from app.monitor import last_weekly
+    weekly.authorize(x_workflow_token)
+    if weekly.archive_state not in ("initial", "restored"):
+        raise HTTPException(503, "Archive unavailable")
+    if not pipeline_lock.acquire(blocking=False):
+        raise HTTPException(409, "Pipeline busy")
+    if (last_weekly() or {}).get("day") == date.today().isoformat():
+        pipeline_lock.release()
+        return {"status":"already measured"}
+    job_id = uuid4().hex
+    if len(_jobs) >= 16:
+        _jobs.pop(next(iter(_jobs)))
+    job = _jobs[job_id] = dict(status="running", stage="Starting")
+    tasks.add_task(_background_run, job, True)
+    return {"id":job_id}
+
+
+@app.get("/weekly/archive", tags=["ops"])
+def weekly_archive(x_workflow_token: str | None = Header(None), db: Session = Depends(get_db)):
+    weekly.authorize(x_workflow_token)
+    if weekly.archive_state not in ("initial", "restored") or not pipeline_lock.acquire(blocking=False):
+        raise HTTPException(409, "Archive unavailable")
+    try:
+        return weekly.archive(db)
     finally:
         pipeline_lock.release()

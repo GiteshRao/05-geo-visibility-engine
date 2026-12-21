@@ -8,7 +8,11 @@
 
 [Dermatologist guidance for new parents](https://www.aad.org/public/diseases/hair-loss/insider/new-moms)
 
-## Reader questions on Mumsnet
+**Where does Pilgrim fit?** If you only want to compare wash-day options, read the instructions for [Pilgrim’s Korean Rice Water & Collagen Shampoo](https://discoverpilgrim.com/products/korean-rice-water-collagen-advanced-damage-repair-shampoo). A shampoo choice is separate from the timeline for postpartum shedding. You do not need a new bottle just because you noticed more hair in the drain.
+
+## Reader questions from India and Mumsnet
+
+- [A parent's question four months after delivery on FirstCry](https://parenting.firstcry.com/qna/q/my-baby-is-4-month-old-there-are-so-many-hair-fall-of-me-what-to-do--10questionidbd3208371f05382)
 
 - [Discussion 1](https://www.mumsnet.com/talk/style_and_beauty/4926530-postpartum-hair-loss-help)
 - [Discussion 2](https://www.mumsnet.com/talk/parenting/4402171-post-partum-hair-loss)

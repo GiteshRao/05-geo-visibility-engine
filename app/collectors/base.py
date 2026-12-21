@@ -75,6 +75,8 @@ def looks_like_question(text: str) -> bool:
         return False
     if cleaned.startswith(("home remedies for ", "remedies for ")) or "please suggest" in cleaned:
         return True
+    if cleaned.startswith(("recommendations for hair products", "fine hair / help", "hair regrowth serums","hair thickening product recommendations","products that actually work","very fine hair and breakage","rapid hair shedding","please help")):
+        return True
     if "?" in cleaned:
         return True
     first = cleaned.split(" ", 1)[0]

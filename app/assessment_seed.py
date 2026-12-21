@@ -32,12 +32,13 @@ def export_public(db):
     return json.dumps(data, default=datetime.isoformat, ensure_ascii=False, indent=1)
 
 
-def restore_empty(db):
+def restore_empty(db, data=None):
     if db.get_bind().dialect.name != "sqlite":
         raise ValueError("Assessment bootstrap requires SQLite")
     if any(db.scalar(select(model.id).limit(1)) is not None for model in (*TABLES, StudioDraft)):
         return False
-    data = json.loads(SEED.read_text(encoding="utf-8"))
+    if data is None:
+        data = json.loads(SEED.read_text(encoding="utf-8"))
     for model in TABLES:
         rows = data[model.__tablename__]
         for row in rows:

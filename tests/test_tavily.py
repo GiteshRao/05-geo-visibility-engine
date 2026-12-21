@@ -1,10 +1,14 @@
-from app.collectors import tavily, runner
+from app.collectors import seed, tavily, runner
 from app.config import get_settings
 
 
 def test_tavily_selection(monkeypatch):
     monkeypatch.setattr(get_settings(), "tavily_api_key", "test")
-    assert runner._sources() == [("tavily", tavily.fetch)]
+    sources = runner._sources()
+    names = [name for name, _ in sources]
+    # Tavily runs alongside the seed fallback so the pipeline always has signal.
+    assert names[0] == "tavily"
+    assert "seed" in names
 
 
 def test_thread_metadata():

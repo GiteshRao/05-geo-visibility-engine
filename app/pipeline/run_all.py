@@ -33,7 +33,7 @@ def run_full_pipeline(db: Session, progress=lambda stage: None) -> dict:
 
     result: dict = {"run_date": run_date}
     progress("Collecting signals")
-    result["collect"] = collect_all(db)
+    result["collect"] = collect_all(db, include_seed=not get_settings().tavily_api_key)
     progress("Checking competitors")
     result["websites"] = collect_websites()
     progress("Grouping discussions")

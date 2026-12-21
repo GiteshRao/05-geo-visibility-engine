@@ -47,7 +47,7 @@ def test_metrics_and_review_page(monkeypatch):
         assert restore_empty(db)
         data = snapshot(db)
     ev = data["evaluation"]
-    assert [m["count"] for m in ev["metrics"][:4]] == [50,45,34,10]
+    assert [m["count"] for m in ev["metrics"][:4]] == [50,45,34,11]
     assert ev["empty"] == 20 and len(ev["changes"]) == 5
     assert ev["metrics"][5]["count"] == 0
     assert ev["metrics"][7]["count"] == 3
@@ -70,7 +70,7 @@ def test_manual_run_does_not_overwrite_scheduled_result(monkeypatch):
     with SessionLocal() as db:
         monitor.record(db,result,scheduled=True)
         monitor.record(db,result)
-    assert monitor.last_weekly() == dict(day="2026-12-21",status="partial",fresh=24)
+    assert monitor.last_weekly() == dict(day="2026-12-21",status="partial",fresh=24,added=0)
 
 
 def test_url_annotations_are_counted_once():

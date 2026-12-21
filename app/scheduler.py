@@ -51,6 +51,11 @@ def _is_empty() -> bool:
 def start_scheduler() -> BackgroundScheduler:
     settings = get_settings()
     scheduler = BackgroundScheduler(timezone="UTC")
+    from app.weekly import hosted
+    if hosted():
+        # GitHub Actions owns the clock on Render, including cold starts.
+        scheduler.start()
+        return scheduler
     scheduler.add_job(
         _job,
         "cron",

@@ -20,7 +20,7 @@ def _example_urls(db: Session, group_id: str, limit: int = 3) -> list[str]:
             select(Signal.url)
             .join(SignalGroupMap, SignalGroupMap.signal_id == Signal.id)
             .where(SignalGroupMap.group_id == group_id, Signal.url.is_not(None))
-            .order_by(Signal.score.desc())
+            .order_by(Signal.created_utc.desc().nullslast(), Signal.score.desc(), Signal.id)
         )
         .all()
     )

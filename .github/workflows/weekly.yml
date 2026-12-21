@@ -1,41 +1,27 @@
-name: Verify weekly Render collection
+name: Weekly Pilgrim collection
 on:
   schedule:
-    - cron: '52 1 * * 1'
+    - cron: '0 2 * * 1'
   workflow_dispatch:
-permissions: {}
+  push:
+    branches: [main]
+    paths: ['.github/commission-weekly.txt']
+permissions:
+  contents: write
+  id-token: write
+concurrency:
+  group: pilgrim-weekly
+  cancel-in-progress: false
 jobs:
-  weekly:
+  collect:
+    if: github.repository == 'GiteshRao/05-geo-visibility-engine' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 28
+    timeout-minutes: 30
     steps:
-      - name: Wake the service and check the scheduled measurement
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run protected collector and archive public assessment
         env:
-          EVENT: ${{ github.event_name }}
-        run: |
-          python3 - <<'PY'
-          from datetime import datetime, timezone
-          import json, os, time, urllib.request
-          url = 'https://pilgrim-geo-visibility-veq6.onrender.com/health'
-          today = datetime.now(timezone.utc).date().isoformat()
-          for check in range(26):
-              try:
-                  with urllib.request.urlopen(url, timeout=80) as response:
-                      data = json.load(response)
-              except (OSError, ValueError):
-                  time.sleep(30)
-                  continue
-              if not data.get('scheduler'):
-                  raise SystemExit('Scheduler offline')
-              run = data.get('weekly') or {}
-              print('Scheduled measurement', run, flush=True)
-              if os.environ['EVENT'] == 'workflow_dispatch':
-                  break
-              if run.get('day') == today:
-                  if run.get('status') != 'complete':
-                      raise SystemExit('Check coverage in Monitoring')
-                  break
-              time.sleep(55)
-          else:
-              raise SystemExit('No weekly completion recorded. Check Render logs.')
-          PY
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/weekly_cloud.py

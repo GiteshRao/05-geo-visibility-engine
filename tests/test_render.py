@@ -12,7 +12,7 @@ def test_fresh_assessment_service(monkeypatch):
     with TestClient(app) as c:
         snap = c.get("/api/snapshot").json()
         assert len(snap["answers"]) == 100
-        assert len(snap["questions"]) == 64
+        assert len(snap["questions"]) == 36
         assert len(snap["drafts"]) == 3
         assert c.get("/api/assessment.pdf").content.startswith(b"%PDF")
         assert c.post("/run").status_code == 401
@@ -46,3 +46,37 @@ def test_background_progress_and_recovery(monkeypatch):
         assert state["status"] == "done"
         assert state["fresh"] == state["expected"] > 0
         assert state["retained"] == 0
+
+
+def test_automation_boundaries(monkeypatch):
+    from app import weekly
+    monkeypatch.setattr(weekly, "hosted", lambda: False)
+    with TestClient(app) as c:
+        assert c.post("/weekly").status_code == 403
+        assert c.get("/weekly/archive").status_code == 403
+
+
+def test_weekly_round_trip(monkeypatch):
+    from app import weekly
+    from app.db import Base,engine
+    from app.dashboard import snapshot
+    from types import SimpleNamespace
+    from app import monitor
+    with SessionLocal() as db:
+        assert restore_empty(db)
+        original = snapshot(db)
+        payload = weekly.archive(db)
+        assert "studio_drafts" not in payload["data"]
+        assert not any("author" in row or "body" in row for row in payload["data"]["signals"])
+        payload["history"] = {"2026-12-21":{"weekly":{"status":"complete","fresh":50},"warnings":[],"delivery":"Not sent"}}
+    Base.metadata.drop_all(engine)
+    Base.metadata.create_all(engine)
+    monkeypatch.setattr(weekly, "hosted", lambda: True)
+    monkeypatch.setattr(weekly, "archive_state", "initial")
+    monkeypatch.setattr(weekly.httpx, "get", lambda *a,**kw: SimpleNamespace(
+        status_code=200,raise_for_status=lambda:None,json=lambda:payload))
+    with SessionLocal() as db:
+        weekly.restore(db)
+        assert weekly.archive_state == "restored"
+        assert monitor.last_weekly()["fresh"] == 50
+        assert snapshot(db)["answers"] == original["answers"]

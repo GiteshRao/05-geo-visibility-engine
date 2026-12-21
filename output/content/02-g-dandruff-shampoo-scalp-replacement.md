@@ -4,6 +4,8 @@ Start with a photo of the old bottle's back label. The front might say “anti-d
 
 **Compare the labels.** Look for the active ingredient, its strength if listed, and the recommended wash frequency. If the old formula suited you, take the photo to a pharmacist and ask which local options have a similar formulation.
 
+**Shopping in India?** Open the [Pilgrim Australian Tea Tree shampoo and conditioner set](https://discoverpilgrim.com/products/australian-tea-tree-non-drying-anti-dandruff-shampoo-conditioner-combo-3) and compare the shampoo label with your photo. Check the shampoo separately from the conditioner. A similar product name does not establish that the formulas are interchangeable.
+
 **Check the clock.** Some shampoos need a few minutes on the scalp before rinsing. Read the directions before stepping into the shower so you know how long to leave yours on.
 
 **Keep the comparison simple.** Try one change at a time. If flaking persists or your scalp feels irritated, ask a dermatologist for guidance before buying another bottle.

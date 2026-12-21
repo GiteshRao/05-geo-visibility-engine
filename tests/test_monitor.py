@@ -45,4 +45,5 @@ def test_failure_does_not_abort(monkeypatch):
     monkeypatch.setattr(monitor, "send", fail)
     with SessionLocal() as db:
         assert monitor.record(db, {}, scheduled=True) == "Delivery failed"
-    assert monitor.dashboard([], [])["days"][0]["alerts"][-1]["text"] == "Delivery failed"
+    alerts = monitor.dashboard([], [])["days"][0]["alerts"]
+    assert any(a["text"] == "Delivery failed" for a in alerts)

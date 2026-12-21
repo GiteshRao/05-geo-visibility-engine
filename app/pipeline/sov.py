@@ -89,12 +89,14 @@ def run_sov(db: Session, run_date: str | None = None, models: list[str] | None =
         mention_counts = {brand: 0 for brand in BRANDS}
         citation_totals = {brand: 0 for brand in BRANDS}
 
+        answered = 0
         for question in questions:
             try:
                 result = adapter.answer(question)
             except Exception as exc:  # noqa: BLE001 - skip one question, keep the run
                 logger.warning("answer failed (%s / %s): %s", model, question, exc)
                 continue
+            answered += 1
             haystack = result.text + " " + " ".join(result.citations)
             brands = detect_brands(haystack)
             for brand in brands:
@@ -111,6 +113,15 @@ def run_sov(db: Session, run_date: str | None = None, models: list[str] | None =
                     citations=result.citations,
                 )
             )
+        ai_run.total_questions = answered
+        if answered != len(questions):
+            ai_run.error = f"Received {answered} of {len(questions)} answers"
+        if not answered:
+            ai_run.status = "failed"
+            ai_run.finished_at = utcnow()
+            db.commit()
+            results[model] = {"total_questions": 0, "mentions": {}}
+            continue
         db.commit()
 
         for brand in BRANDS:
@@ -120,20 +131,20 @@ def run_sov(db: Session, run_date: str | None = None, models: list[str] | None =
                     model=model,
                     brand=brand,
                     answers_mentioning=mention_counts[brand],
-                    total_questions=len(questions),
+                    total_questions=answered,
                     citation_count=citation_totals[brand],
                 )
             )
-        ai_run.status = "success"
+        ai_run.status = "partial" if ai_run.error else "success"
         ai_run.finished_at = utcnow()
         db.commit()
 
         results[model] = {
-            "total_questions": len(questions),
+            "total_questions": answered,
             "mentions": {b: c for b, c in mention_counts.items() if c},
         }
 
-    pipeline.status = "success"
+    pipeline.status = "success" if all(r["total_questions"] == len(questions) for r in results.values()) else "partial"
     pipeline.finished_at = utcnow()
     pipeline.notes = f"models={models}"
     db.commit()

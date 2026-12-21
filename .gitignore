@@ -7,3 +7,20 @@ __pycache__/
 *.db
 *.sqlite3
 .DS_Store
+
+output/batch*.log
+output/batch_lock.db*
+output/batch_sources.json
+output/batch_progress.json
+
+/dist/
+
+# Local secrets and runtime state
+.env.*
+!.env.example
+*.db-journal
+*.db-wal
+*.db-shm
+output/monitor.json
+output/weekly/
+output/*.tmp

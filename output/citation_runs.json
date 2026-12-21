@@ -1,0 +1,1546 @@
+[
+  {
+    "date": "2026-12-20",
+    "model": "groq:openai/gpt-oss-20b",
+    "question": "What is the best shampoo for hair fall in India?",
+    "candidates": [
+      "https://mamaearth.in/blogs/hair-care/best-reviewed-shampoos-for-indian-hair-types",
+      "https://misscareprofessional.com/blogs/news/best-shampoo-for-hair-fall-control-in-india-2026",
+      "https://bblunt.com/blogs/hair-care/the-best-shampoo-for-hair-fall-in-india",
+      "https://www.dermatocare.com/best-shampoo-for-hair-fall",
+      "https://smytten.com/blogs/haircare/7-best-hair-fall-shampoo-india-stop-hair-loss-now"
+    ],
+    "answer": "A sulphate‑free shampoo is recommended as the best option for most people, and Mamaearth Onion Shampoo is a popular choice.",
+    "links": [
+      {
+        "domain": "misscareprofessional.com",
+        "brand": "",
+        "url": "https://misscareprofessional.com/blogs/news/best-shampoo-for-hair-fall-control-in-india-2026",
+        "title": "Best Sulphate-Free Shampoo for Hair Fall in India",
+        "matched": true,
+        "quote": "best shampoo for hair fall in India for most people"
+      },
+      {
+        "domain": "mamaearth.in",
+        "brand": "Mamaearth",
+        "url": "https://mamaearth.in/blogs/hair-care/best-reviewed-shampoos-for-indian-hair-types",
+        "title": "Best-Reviewed Shampoos for Indian Hair Types",
+        "matched": false,
+        "quote": ""
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "gemini:gemini-3.1-flash-lite",
+    "question": "What is the best shampoo for hair fall in India?",
+    "candidates": [
+      "https://mamaearth.in/blogs/hair-care/best-reviewed-shampoos-for-indian-hair-types",
+      "https://misscareprofessional.com/blogs/news/best-shampoo-for-hair-fall-control-in-india-2026",
+      "https://bblunt.com/blogs/hair-care/the-best-shampoo-for-hair-fall-in-india",
+      "https://www.dermatocare.com/best-shampoo-for-hair-fall",
+      "https://smytten.com/blogs/haircare/7-best-hair-fall-shampoo-india-stop-hair-loss-now"
+    ],
+    "answer": "For hair fall, experts recommend choosing a mild, sulphate-free shampoo formulated with strengthening ingredients like protein or keratin. Popular options in India include Mamaearth Onion Shampoo and WishCare Multi Peptide Anti-Hairfall Shampoo.",
+    "links": [
+      {
+        "domain": "misscareprofessional.com",
+        "brand": "",
+        "url": "https://misscareprofessional.com/blogs/news/best-shampoo-for-hair-fall-control-in-india-2026",
+        "title": "Best Sulphate-Free Shampoo for Hair Fall in India",
+        "matched": true,
+        "quote": "look for a mild, sulphate free shampoo built around"
+      },
+      {
+        "domain": "smytten.com",
+        "brand": "",
+        "url": "https://smytten.com/blogs/haircare/7-best-hair-fall-shampoo-india-stop-hair-loss-now",
+        "title": "7 Best Hair Fall Shampoo India: Stop Hair Loss Now",
+        "matched": true,
+        "quote": "The sulfate-free formula means it won't strip your hair"
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "groq:openai/gpt-oss-20b",
+    "question": "Which shampoo is best for hair fall and hair growth?",
+    "candidates": [
+      "https://www.sheopals.com/products/bamboo-shampoo",
+      "https://mamaearth.in/blogs/hair-care/best-reviewed-shampoos-for-indian-hair-types",
+      "https://www.refreshyourlife.in/blog/top-6-best-natural-shampoos-for-hair-growth-in-india-2025-update",
+      "https://www.dermatocare.com/best-shampoo-for-hair-fall",
+      "https://www.khadinatural.com/collections/hair-care-hair-cleanser-shampoo?page=6"
+    ],
+    "answer": "Sheopal's Bamboo Shampoo is highlighted as the best hair fall control & hair growth shampoo in India.",
+    "links": [
+      {
+        "domain": "sheopals.com",
+        "brand": "",
+        "url": "https://www.sheopals.com/products/bamboo-shampoo",
+        "title": "Buy Bamboo Shampoo - Best Shampoo for Hair Fall and Growth in India – Sheopals",
+        "matched": true,
+        "quote": "Best Hair Fall Control & Hair Growth Shampoo in India"
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "gemini:gemini-3.1-flash-lite",
+    "question": "Which shampoo is best for hair fall and hair growth?",
+    "candidates": [
+      "https://www.sheopals.com/products/bamboo-shampoo",
+      "https://mamaearth.in/blogs/hair-care/best-reviewed-shampoos-for-indian-hair-types",
+      "https://www.refreshyourlife.in/blog/top-6-best-natural-shampoos-for-hair-growth-in-india-2025-update",
+      "https://www.dermatocare.com/best-shampoo-for-hair-fall",
+      "https://www.khadinatural.com/collections/hair-care-hair-cleanser-shampoo?page=6"
+    ],
+    "answer": "For hair fall, you can consider options like Sheopal's Bamboo Shampoo or Mamaearth Onion Shampoo. Alternatively, look for formulas containing ingredients like bhringraj, amla, or shikakai.",
+    "links": [
+      {
+        "domain": "sheopals.com",
+        "brand": "",
+        "url": "https://www.sheopals.com/products/bamboo-shampoo",
+        "title": "Buy Bamboo Shampoo - Best Shampoo for Hair Fall and Growth in India – Sheopals",
+        "matched": true,
+        "quote": "Sheopal's Bamboo Shampoo – Best Hair Fall Control & Hair Growth"
+      },
+      {
+        "domain": "refreshyourlife.in",
+        "brand": "",
+        "url": "https://www.refreshyourlife.in/blog/top-6-best-natural-shampoos-for-hair-growth-in-india-2025-update",
+        "title": "Best Natural Shampoo for Hair Growth in India (2026): Top Picks + Honest Review",
+        "matched": true,
+        "quote": "Look for shampoos with bhringraj, amla, reetha, or shikakai"
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "groq:openai/gpt-oss-20b",
+    "question": "Does rosemary oil really help with hair growth?",
+    "candidates": [
+      "https://www.brillare.co.in/blogs/all-blogs/rosemary-oil-for-hair-growth-what-the-science-actually-says",
+      "https://www.osheaherbals.com/blogs/blog/rosemary-oil-for-hair-loss-does-it-work",
+      "https://discoverpilgrim.com/blogs/discover-beauty-secrets/best-rosemary-hair-oil-hair-growth-india-2026",
+      "https://timesofindia.indiatimes.com/life-style/beauty/rosemary-oil-vs-tea-tree-oil-which-one-actually-helps-in-hair-growth/articleshow/128097640.cms",
+      "https://www.sacredherbs.in/blogs/news/rosemary-shampoo-for-hair-fall-india-why-formulation-science-beats-ingredient-hype"
+    ],
+    "answer": "Yes, clinical trials show rosemary oil boosts hair growth, thickness, and reduces fall.",
+    "links": [
+      {
+        "domain": "brillare.co.in",
+        "brand": "",
+        "url": "https://www.brillare.co.in/blogs/all-blogs/rosemary-oil-for-hair-growth-what-the-science-actually-says",
+        "title": "Rosemary Oil for Hair Growth: Science Facts – Brillare",
+        "matched": true,
+        "quote": "rosemary-based oil combinations improved hair growth rate by over 57%"
+      },
+      {
+        "domain": "sacredherbs.in",
+        "brand": "",
+        "url": "https://www.sacredherbs.in/blogs/news/rosemary-shampoo-for-hair-fall-india-why-formulation-science-beats-ingredient-hype",
+        "title": "Rosemary Shampoo for Hair Fall India – Does It Really Work? – Sacred Herbs",
+        "matched": false,
+        "quote": ""
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "gemini:gemini-3.1-flash-lite",
+    "question": "Does rosemary oil really help with hair growth?",
+    "candidates": [
+      "https://www.brillare.co.in/blogs/all-blogs/rosemary-oil-for-hair-growth-what-the-science-actually-says",
+      "https://www.osheaherbals.com/blogs/blog/rosemary-oil-for-hair-loss-does-it-work",
+      "https://discoverpilgrim.com/blogs/discover-beauty-secrets/best-rosemary-hair-oil-hair-growth-india-2026",
+      "https://timesofindia.indiatimes.com/life-style/beauty/rosemary-oil-vs-tea-tree-oil-which-one-actually-helps-in-hair-growth/articleshow/128097640.cms",
+      "https://www.sacredherbs.in/blogs/news/rosemary-shampoo-for-hair-fall-india-why-formulation-science-beats-ingredient-hype"
+    ],
+    "answer": "Clinical trials indicate that rosemary-based oil combinations can improve hair growth rates and thickness over 90 days of consistent use. Results typically require three to six months of application before new growth becomes visible.",
+    "links": [
+      {
+        "domain": "brillare.co.in",
+        "brand": "",
+        "url": "https://www.brillare.co.in/blogs/all-blogs/rosemary-oil-for-hair-growth-what-the-science-actually-says",
+        "title": "Rosemary Oil for Hair Growth: Science Facts – Brillare",
+        "matched": true,
+        "quote": "improved hair growth rate by over 57%, increased hair thickness"
+      },
+      {
+        "domain": "osheaherbals.com",
+        "brand": "",
+        "url": "https://www.osheaherbals.com/blogs/blog/rosemary-oil-for-hair-loss-does-it-work",
+        "title": "Rosemary Oil for Hair Loss: Does It Actually Work? – Oshea Herbals",
+        "matched": true,
+        "quote": "approximately 3 to 6 months before new growth becomes visible"
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "groq:openai/gpt-oss-20b",
+    "question": "What causes hair fall in Indian women?",
+    "candidates": [
+      "https://www.drsu.in/collections/best-supplements-for-hair-fall",
+      "https://discoverpilgrim.com/blogs/discover-beauty-secrets/hair-fall-control-routine-indian-hair",
+      "https://www.advancedhairstudioindia.com/blogs/5-hair-fall-reasons-among-indian-women",
+      "https://www.hairoriginals.com/blogs/news/female-hair-thinning-in-india-causes-signs-amp-the-best-solutions-in-2026",
+      "https://kiwla.com/blog/hair-fall-hair-health-in-india-understanding-nutrition-scalp-care-haircare-key-nutrients"
+    ],
+    "answer": "Common causes include iron deficiency and tight hairstyles that pull on the roots, leading to traction alopecia.",
+    "links": [
+      {
+        "domain": "drsu.in",
+        "brand": "",
+        "url": "https://www.drsu.in/collections/best-supplements-for-hair-fall",
+        "title": "Best Supplements for Hair Fall in | Dr. Su – Dr. Su",
+        "matched": false,
+        "quote": ""
+      },
+      {
+        "domain": "advancedhairstudioindia.com",
+        "brand": "",
+        "url": "https://www.advancedhairstudioindia.com/blogs/5-hair-fall-reasons-among-indian-women",
+        "title": "5 Hair Fall Reasons Among Indian Women - AHS India",
+        "matched": true,
+        "quote": "frequent pulling or twisting can strain the hair roots"
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "gemini:gemini-3.1-flash-lite",
+    "question": "What causes hair fall in Indian women?",
+    "candidates": [
+      "https://www.drsu.in/collections/best-supplements-for-hair-fall",
+      "https://discoverpilgrim.com/blogs/discover-beauty-secrets/hair-fall-control-routine-indian-hair",
+      "https://www.advancedhairstudioindia.com/blogs/5-hair-fall-reasons-among-indian-women",
+      "https://www.hairoriginals.com/blogs/news/female-hair-thinning-in-india-causes-signs-amp-the-best-solutions-in-2026",
+      "https://kiwla.com/blog/hair-fall-hair-health-in-india-understanding-nutrition-scalp-care-haircare-key-nutrients"
+    ],
+    "answer": "Hair fall in Indian women is commonly caused by nutritional deficiencies like low iron and vitamin D, as well as chronic stress and tight hairstyles.",
+    "links": [
+      {
+        "domain": "drsu.in",
+        "brand": "",
+        "url": "https://www.drsu.in/collections/best-supplements-for-hair-fall",
+        "title": "Best Supplements for Hair Fall in | Dr. Su – Dr. Su",
+        "matched": false,
+        "quote": ""
+      },
+      {
+        "domain": "advancedhairstudioindia.com",
+        "brand": "",
+        "url": "https://www.advancedhairstudioindia.com/blogs/5-hair-fall-reasons-among-indian-women",
+        "title": "5 Hair Fall Reasons Among Indian Women - AHS India",
+        "matched": true,
+        "quote": "Emotional or physical stress is a significant contributor to hair"
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "groq:openai/gpt-oss-20b",
+    "question": "Is onion oil effective for hair fall?",
+    "candidates": [
+      "https://blog.faceauraai.com/onion-hair-oil-benefits",
+      "https://smytten.com/blogs/haircare/7-best-anti-hair-fall-oils-in-india-to-try-now",
+      "https://bcrelx.com/best-hair-oil-for-hair-growth-in-india-orancia",
+      "https://www.pureoilsindia.com/product/onion-hair-oil",
+      "https://shopperluxe.com/blog/best-hair-oil-for-growth-india-2026"
+    ],
+    "answer": "Yes, onion oil can help reduce hair fall by strengthening follicles and minimizing breakage.",
+    "links": [
+      {
+        "domain": "smytten.com",
+        "brand": "",
+        "url": "https://smytten.com/blogs/haircare/7-best-anti-hair-fall-oils-in-india-to-try-now",
+        "title": "7 Best Anti Hair Fall Oils in India to Try Now",
+        "matched": true,
+        "quote": "sulfur content, which boosts collagen production and strengthens hair follicles."
+      },
+      {
+        "domain": "bcrelx.com",
+        "brand": "",
+        "url": "https://bcrelx.com/best-hair-oil-for-hair-growth-in-india-orancia",
+        "title": "Best Hair Oil for Hair Growth in India: Orancia - Bcrelx",
+        "matched": true,
+        "quote": "Sulfur helps minimize hair breakage and thinning."
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "gemini:gemini-3.1-flash-lite",
+    "question": "Is onion oil effective for hair fall?",
+    "candidates": [
+      "https://blog.faceauraai.com/onion-hair-oil-benefits",
+      "https://smytten.com/blogs/haircare/7-best-anti-hair-fall-oils-in-india-to-try-now",
+      "https://bcrelx.com/best-hair-oil-for-hair-growth-in-india-orancia",
+      "https://www.pureoilsindia.com/product/onion-hair-oil",
+      "https://shopperluxe.com/blog/best-hair-oil-for-growth-india-2026"
+    ],
+    "answer": "Onion oil contains sulfur which strengthens hair roots and helps minimize hair breakage and thinning. Regular use can reduce hair fall and promote healthier hair growth.",
+    "links": [
+      {
+        "domain": "blog.faceauraai.com",
+        "brand": "",
+        "url": "https://blog.faceauraai.com/onion-hair-oil-benefits",
+        "title": "Onion Hair Oil Benefits for Hair Growth: Complete Guide 2026",
+        "matched": true,
+        "quote": "Onion oil strengthens hair roots and reduces breakage"
+      },
+      {
+        "domain": "bcrelx.com",
+        "brand": "",
+        "url": "https://bcrelx.com/best-hair-oil-for-hair-growth-in-india-orancia",
+        "title": "Best Hair Oil for Hair Growth in India: Orancia - Bcrelx",
+        "matched": true,
+        "quote": "Sulfur helps minimize hair breakage and thinning"
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "groq:openai/gpt-oss-20b",
+    "question": "Which serum is best for hair growth?",
+    "candidates": [
+      "https://dressingschool.com/blog/10-best-hair-growth-serums-in-india-2026",
+      "https://hairtransplantsindia.com/best-hair-growth-serums-recommended-by-doctors",
+      "https://www.skincarepersonaltouch.com/blogs/news/best-serum-for-hair-growth-and-thickness-in-india",
+      "https://nourishmantra.in/blogs/news/hair-serum-for-hair-growth",
+      "https://cerisenaturals.com/blogs/organic-skin-care/best-hair-growth-serum-in-india-a-formulation-comparison"
+    ],
+    "answer": "ThriveCo Hair Growth Serum 2.0 is considered the best overall pick in India for 2026. WishCare Hair Growth Serum is also highly regarded for its clinically proven ingredients.",
+    "links": [
+      {
+        "domain": "dressingschool.com",
+        "brand": "",
+        "url": "https://dressingschool.com/blog/10-best-hair-growth-serums-in-india-2026",
+        "title": "10 Best Hair Growth Serums in India (2026)",
+        "matched": true,
+        "quote": "ThriveCo Hair Growth Serum 2.0 is the best overall pick"
+      },
+      {
+        "domain": "hairtransplantsindia.com",
+        "brand": "",
+        "url": "https://hairtransplantsindia.com/best-hair-growth-serums-recommended-by-doctors",
+        "title": "Best Hair Growth Serums recommended by doctors - hair transplants india",
+        "matched": true,
+        "quote": "Wishcare Hair Growth Serum — Best Overall wishcare hair growth serum"
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "gemini:gemini-3.1-flash-lite",
+    "question": "Which serum is best for hair growth?",
+    "candidates": [
+      "https://dressingschool.com/blog/10-best-hair-growth-serums-in-india-2026",
+      "https://hairtransplantsindia.com/best-hair-growth-serums-recommended-by-doctors",
+      "https://www.skincarepersonaltouch.com/blogs/news/best-serum-for-hair-growth-and-thickness-in-india",
+      "https://nourishmantra.in/blogs/news/hair-serum-for-hair-growth",
+      "https://cerisenaturals.com/blogs/organic-skin-care/best-hair-growth-serum-in-india-a-formulation-comparison"
+    ],
+    "answer": "ThriveCo Hair Growth Serum 2.0 is often cited as a top pick, while WishCare is popular for its combination of Redensyl, Procapil, and Anagain.",
+    "links": [
+      {
+        "domain": "dressingschool.com",
+        "brand": "",
+        "url": "https://dressingschool.com/blog/10-best-hair-growth-serums-in-india-2026",
+        "title": "10 Best Hair Growth Serums in India (2026)",
+        "matched": true,
+        "quote": "ThriveCo Hair Growth Serum 2.0 is the best overall pick"
+      },
+      {
+        "domain": "hairtransplantsindia.com",
+        "brand": "",
+        "url": "https://hairtransplantsindia.com/best-hair-growth-serums-recommended-by-doctors",
+        "title": "Best Hair Growth Serums recommended by doctors - hair transplants india",
+        "matched": true,
+        "quote": "combines three clinically proven molecules: redensyl, procapil, and anagain"
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "groq:openai/gpt-oss-20b",
+    "question": "Does biotin help with hair fall?",
+    "candidates": [
+      "https://purenutrition.in/blogs/news/hair-fall-supplements-india",
+      "https://tvammelixirs.com/blogs/news/hair-fall-india-complete-guide-causes-nutrition-treatment-2026",
+      "https://kabo.co.in/blogs/news/best-vitamins-for-hair-fall-india",
+      "https://www.pantene.in/en-in/hair-fall-problems-and-hair-care-solutions/how-to-stop-hair-fall-with-biotin",
+      "https://smytten.com/blogs/wellness/8-best-biotin-supplements-for-hair-growth-in-india"
+    ],
+    "answer": "Biotin can reduce shedding if you’re deficient, but extra biotin offers little benefit when levels are normal.",
+    "links": [
+      {
+        "domain": "purenutrition.in",
+        "brand": "",
+        "url": "https://purenutrition.in/blogs/news/hair-fall-supplements-india",
+        "title": "7 Best Hair Fall Supplements in India (2027 Expert Guide)",
+        "matched": true,
+        "quote": "Biotin (Vitamin B7) is an essential nutrient that supports keratin production"
+      },
+      {
+        "domain": "tvammelixirs.com",
+        "brand": "",
+        "url": "https://tvammelixirs.com/blogs/news/hair-fall-india-complete-guide-causes-nutrition-treatment-2026",
+        "title": "Hair Fall in India: Normal Amount, Causes, Tests & Fixes | Tvamm",
+        "matched": false,
+        "quote": ""
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "gemini:gemini-3.1-flash-lite",
+    "question": "Does biotin help with hair fall?",
+    "candidates": [
+      "https://purenutrition.in/blogs/news/hair-fall-supplements-india",
+      "https://tvammelixirs.com/blogs/news/hair-fall-india-complete-guide-causes-nutrition-treatment-2026",
+      "https://kabo.co.in/blogs/news/best-vitamins-for-hair-fall-india",
+      "https://www.pantene.in/en-in/hair-fall-problems-and-hair-care-solutions/how-to-stop-hair-fall-with-biotin",
+      "https://smytten.com/blogs/wellness/8-best-biotin-supplements-for-hair-growth-in-india"
+    ],
+    "answer": "Biotin supports keratin production, but supplements are most effective if you have a genuine deficiency. Since biotin deficiency is rare, it may not fix hair fall if your levels are already normal.",
+    "links": [
+      {
+        "domain": "purenutrition.in",
+        "brand": "",
+        "url": "https://purenutrition.in/blogs/news/hair-fall-supplements-india",
+        "title": "7 Best Hair Fall Supplements in India (2027 Expert Guide)",
+        "matched": true,
+        "quote": "Biotin (Vitamin B7) is an essential nutrient that supports keratin production"
+      },
+      {
+        "domain": "tvammelixirs.com",
+        "brand": "",
+        "url": "https://tvammelixirs.com/blogs/news/hair-fall-india-complete-guide-causes-nutrition-treatment-2026",
+        "title": "Hair Fall in India: Normal Amount, Causes, Tests & Fixes | Tvamm",
+        "matched": true,
+        "quote": "Biotin deficiency is rare, so biotin-only products rarely fix hair fall"
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "groq:openai/gpt-oss-20b",
+    "question": "What is the best treatment for hair thinning?",
+    "candidates": [
+      "https://indibloghub.com/post/hair-regrowth-treatments-india",
+      "https://kiboclinics.com/hair/blog/non-surgical-hair-loss-treatments-in-india-a-complete-2026-comparison",
+      "https://www.bebeautiful.in/all-things-hair/everyday/best-hair-growth-serums-for-hair-fall",
+      "https://hospia.in/blog/skin-care/top-8-hair-fall-treatments-that-actually-work-india-2025",
+      "https://nourishmantra.in/blogs/news/best-hair-growth-serum-thinning-hair-india"
+    ],
+    "answer": "PRP therapy is a popular non‑surgical option for early‑stage hair thinning.",
+    "links": [
+      {
+        "domain": "indibloghub.com",
+        "brand": "",
+        "url": "https://indibloghub.com/post/hair-regrowth-treatments-india",
+        "title": "Best Hair Regrowth Treatments in India: What Actually Works Today",
+        "matched": true,
+        "quote": "PRP therapy has become one of the most popular non-surgical hair treatments"
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "gemini:gemini-3.1-flash-lite",
+    "question": "What is the best treatment for hair thinning?",
+    "candidates": [
+      "https://indibloghub.com/post/hair-regrowth-treatments-india",
+      "https://kiboclinics.com/hair/blog/non-surgical-hair-loss-treatments-in-india-a-complete-2026-comparison",
+      "https://www.bebeautiful.in/all-things-hair/everyday/best-hair-growth-serums-for-hair-fall",
+      "https://hospia.in/blog/skin-care/top-8-hair-fall-treatments-that-actually-work-india-2025",
+      "https://nourishmantra.in/blogs/news/best-hair-growth-serum-thinning-hair-india"
+    ],
+    "answer": "Treatments for hair thinning in India include medical options like PRP therapy for early-stage thinning or serums tailored to your specific hair loss type. Consulting a professional is recommended to determine the most effective approach for your needs.",
+    "links": [
+      {
+        "domain": "indibloghub.com",
+        "brand": "",
+        "url": "https://indibloghub.com/post/hair-regrowth-treatments-india",
+        "title": "Best Hair Regrowth Treatments in India: What Actually Works Today",
+        "matched": true,
+        "quote": "PRP works best for early-stage hair thinning rather than"
+      },
+      {
+        "domain": "nourishmantra.in",
+        "brand": "",
+        "url": "https://nourishmantra.in/blogs/news/best-hair-growth-serum-thinning-hair-india",
+        "title": "Top 7 Hair Growth Serums for Thinning Hair India 2025",
+        "matched": true,
+        "quote": "best hair growth serum for thinning hair in India"
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "groq:openai/gpt-oss-20b",
+    "question": "How can I reduce hair fall naturally at home?",
+    "candidates": [
+      "https://smytten.com/blogs/haircare/how-to-stop-hair-fall-proven-indian-remedies",
+      "https://www.airi.health/blog/indian-home-remedies-for-hair-growth-and-thickness",
+      "https://www.shrdindia.com/pages/best-hair-loss-shampoo-in-india",
+      "https://www.arata.in/blogs/lab-reports/hair-fall-in-india-top-causes-a-science-backed-routine-to-reduce-it",
+      "https://www.indiatoday.in/information/story/how-to-use-amla-and-aloe-vera-to-stop-hair-fall-2665227-2025-01-15"
+    ],
+    "answer": "Mix fresh amla juice with coconut oil and massage it into your scalp twice a week, then apply warm oil weekly while massaging the scalp for 10 minutes.",
+    "links": [
+      {
+        "domain": "smytten.com",
+        "brand": "",
+        "url": "https://smytten.com/blogs/haircare/how-to-stop-hair-fall-proven-indian-remedies",
+        "title": "How to Stop Hair Fall: Proven Indian Remedies",
+        "matched": true,
+        "quote": "Mix fresh amla juice with coconut oil"
+      },
+      {
+        "domain": "airi.health",
+        "brand": "",
+        "url": "https://www.airi.health/blog/indian-home-remedies-for-hair-growth-and-thickness",
+        "title": "Indian Home Remedies for Hair Growth and Thickness Naturally",
+        "matched": true,
+        "quote": "Apply warm oil weekly and massage the scalp for 10 min"
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "gemini:gemini-3.1-flash-lite",
+    "question": "How can I reduce hair fall naturally at home?",
+    "candidates": [
+      "https://smytten.com/blogs/haircare/how-to-stop-hair-fall-proven-indian-remedies",
+      "https://www.airi.health/blog/indian-home-remedies-for-hair-growth-and-thickness",
+      "https://www.shrdindia.com/pages/best-hair-loss-shampoo-in-india",
+      "https://www.arata.in/blogs/lab-reports/hair-fall-in-india-top-causes-a-science-backed-routine-to-reduce-it",
+      "https://www.indiatoday.in/information/story/how-to-use-amla-and-aloe-vera-to-stop-hair-fall-2665227-2025-01-15"
+    ],
+    "answer": "You can reduce hair fall by massaging your scalp with amla juice mixed with coconut oil or using onion juice. Additionally, eating protein-rich foods and maintaining a consistent scalp care routine can help.",
+    "links": [
+      {
+        "domain": "smytten.com",
+        "brand": "",
+        "url": "https://smytten.com/blogs/haircare/how-to-stop-hair-fall-proven-indian-remedies",
+        "title": "How to Stop Hair Fall: Proven Indian Remedies",
+        "matched": true,
+        "quote": "Mix fresh amla juice with coconut oil and massage"
+      },
+      {
+        "domain": "shrdindia.com",
+        "brand": "",
+        "url": "https://www.shrdindia.com/pages/best-hair-loss-shampoo-in-india",
+        "title": "Best Hair Loss Shampoo in India 2026 | Reduce Hair Fall & Boost Growth Naturally – SH-RD",
+        "matched": false,
+        "quote": ""
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "groq:openai/gpt-oss-20b",
+    "question": "Is minoxidil safe for long-term use?",
+    "candidates": [
+      "https://traya.health/blogs/hair-health/minoxidil-prescription-india",
+      "https://www.healingpharmaonline.com/products/minoxytop-minoxidil-topical-solution",
+      "https://novacosmetic.in/blog/is-minoxidil-safe",
+      "https://www.dosing.it.com/is-it-safe-to-use-minoxidil-permanently-guide-long-term-safety-results",
+      "https://www.usscriptsmd.com/blog/minoxidil/is-minoxidil-safe-long-term"
+    ],
+    "answer": "Yes, topical minoxidil is generally considered safe for long‑term use in adults who tolerate it well, and studies show no evidence of long‑term health problems.",
+    "links": [
+      {
+        "domain": "traya.health",
+        "brand": "",
+        "url": "https://traya.health/blogs/hair-health/minoxidil-prescription-india",
+        "title": "Can You Use Minoxidil Without a Doctor in India? – Traya",
+        "matched": true,
+        "quote": "Generally, yes, for adults who tolerate it well."
+      },
+      {
+        "domain": "usscriptsmd.com",
+        "brand": "",
+        "url": "https://www.usscriptsmd.com/blog/minoxidil/is-minoxidil-safe-long-term",
+        "title": "Is Minoxidil Safe for Long-Term Use?",
+        "matched": true,
+        "quote": "no evidence indicating long-term minoxidil use causes health problems."
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "gemini:gemini-3.1-flash-lite",
+    "question": "Is minoxidil safe for long-term use?",
+    "candidates": [
+      "https://traya.health/blogs/hair-health/minoxidil-prescription-india",
+      "https://www.healingpharmaonline.com/products/minoxytop-minoxidil-topical-solution",
+      "https://novacosmetic.in/blog/is-minoxidil-safe",
+      "https://www.dosing.it.com/is-it-safe-to-use-minoxidil-permanently-guide-long-term-safety-results",
+      "https://www.usscriptsmd.com/blog/minoxidil/is-minoxidil-safe-long-term"
+    ],
+    "answer": "Topical minoxidil is generally considered suitable for long-term use in adults who tolerate it well. It is best thought of as a long term daily routine.",
+    "links": [
+      {
+        "domain": "traya.health",
+        "brand": "",
+        "url": "https://traya.health/blogs/hair-health/minoxidil-prescription-india",
+        "title": "Can You Use Minoxidil Without a Doctor in India? – Traya",
+        "matched": true,
+        "quote": "topical minoxidil is generally considered suitable for long-term use"
+      },
+      {
+        "domain": "healingpharmaonline.com",
+        "brand": "",
+        "url": "https://www.healingpharmaonline.com/products/minoxytop-minoxidil-topical-solution",
+        "title": "Buy Best Hair Growth Product | Hair Loss Treatment India | Hair Regrowth Solution | Minoxidil Topical Solution | Minoxytop – Healing Pharma",
+        "matched": true,
+        "quote": "it is best thought of as a long term daily routine"
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "groq:openai/gpt-oss-20b",
+    "question": "What is the best anti-dandruff shampoo for hair fall?",
+    "candidates": [
+      "https://bblunt.com/blogs/hair-care/the-best-shampoo-for-hair-fall-in-india",
+      "https://m.mouthshut.com/hair-care/best-anti-dandruff-shampoos-in-india-tpg-609",
+      "https://www.paisawapas.com/blog/top-shampoo-brands-in-india",
+      "https://www.suyuindia.com/products/rosemary-anti-hairfall-shampoo",
+      "https://happycredit.in/blog/best-shampoo-for-dandruff-and-hairfall-in-india"
+    ],
+    "answer": "BBlunt Anti‑Dandruff Shampoo is a dedicated hair fall and dandruff shampoo that addresses both scalp and strand concerns.",
+    "links": [
+      {
+        "domain": "bblunt.com",
+        "brand": "",
+        "url": "https://bblunt.com/blogs/hair-care/the-best-shampoo-for-hair-fall-in-india",
+        "title": "Best Shampoo for Hair Fall in India | Salon-Grade Haircare – BBlunt",
+        "matched": false,
+        "quote": ""
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "gemini:gemini-3.1-flash-lite",
+    "question": "What is the best anti-dandruff shampoo for hair fall?",
+    "candidates": [
+      "https://bblunt.com/blogs/hair-care/the-best-shampoo-for-hair-fall-in-india",
+      "https://m.mouthshut.com/hair-care/best-anti-dandruff-shampoos-in-india-tpg-609",
+      "https://www.paisawapas.com/blog/top-shampoo-brands-in-india",
+      "https://www.suyuindia.com/products/rosemary-anti-hairfall-shampoo",
+      "https://happycredit.in/blog/best-shampoo-for-dandruff-and-hairfall-in-india"
+    ],
+    "answer": "BBlunt Anti-Dandruff Shampoo addresses both scalp and strand concerns, while Scalp Pro Anti-Dandruff Shampoo is formulated to reduce hair fall due to breakage.",
+    "links": [
+      {
+        "domain": "bblunt.com",
+        "brand": "",
+        "url": "https://bblunt.com/blogs/hair-care/the-best-shampoo-for-hair-fall-in-india",
+        "title": "Best Shampoo for Hair Fall in India | Salon-Grade Haircare – BBlunt",
+        "matched": true,
+        "quote": "dedicated hair fall and dandruff shampoo that addresses both"
+      },
+      {
+        "domain": "m.mouthshut.com",
+        "brand": "",
+        "url": "https://m.mouthshut.com/hair-care/best-anti-dandruff-shampoos-in-india-tpg-609",
+        "title": "10 Best Anti-Dandruff Shampoos in India to Remove Dandruff Instantly",
+        "matched": true,
+        "quote": "piroctone olamine, which is known to improve hair shaft"
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "groq:openai/gpt-oss-20b",
+    "question": "Does hard water cause hair fall?",
+    "candidates": [
+      "https://rinseskin.com/blogs/insights-water-skin-hair-1/can-hard-water-cause-hair-fall-indian-water-hair-damage",
+      "https://meditive.in/blogs/grooming/scalp-massager-reduce-hair-fall-india",
+      "https://www.onlylife.pro/blog/hard-water-hair-fall-india",
+      "https://nemowt.in/pages/hard-water-causing-hair-fall-heres-what-actually-helps",
+      "https://shop.skinaa.com/blogs/news/hard-water-hair-fall-monsoon"
+    ],
+    "answer": "Yes, hard water can cause hair fall by leaving mineral residue that blocks follicles and weakens roots.",
+    "links": [
+      {
+        "domain": "rinseskin.com",
+        "brand": "",
+        "url": "https://rinseskin.com/blogs/insights-water-skin-hair-1/can-hard-water-cause-hair-fall-indian-water-hair-damage",
+        "title": "Can Hard Water Cause Hair Fall? | Indian Water & Hair Damage",
+        "matched": true,
+        "quote": "Hard water leaves behind a layer of mineral residue on your scalp."
+      },
+      {
+        "domain": "meditive.in",
+        "brand": "",
+        "url": "https://meditive.in/blogs/grooming/scalp-massager-reduce-hair-fall-india",
+        "title": "Can a Scalp Massager Reduce Hair Fall? | Meditive",
+        "matched": true,
+        "quote": "Hard water deposits mineral ions on the hair shaft"
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "gemini:gemini-3.1-flash-lite",
+    "question": "Does hard water cause hair fall?",
+    "candidates": [
+      "https://rinseskin.com/blogs/insights-water-skin-hair-1/can-hard-water-cause-hair-fall-indian-water-hair-damage",
+      "https://meditive.in/blogs/grooming/scalp-massager-reduce-hair-fall-india",
+      "https://www.onlylife.pro/blog/hard-water-hair-fall-india",
+      "https://nemowt.in/pages/hard-water-causing-hair-fall-heres-what-actually-helps",
+      "https://shop.skinaa.com/blogs/news/hard-water-hair-fall-monsoon"
+    ],
+    "answer": "Hard water can contribute to hair fall by leaving mineral deposits that clog follicles and weaken hair roots. These minerals bind to the hair shaft, leading to dryness, breakage, and significant hair fall.",
+    "links": [
+      {
+        "domain": "rinseskin.com",
+        "brand": "",
+        "url": "https://rinseskin.com/blogs/insights-water-skin-hair-1/can-hard-water-cause-hair-fall-indian-water-hair-damage",
+        "title": "Can Hard Water Cause Hair Fall? | Indian Water & Hair Damage",
+        "matched": true,
+        "quote": "Hard water leaves behind a layer of mineral residue"
+      },
+      {
+        "domain": "onlylife.pro",
+        "brand": "",
+        "url": "https://www.onlylife.pro/blog/hard-water-hair-fall-india",
+        "title": "Hard Water & Hair Fall in India: Solutions to Protect Your Hair from Mineral Damage",
+        "matched": true,
+        "quote": "minerals bind to the hair shaft, leaving a residue"
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "groq:openai/gpt-oss-20b",
+    "question": "What should I do for postpartum hair fall?",
+    "candidates": [
+      "https://www.dove-india.com/blogs/all_blogs/best-leave-in-creme-serum-for-frizz-and-heat-damaged-hair-in-india-dove-peptide-bond-formula-explained-1",
+      "https://satthwa.com/blogs/hair-care/postpartum-hair-loss",
+      "https://www.brillare.co.in/blogs/all-blogs/rosemary-essential-oil-for-hair-why-it-works-differently-for-indian-hair-concerns",
+      "https://www.vedahaircare.in/ayurvedic-hair-oil-for-pregnant-women",
+      "https://babynama.com/blog/pregnancy/post-pregnancy-hair-falls-causes-home-remedy"
+    ],
+    "answer": "Postpartum hair fall is normal; keep hair strong by eating a healthy diet and doing warm oil massages 1‑2 times a week.",
+    "links": [
+      {
+        "domain": "satthwa.com",
+        "brand": "",
+        "url": "https://satthwa.com/blogs/hair-care/postpartum-hair-loss",
+        "title": "Postpartum hair loss and all you need to know! - Satthwa Blog",
+        "matched": true,
+        "quote": "Eating a healthy diet is imperative to normalise this phase"
+      },
+      {
+        "domain": "babynama.com",
+        "brand": "",
+        "url": "https://babynama.com/blog/pregnancy/post-pregnancy-hair-falls-causes-home-remedy",
+        "title": "Postpartum Hair Loss: Causes & Home Remedies",
+        "matched": true,
+        "quote": "Warm oil massage 1-2 times per week"
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "gemini:gemini-3.1-flash-lite",
+    "question": "What should I do for postpartum hair fall?",
+    "candidates": [
+      "https://www.dove-india.com/blogs/all_blogs/best-leave-in-creme-serum-for-frizz-and-heat-damaged-hair-in-india-dove-peptide-bond-formula-explained-1",
+      "https://satthwa.com/blogs/hair-care/postpartum-hair-loss",
+      "https://www.brillare.co.in/blogs/all-blogs/rosemary-essential-oil-for-hair-why-it-works-differently-for-indian-hair-concerns",
+      "https://www.vedahaircare.in/ayurvedic-hair-oil-for-pregnant-women",
+      "https://babynama.com/blog/pregnancy/post-pregnancy-hair-falls-causes-home-remedy"
+    ],
+    "answer": "Postpartum shedding is a normal response to hormonal shifts that typically peaks three to six months after delivery. You can support your hair by eating a healthy diet and using gentle scalp care routines.",
+    "links": [
+      {
+        "domain": "dove-india.com",
+        "brand": "",
+        "url": "https://www.dove-india.com/blogs/all_blogs/best-leave-in-creme-serum-for-frizz-and-heat-damaged-hair-in-india-dove-peptide-bond-formula-explained-1",
+        "title": "Hair Fall Due to Breakage: What Causes It and How Dove Hair Fall Rescu",
+        "matched": true,
+        "quote": "Postpartum shedding is a normal response to hormonal shifts"
+      },
+      {
+        "domain": "satthwa.com",
+        "brand": "",
+        "url": "https://satthwa.com/blogs/hair-care/postpartum-hair-loss",
+        "title": "Postpartum hair loss and all you need to know! - Satthwa Blog",
+        "matched": true,
+        "quote": "Eating a healthy diet is imperative to normalise this phase"
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "groq:openai/gpt-oss-20b",
+    "question": "Which oil is best for hair growth?",
+    "candidates": [
+      "https://www.brillare.co.in/blogs/all-blogs/best-hair-oil-for-growth-in-india-ranked-by-clinical-evidence-not-by-sales-rankings",
+      "https://bcrelx.com/best-hair-oil-for-hair-growth-in-india-orancia",
+      "https://nourishmantra.in/blogs/news/best-ayurvedic-hair-oil-for-hair-growth-india",
+      "https://www.lotusbotanicals.com/a/buy/which-oil-is-best-for-hair-growth-and-thickness-in-india",
+      "https://www.sheopals.com/blogs/news/top-5-ayurvedic-hair-oils-in-india-2025"
+    ],
+    "answer": "Rosemary oil has the strongest clinical evidence for hair growth.",
+    "links": [
+      {
+        "domain": "brillare.co.in",
+        "brand": "",
+        "url": "https://www.brillare.co.in/blogs/all-blogs/best-hair-oil-for-growth-in-india-ranked-by-clinical-evidence-not-by-sales-rankings",
+        "title": "Best Hair Oil for Growth in India: Ranked by Clinical Evidence Not by – Brillare",
+        "matched": true,
+        "quote": "Rosemary oil has the strongest clinical evidence"
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "gemini:gemini-3.1-flash-lite",
+    "question": "Which oil is best for hair growth?",
+    "candidates": [
+      "https://www.brillare.co.in/blogs/all-blogs/best-hair-oil-for-growth-in-india-ranked-by-clinical-evidence-not-by-sales-rankings",
+      "https://bcrelx.com/best-hair-oil-for-hair-growth-in-india-orancia",
+      "https://nourishmantra.in/blogs/news/best-ayurvedic-hair-oil-for-hair-growth-india",
+      "https://www.lotusbotanicals.com/a/buy/which-oil-is-best-for-hair-growth-and-thickness-in-india",
+      "https://www.sheopals.com/blogs/news/top-5-ayurvedic-hair-oils-in-india-2025"
+    ],
+    "answer": "Rosemary oil has the strongest clinical evidence for hair growth, while Bhringraj oil is widely recognized for improving hair density.",
+    "links": [
+      {
+        "domain": "brillare.co.in",
+        "brand": "",
+        "url": "https://www.brillare.co.in/blogs/all-blogs/best-hair-oil-for-growth-in-india-ranked-by-clinical-evidence-not-by-sales-rankings",
+        "title": "Best Hair Oil for Growth in India: Ranked by Clinical Evidence Not by – Brillare",
+        "matched": true,
+        "quote": "Rosemary oil has the strongest clinical evidence of any"
+      },
+      {
+        "domain": "bcrelx.com",
+        "brand": "",
+        "url": "https://bcrelx.com/best-hair-oil-for-hair-growth-in-india-orancia",
+        "title": "Best Hair Oil for Hair Growth in India: Orancia - Bcrelx",
+        "matched": true,
+        "quote": "Bhringraj remains the undisputed champion. Brands like Indulekha Bringha"
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "gemini:gemini-3.1-flash-lite",
+    "question": "Is hair fall after weight loss normal?",
+    "candidates": [
+      "https://www.advancedhairstudioindia.com/blogs/5-hair-fall-reasons-among-indian-women",
+      "https://www.ndtv.com/health/lost-10-kilos-and-your-hair-too-expert-explains-the-weight-loss-drug-side-effect-nobody-told-you-about-11291324",
+      "https://www.prakashhospitals.in/blogs/hair-fall-reasons-in-women-the-hormonal-nutritional-and-lifestyle-factors-QpOk5egRtQeHrXkyxeKi",
+      "https://disha.health/en/conditions/hair-loss/foods-for-hair-fall",
+      "https://tvammelixirs.com/blogs/news/hair-fall-india-complete-guide-causes-nutrition-treatment-2026"
+    ],
+    "answer": "Sudden and significant weight loss can trigger temporary hair loss due to metabolic and nutritional stress. This shedding often occurs a few months after a crash diet or rapid weight loss.",
+    "links": [
+      {
+        "domain": "advancedhairstudioindia.com",
+        "brand": "",
+        "url": "https://www.advancedhairstudioindia.com/blogs/5-hair-fall-reasons-among-indian-women",
+        "title": "5 Hair Fall Reasons Among Indian Women - AHS India",
+        "matched": true,
+        "quote": "Sudden and significant weight loss can trigger hair loss"
+      },
+      {
+        "domain": "disha.health",
+        "brand": "",
+        "url": "https://disha.health/en/conditions/hair-loss/foods-for-hair-fall",
+        "title": "Foods for Hair Fall: Iron, Protein and the Indian Thali | Disha",
+        "matched": true,
+        "quote": "sudden weight loss as a classic shedding trigger"
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "gemini:gemini-3.1-flash-lite",
+    "question": "How do I stop hair fall after shampooing?",
+    "candidates": [
+      "https://www.indiatoday.in/information/story/how-to-use-amla-and-aloe-vera-to-stop-hair-fall-2665227-2025-01-15",
+      "https://www.mywishcare.com/blogs/blog/how-to-build-the-perfect-haircare-routine-for-your-hair-and-scalp-type",
+      "https://svarasa.shop/blogs/news/best-shampoo-for-hair-fall-in-india-2026-guide",
+      "https://timesofindia.indiatimes.com/blogs/jawed-habib-balbharat/jawed-habib-writes-home-tips-to-stop-hair-fall",
+      "https://smytten.com/rizzlife/guides/best-shampoo-for-hair-fall-for-women-in-india-what-actually-works-and-why-most-dont"
+    ],
+    "answer": "You can reduce mechanical hair fall by massaging your scalp gently in a vertical motion instead of circular scrubbing. Additionally, using an amla and aloe vera hair rinse after shampooing may help soothe your scalp.",
+    "links": [
+      {
+        "domain": "smytten.com",
+        "brand": "",
+        "url": "https://smytten.com/rizzlife/guides/best-shampoo-for-hair-fall-for-women-in-india-what-actually-works-and-why-most-dont",
+        "title": "Best Shampoo for Hair Fall for Women in India: What Actually Works and Why Most Don't",
+        "matched": true,
+        "quote": "massage gently in a vertical up-and-down motion rather than circular scrubbing"
+      },
+      {
+        "domain": "indiatoday.in",
+        "brand": "",
+        "url": "https://www.indiatoday.in/information/story/how-to-use-amla-and-aloe-vera-to-stop-hair-fall-2665227-2025-01-15",
+        "title": "Stop hair fall naturally: How amla and aloe vera can boost hair growth - India Today",
+        "matched": true,
+        "quote": "using them as a final hair rinse after shampooing"
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "groq:openai/gpt-oss-20b",
+    "question": "What is the best hair mask for hair growth?",
+    "candidates": [
+      "https://mamaearth.in/collections/hair-mask?page=2",
+      "https://lauralovesbeautyblog.com/best-indian-hair-mask-for-hair-growth",
+      "https://www.dmcosmetics.co.in/top-hair-mask-brands-in-india",
+      "https://thebeautyinsideout.com/best-hair-mask",
+      "https://www.instagram.com/popular/best-hair-growth-products-for-indian-hair"
+    ],
+    "answer": "Aaranya Argan Hair Mask is highlighted for encouraging hair growth.",
+    "links": [
+      {
+        "domain": "thebeautyinsideout.com",
+        "brand": "",
+        "url": "https://thebeautyinsideout.com/best-hair-mask",
+        "title": "10 Best Hair Mask in India For Frizzy, Dry and Damaged Hair 2025",
+        "matched": false,
+        "quote": ""
+      },
+      {
+        "domain": "dmcosmetics.co.in",
+        "brand": "",
+        "url": "https://www.dmcosmetics.co.in/top-hair-mask-brands-in-india",
+        "title": "Top Hair Mask Brands in India - DM Cosmetics",
+        "matched": true,
+        "quote": "increasing blood circulation of the roots and promote healthy hair growth"
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "gemini:gemini-3.1-flash-lite",
+    "question": "What is the best hair mask for hair growth?",
+    "candidates": [
+      "https://mamaearth.in/collections/hair-mask?page=2",
+      "https://lauralovesbeautyblog.com/best-indian-hair-mask-for-hair-growth",
+      "https://www.dmcosmetics.co.in/top-hair-mask-brands-in-india",
+      "https://thebeautyinsideout.com/best-hair-mask",
+      "https://www.instagram.com/popular/best-hair-growth-products-for-indian-hair"
+    ],
+    "answer": "Hair masks containing ingredients like chickpea, wheat protein, and Bhringraj may help promote healthy hair growth. Additionally, masks with hibiscus and shikakai can help keep the scalp in condition to encourage growth.",
+    "links": [
+      {
+        "domain": "dmcosmetics.co.in",
+        "brand": "",
+        "url": "https://www.dmcosmetics.co.in/top-hair-mask-brands-in-india",
+        "title": "Top Hair Mask Brands in India - DM Cosmetics",
+        "matched": true,
+        "quote": "chickpea, wheat protein, and Bhringraj help in increasing blood circulation"
+      },
+      {
+        "domain": "thebeautyinsideout.com",
+        "brand": "",
+        "url": "https://thebeautyinsideout.com/best-hair-mask",
+        "title": "10 Best Hair Mask in India For Frizzy, Dry and Damaged Hair 2025",
+        "matched": true,
+        "quote": "helps the scalp stay in its best condition to encourage hair growth"
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "groq:openai/gpt-oss-20b",
+    "question": "Are hair growth serums actually effective?",
+    "candidates": [
+      "https://www.brillare.co.in/blogs/all-blogs/hair-growth-serum-the-complete-india-2026-guide-to-what-works-what-to-look-for-and-how-to-use-it",
+      "https://blog.myntra.com/best-hair-growth-serums-in-india",
+      "https://www.mcaffeine.com/blogs/news/top-hair-growth-serums-in-india",
+      "https://smytten.com/blogs/haircare/best-scalp-serum-for-hair-growth-india-your-faq-answered",
+      "https://nourishmantra.in/blogs/news/hair-serum-for-hair-growth"
+    ],
+    "answer": "Yes, hair growth serums can be effective, but results depend on ingredients, consistency, and the cause of hair loss.",
+    "links": [
+      {
+        "domain": "blog.myntra.com",
+        "brand": "",
+        "url": "https://blog.myntra.com/best-hair-growth-serums-in-india",
+        "title": "Blog | Best Hair Growth Serums in India in 2026 – Benefits, Ingredients & Results",
+        "matched": true,
+        "quote": "Short answer? Yes… but with conditions."
+      },
+      {
+        "domain": "smytten.com",
+        "brand": "",
+        "url": "https://smytten.com/blogs/haircare/best-scalp-serum-for-hair-growth-india-your-faq-answered",
+        "title": "Best Scalp Serum for Hair Growth India: Your FAQ Answered",
+        "matched": true,
+        "quote": "effective hair growth serums work by improving blood circulation to your scalp"
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "gemini:gemini-3.1-flash-lite",
+    "question": "Are hair growth serums actually effective?",
+    "candidates": [
+      "https://www.brillare.co.in/blogs/all-blogs/hair-growth-serum-the-complete-india-2026-guide-to-what-works-what-to-look-for-and-how-to-use-it",
+      "https://blog.myntra.com/best-hair-growth-serums-in-india",
+      "https://www.mcaffeine.com/blogs/news/top-hair-growth-serums-in-india",
+      "https://smytten.com/blogs/haircare/best-scalp-serum-for-hair-growth-india-your-faq-answered",
+      "https://nourishmantra.in/blogs/news/hair-serum-for-hair-growth"
+    ],
+    "answer": "Hair growth serums can support healthier, thicker-looking hair by improving scalp health and strengthening roots, but results depend on consistency and the specific cause of thinning. Effectiveness varies based on ingredients, with some components like Redensyl showing clinical promise for follicle stimulation.",
+    "links": [
+      {
+        "domain": "blog.myntra.com",
+        "brand": "",
+        "url": "https://blog.myntra.com/best-hair-growth-serums-in-india",
+        "title": "Blog | Best Hair Growth Serums in India in 2026 – Benefits, Ingredients & Results",
+        "matched": true,
+        "quote": "support healthier, thicker-looking hair, but it’s not magic"
+      },
+      {
+        "domain": "smytten.com",
+        "brand": "",
+        "url": "https://smytten.com/blogs/haircare/best-scalp-serum-for-hair-growth-india-your-faq-answered",
+        "title": "Best Scalp Serum for Hair Growth India: Your FAQ Answered",
+        "matched": true,
+        "quote": "Key ingredients like Redensyl, Baicapil, and caffeine have clinical backing"
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "groq:openai/gpt-oss-20b",
+    "question": "Which vitamins help reduce hair fall?",
+    "candidates": [
+      "https://kabo.co.in/blogs/news/best-vitamins-for-hair-fall-india",
+      "https://discoverpilgrim.com/blogs/discover-beauty-secrets/hair-fall-control-routine-indian-hair",
+      "https://fittoss.com/blog/hair-loss/what-to-eat-to-stop-hair-fall-immediately-guide-to-stronger-thicker-indian-hair",
+      "https://www.healthshots.com/healthy-eating/nutrition/best-vitamin-supplement-in-india",
+      "https://ecs-healthshots-prod.hindustantimes.com/beauty/hair-care/8-effective-hair-growth-supplements-in-india-for-thicker-healthier-hair/amp"
+    ],
+    "answer": "Iron, vitamin D, biotin, zinc, vitamin B12, vitamin C, and vitamin A help reduce hair fall.",
+    "links": [
+      {
+        "domain": "kabo.co.in",
+        "brand": "",
+        "url": "https://kabo.co.in/blogs/news/best-vitamins-for-hair-fall-india",
+        "title": "Best Vitamins for Hair Fall in India | KABO",
+        "matched": true,
+        "quote": "iron, vitamin D, biotin, zinc, vitamin B12 and vitamin C"
+      },
+      {
+        "domain": "fittoss.com",
+        "brand": "",
+        "url": "https://fittoss.com/blog/hair-loss/what-to-eat-to-stop-hair-fall-immediately-guide-to-stronger-thicker-indian-hair",
+        "title": "What To Eat To Stop Hair Fall Immediately - Guide To Stronger, Thicker Indian Hair -",
+        "matched": true,
+        "quote": "Vitamin A and Beta-Carotene: The Scalp Moisturiser"
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "gemini:gemini-3.1-flash-lite",
+    "question": "Which vitamins help reduce hair fall?",
+    "candidates": [
+      "https://kabo.co.in/blogs/news/best-vitamins-for-hair-fall-india",
+      "https://discoverpilgrim.com/blogs/discover-beauty-secrets/hair-fall-control-routine-indian-hair",
+      "https://fittoss.com/blog/hair-loss/what-to-eat-to-stop-hair-fall-immediately-guide-to-stronger-thicker-indian-hair",
+      "https://www.healthshots.com/healthy-eating/nutrition/best-vitamin-supplement-in-india",
+      "https://ecs-healthshots-prod.hindustantimes.com/beauty/hair-care/8-effective-hair-growth-supplements-in-india-for-thicker-healthier-hair/amp"
+    ],
+    "answer": "Key nutrients for hair health include iron, vitamin D, biotin, zinc, vitamin B12, and vitamin C. In India, hair fall is often linked to low iron, vitamin D, and protein levels.",
+    "links": [
+      {
+        "domain": "kabo.co.in",
+        "brand": "",
+        "url": "https://kabo.co.in/blogs/news/best-vitamins-for-hair-fall-india",
+        "title": "Best Vitamins for Hair Fall in India | KABO",
+        "matched": true,
+        "quote": "vitamins and minerals for hair fall are iron, vitamin D"
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "groq:openai/gpt-oss-20b",
+    "question": "How can I regrow hair on the crown?",
+    "candidates": [
+      "https://www.happyhead.com/blog/bald-spot-on-crown",
+      "https://trichology.com/regrow-crown-hair-naturally",
+      "https://indianexpress.com/article/health-wellness/hair-loss-treatment-platelet-rich-plasma-therapy-prp-9207786",
+      "https://headandshoulders.com/en-us/blogs/articles/how-best-to-regrow-hair-at-the-crown",
+      "https://zeenews.india.com/lifestyle/beauty-fashion/top-10-natural-indian-remedies-to-stop-hair-fall-and-promote-fast-hair-regrowth-2927151.html"
+    ],
+    "answer": "Use topical minoxidil and natural treatments like onion juice to boost blood flow and stimulate regrowth.",
+    "links": [
+      {
+        "domain": "happyhead.com",
+        "brand": "",
+        "url": "https://www.happyhead.com/blog/bald-spot-on-crown",
+        "title": "Bald Spot on Crown: Can You Regrow It? (2026 Guide) | Follicle Report | Happy Head Blog",
+        "matched": false,
+        "quote": ""
+      },
+      {
+        "domain": "zeenews.india.com",
+        "brand": "",
+        "url": "https://zeenews.india.com/lifestyle/beauty-fashion/top-10-natural-indian-remedies-to-stop-hair-fall-and-promote-fast-hair-regrowth-2927151.html",
+        "title": "Top 10 Natural Indian Remedies To Stop Hair Fall And Promote Fast Hair Regrowth | Beauty/Fashion News | Zee News",
+        "matched": true,
+        "quote": "improves blood circulation to hair follicles"
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "gemini:gemini-3.1-flash-lite",
+    "question": "How can I regrow hair on the crown?",
+    "candidates": [
+      "https://www.happyhead.com/blog/bald-spot-on-crown",
+      "https://trichology.com/regrow-crown-hair-naturally",
+      "https://indianexpress.com/article/health-wellness/hair-loss-treatment-platelet-rich-plasma-therapy-prp-9207786",
+      "https://headandshoulders.com/en-us/blogs/articles/how-best-to-regrow-hair-at-the-crown",
+      "https://zeenews.india.com/lifestyle/beauty-fashion/top-10-natural-indian-remedies-to-stop-hair-fall-and-promote-fast-hair-regrowth-2927151.html"
+    ],
+    "answer": "You can try to trigger regrowth on the crown by increasing blood flow to the scalp or using treatments like minoxidil. Natural remedies such as onion juice may also help improve circulation to hair follicles.",
+    "links": [
+      {
+        "domain": "headandshoulders.com",
+        "brand": "",
+        "url": "https://headandshoulders.com/en-us/blogs/articles/how-best-to-regrow-hair-at-the-crown",
+        "title": "How Best to Regrow Hair at the Crown – Head & Shoulders",
+        "matched": true,
+        "quote": "ways, both homeopathic and chemically, you can try to trigger regrowth"
+      },
+      {
+        "domain": "zeenews.india.com",
+        "brand": "",
+        "url": "https://zeenews.india.com/lifestyle/beauty-fashion/top-10-natural-indian-remedies-to-stop-hair-fall-and-promote-fast-hair-regrowth-2927151.html",
+        "title": "Top 10 Natural Indian Remedies To Stop Hair Fall And Promote Fast Hair Regrowth | Beauty/Fashion News | Zee News",
+        "matched": true,
+        "quote": "improves blood circulation to hair follicles. It helps regrow hair"
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "groq:openai/gpt-oss-20b",
+    "question": "Is rice water good for hair growth?",
+    "candidates": [
+      "https://www.buyunisaif.com/products/rice-water-shampoo-200ml",
+      "https://timesofindia.indiatimes.com/life-style/beauty/rosemary-water-vs-rice-water-which-is-better-for-hair-health-and-growth/articleshow/125545953.cms",
+      "https://www.indiatoday.in/information/story/5-benefits-of-rice-masks-for-stronger-shinier-hair-naturally-2680467-2025-02-15",
+      "https://ayurvedahub.in/blogs/ayurvedic-hair-care-1/rice-water-for-hair-growth-ayurvedic-benefits",
+      "https://themorfose.com/blogs/news/is-rice-water-good-for-hair-growth"
+    ],
+    "answer": "Rice water may strengthen hair and reduce breakage, but it isn’t proven to speed growth.",
+    "links": [
+      {
+        "domain": "themorfose.com",
+        "brand": "",
+        "url": "https://themorfose.com/blogs/news/is-rice-water-good-for-hair-growth",
+        "title": "Is Rice Water Good for Hair Growth? – The Morfose",
+        "matched": true,
+        "quote": "Rice water can help hair look longer over time by reducing breakage"
+      },
+      {
+        "domain": "ayurvedahub.in",
+        "brand": "",
+        "url": "https://ayurvedahub.in/blogs/ayurvedic-hair-care-1/rice-water-for-hair-growth-ayurvedic-benefits",
+        "title": "Rice Water for Hair Growth: Does It Actually Work? (2026) – Ayurveda Hub",
+        "matched": false,
+        "quote": ""
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "gemini:gemini-3.1-flash-lite",
+    "question": "Is rice water good for hair growth?",
+    "candidates": [
+      "https://www.buyunisaif.com/products/rice-water-shampoo-200ml",
+      "https://timesofindia.indiatimes.com/life-style/beauty/rosemary-water-vs-rice-water-which-is-better-for-hair-health-and-growth/articleshow/125545953.cms",
+      "https://www.indiatoday.in/information/story/5-benefits-of-rice-masks-for-stronger-shinier-hair-naturally-2680467-2025-02-15",
+      "https://ayurvedahub.in/blogs/ayurvedic-hair-care-1/rice-water-for-hair-growth-ayurvedic-benefits",
+      "https://themorfose.com/blogs/news/is-rice-water-good-for-hair-growth"
+    ],
+    "answer": "Rice water may help hair appear longer by reducing breakage, though it is not a proven shortcut for increasing follicle growth rates.",
+    "links": [
+      {
+        "domain": "themorfose.com",
+        "brand": "",
+        "url": "https://themorfose.com/blogs/news/is-rice-water-good-for-hair-growth",
+        "title": "Is Rice Water Good for Hair Growth? – The Morfose",
+        "matched": true,
+        "quote": "help hair look longer over time by reducing breakage"
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "groq:openai/gpt-oss-20b",
+    "question": "How often should I wash my hair if I have hair fall?",
+    "candidates": [
+      "https://svarasa.shop/blogs/news/best-shampoo-for-hair-fall-in-india-2026-guide",
+      "https://kiwla.com/blog/hair-fall-hair-health-in-india-understanding-nutrition-scalp-care-haircare-key-nutrients",
+      "https://www.arata.in/blogs/lab-reports/hair-fall-in-india-top-causes-a-science-backed-routine-to-reduce-it",
+      "https://misscareprofessional.com/blogs/news/best-shampoo-for-hair-fall-control-in-india-2026",
+      "https://hospitalsanjivani.in/blog/hair-fall-myths-busted-dermatologist-facts"
+    ],
+    "answer": "Wash two to three times a week, adjusting for scalp type; avoid daily washing.",
+    "links": [
+      {
+        "domain": "svarasa.shop",
+        "brand": "",
+        "url": "https://svarasa.shop/blogs/news/best-shampoo-for-hair-fall-in-india-2026-guide",
+        "title": "Best Shampoo for Hair Fall in India (2026 Guide) – Svarasa",
+        "matched": true,
+        "quote": "2–3 times a week for dry scalp, more frequently for oily scalp"
+      },
+      {
+        "domain": "misscareprofessional.com",
+        "brand": "",
+        "url": "https://misscareprofessional.com/blogs/news/best-shampoo-for-hair-fall-control-in-india-2026",
+        "title": "Best Sulphate-Free Shampoo for Hair Fall in India",
+        "matched": true,
+        "quote": "Wash two to three times a week rather than daily"
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "gemini:gemini-3.1-flash-lite",
+    "question": "How often should I wash my hair if I have hair fall?",
+    "candidates": [
+      "https://svarasa.shop/blogs/news/best-shampoo-for-hair-fall-in-india-2026-guide",
+      "https://kiwla.com/blog/hair-fall-hair-health-in-india-understanding-nutrition-scalp-care-haircare-key-nutrients",
+      "https://www.arata.in/blogs/lab-reports/hair-fall-in-india-top-causes-a-science-backed-routine-to-reduce-it",
+      "https://misscareprofessional.com/blogs/news/best-shampoo-for-hair-fall-control-in-india-2026",
+      "https://hospitalsanjivani.in/blog/hair-fall-myths-busted-dermatologist-facts"
+    ],
+    "answer": "You should wash your hair two to three times a week, though you may need to wash more frequently if you have an oily scalp.",
+    "links": [
+      {
+        "domain": "svarasa.shop",
+        "brand": "",
+        "url": "https://svarasa.shop/blogs/news/best-shampoo-for-hair-fall-in-india-2026-guide",
+        "title": "Best Shampoo for Hair Fall in India (2026 Guide) – Svarasa",
+        "matched": true,
+        "quote": "2–3 times a week for dry scalp, more frequently for oily scalp"
+      },
+      {
+        "domain": "arata.in",
+        "brand": "",
+        "url": "https://www.arata.in/blogs/lab-reports/hair-fall-in-india-top-causes-a-science-backed-routine-to-reduce-it",
+        "title": "Hair Fall in India: Top Causes & a Science-Backed Routine to Reduce It – Arata",
+        "matched": true,
+        "quote": "typically two to three times a week for normal scalps"
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "groq:openai/gpt-oss-20b",
+    "question": "Which is better for hair fall: oiling or serum?",
+    "candidates": [
+      "https://www.bebeautiful.in/all-things-hair/everyday/hair-serum-vs-hair-oil",
+      "https://smytten.com/blogs/skincare/hair-oil-vs-serum-india-which-is-best-for-your-hair-care-routine",
+      "https://deyga.in/blogs/news/hair-serum-vs-hair-oil",
+      "https://www.forestessentialsindia.com/blog/hair-serum-vs-hair-oil.html",
+      "https://india.indewild.com/blogs/article/9-ways-to-control-hair-fall-naturally"
+    ],
+    "answer": "Serum is recommended for daily root support to reduce hair fall.",
+    "links": [
+      {
+        "domain": "bebeautiful.in",
+        "brand": "",
+        "url": "https://www.bebeautiful.in/all-things-hair/everyday/hair-serum-vs-hair-oil",
+        "title": "Hair Serum vs Hair Oil: 6 Key Differences for Indian Hair",
+        "matched": true,
+        "quote": "If it's hair fall or thinning at the roots, prioritise the serum"
+      },
+      {
+        "domain": "deyga.in",
+        "brand": "",
+        "url": "https://deyga.in/blogs/news/hair-serum-vs-hair-oil",
+        "title": "Hair Serum vs Hair Oil: Which Works Better for Frizz?",
+        "matched": true,
+        "quote": "Hair Fall and Weak Roots | Hair oil is the best choice"
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "gemini:gemini-3.1-flash-lite",
+    "question": "Which is better for hair fall: oiling or serum?",
+    "candidates": [
+      "https://www.bebeautiful.in/all-things-hair/everyday/hair-serum-vs-hair-oil",
+      "https://smytten.com/blogs/skincare/hair-oil-vs-serum-india-which-is-best-for-your-hair-care-routine",
+      "https://deyga.in/blogs/news/hair-serum-vs-hair-oil",
+      "https://www.forestessentialsindia.com/blog/hair-serum-vs-hair-oil.html",
+      "https://india.indewild.com/blogs/article/9-ways-to-control-hair-fall-naturally"
+    ],
+    "answer": "For hair fall and weak roots, hair oil is often recommended, while serums can provide daily root support and scalp nourishment.",
+    "links": [
+      {
+        "domain": "deyga.in",
+        "brand": "",
+        "url": "https://deyga.in/blogs/news/hair-serum-vs-hair-oil",
+        "title": "Hair Serum vs Hair Oil: Which Works Better for Frizz?",
+        "matched": true,
+        "quote": "Hair Fall and Weak Roots Hair oil is the best choice"
+      },
+      {
+        "domain": "bebeautiful.in",
+        "brand": "",
+        "url": "https://www.bebeautiful.in/all-things-hair/everyday/hair-serum-vs-hair-oil",
+        "title": "Hair Serum vs Hair Oil: 6 Key Differences for Indian Hair",
+        "matched": true,
+        "quote": "prioritise the serum for daily root support and keep oil"
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "groq:openai/gpt-oss-20b",
+    "question": "Does derma rolling help hair growth?",
+    "candidates": [
+      "https://beardo.in/blogs/grooming-guide/how-to-grow-a-beard-faster-7-science-backed-methods-that-actually-work",
+      "https://happycredit.in/blog/best-derma-roller-for-hair",
+      "https://timesofindia.indiatimes.com/life-style/fashion/buzz/how-to-use-derma-roller-to-grow-hair-on-bald-patches/articleshow/120252678.cms",
+      "https://zgts.in",
+      "https://www.hairmdindia.com/blog/derma-roller-for-hair-regrowth"
+    ],
+    "answer": "Yes, derma rolling can help hair growth by stimulating collagen and blood flow, and studies show it outperforms topical treatment alone.",
+    "links": [
+      {
+        "domain": "beardo.in",
+        "brand": "",
+        "url": "https://beardo.in/blogs/grooming-guide/how-to-grow-a-beard-faster-7-science-backed-methods-that-actually-work",
+        "title": "How to Grow a Beard Faster: 7 Methods That Actually Work – Beardo India",
+        "matched": false,
+        "quote": ""
+      },
+      {
+        "domain": "timesofindia.indiatimes.com",
+        "brand": "",
+        "url": "https://timesofindia.indiatimes.com/life-style/fashion/buzz/how-to-use-derma-roller-to-grow-hair-on-bald-patches/articleshow/120252678.cms",
+        "title": "Hair Growth: How to use Derma Roller to grow hair on bald patches | - Times of India",
+        "matched": false,
+        "quote": ""
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "gemini:gemini-3.1-flash-lite",
+    "question": "Does derma rolling help hair growth?",
+    "candidates": [
+      "https://beardo.in/blogs/grooming-guide/how-to-grow-a-beard-faster-7-science-backed-methods-that-actually-work",
+      "https://happycredit.in/blog/best-derma-roller-for-hair",
+      "https://timesofindia.indiatimes.com/life-style/fashion/buzz/how-to-use-derma-roller-to-grow-hair-on-bald-patches/articleshow/120252678.cms",
+      "https://zgts.in",
+      "https://www.hairmdindia.com/blog/derma-roller-for-hair-regrowth"
+    ],
+    "answer": "Derma rollers stimulate hair follicles by increasing blood flow and creating micro-injuries on the scalp. This process can help reactivate dormant follicles and enhance hair growth.",
+    "links": [
+      {
+        "domain": "timesofindia.indiatimes.com",
+        "brand": "",
+        "url": "https://timesofindia.indiatimes.com/life-style/fashion/buzz/how-to-use-derma-roller-to-grow-hair-on-bald-patches/articleshow/120252678.cms",
+        "title": "Hair Growth: How to use Derma Roller to grow hair on bald patches | - Times of India",
+        "matched": true,
+        "quote": "stimulate hair growth by creating micro-injuries on the scalp"
+      },
+      {
+        "domain": "hairmdindia.com",
+        "brand": "",
+        "url": "https://www.hairmdindia.com/blog/derma-roller-for-hair-regrowth",
+        "title": "Is Derma Roller Effective for Hair Regrowth? | HairMD, Pune",
+        "matched": true,
+        "quote": "helps increase blood flow to the scalp, stimulate hair growth"
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "groq:openai/gpt-oss-20b",
+    "question": "What is the best shampoo for hair fall and dandruff?",
+    "candidates": [
+      "https://bblunt.com/blogs/hair-care/best-shampoo-in-india",
+      "https://www.dealivore.in/blog/best-shampoo-hair-india",
+      "https://www.sheopals.com/products/bamboo-shampoo",
+      "https://www.dermatocare.com/best-shampoo-for-hair-fall",
+      "https://happycredit.in/blog/best-shampoo-for-dandruff-and-hairfall-in-india"
+    ],
+    "answer": "BBLUNT Anti‑Dandruff Shampoo is a good choice for tackling both hair fall and dandruff.",
+    "links": [
+      {
+        "domain": "bblunt.com",
+        "brand": "",
+        "url": "https://bblunt.com/blogs/hair-care/best-shampoo-in-india",
+        "title": "Top 5 Best Shampoo in India (2026) – BBlunt",
+        "matched": true,
+        "quote": "BBLUNT Anti-Dandruff Shampoo #2 Best for dandruff"
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "gemini:gemini-3.1-flash-lite",
+    "question": "What is the best shampoo for hair fall and dandruff?",
+    "candidates": [
+      "https://bblunt.com/blogs/hair-care/best-shampoo-in-india",
+      "https://www.dealivore.in/blog/best-shampoo-hair-india",
+      "https://www.sheopals.com/products/bamboo-shampoo",
+      "https://www.dermatocare.com/best-shampoo-for-hair-fall",
+      "https://happycredit.in/blog/best-shampoo-for-dandruff-and-hairfall-in-india"
+    ],
+    "answer": "For hair fall and dandruff, options include Sebamed Anti Hair loss Shampoo or Sheopal's Bamboo Shampoo. Ingredients like zinc pyrithione or piroctone olamine are often used to address these concerns.",
+    "links": [
+      {
+        "domain": "dermatocare.com",
+        "brand": "",
+        "url": "https://www.dermatocare.com/best-shampoo-for-hair-fall",
+        "title": "Best Shampoo for Hair Fall in India (2026): Derm Picks",
+        "matched": true,
+        "quote": "Sebamed Anti Hair loss Shampoo - Best for: Normal"
+      },
+      {
+        "domain": "happycredit.in",
+        "brand": "",
+        "url": "https://happycredit.in/blog/best-shampoo-for-dandruff-and-hairfall-in-india",
+        "title": "10 Best Shampoos for Dandruff and Hairfall in India [August, 2024]",
+        "matched": true,
+        "quote": "uses zinc pyrithione as the main active ingredient"
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "groq:openai/gpt-oss-20b",
+    "question": "Is hair fall after weight loss normal?",
+    "candidates": [
+      "https://www.advancedhairstudioindia.com/blogs/5-hair-fall-reasons-among-indian-women",
+      "https://www.ndtv.com/health/lost-10-kilos-and-your-hair-too-expert-explains-the-weight-loss-drug-side-effect-nobody-told-you-about-11291324",
+      "https://www.prakashhospitals.in/blogs/hair-fall-reasons-in-women-the-hormonal-nutritional-and-lifestyle-factors-QpOk5egRtQeHrXkyxeKi",
+      "https://disha.health/en/conditions/hair-loss/foods-for-hair-fall",
+      "https://tvammelixirs.com/blogs/news/hair-fall-india-complete-guide-causes-nutrition-treatment-2026"
+    ],
+    "answer": "Yes, hair fall after weight loss can be normal and is usually temporary.",
+    "links": [
+      {
+        "domain": "advancedhairstudioindia.com",
+        "brand": "",
+        "url": "https://www.advancedhairstudioindia.com/blogs/5-hair-fall-reasons-among-indian-women",
+        "title": "5 Hair Fall Reasons Among Indian Women - AHS India",
+        "matched": true,
+        "quote": "Sudden and significant weight loss can trigger hair loss."
+      },
+      {
+        "domain": "disha.health",
+        "brand": "",
+        "url": "https://disha.health/en/conditions/hair-loss/foods-for-hair-fall",
+        "title": "Foods for Hair Fall: Iron, Protein and the Indian Thali | Disha",
+        "matched": true,
+        "quote": "sudden weight loss as a classic shedding trigger."
+      }
+    ],
+    "invalid": 0
+  },
+  {
+    "date": "2026-12-20",
+    "model": "groq:openai/gpt-oss-20b",
+    "question": "How do I stop hair fall after shampooing?",
+    "candidates": [
+      "https://www.indiatoday.in/information/story/how-to-use-amla-and-aloe-vera-to-stop-hair-fall-2665227-2025-01-15",
+      "https://www.mywishcare.com/blogs/blog/how-to-build-the-perfect-haircare-routine-for-your-hair-and-scalp-type",
+      "https://svarasa.shop/blogs/news/best-shampoo-for-hair-fall-in-india-2026-guide",
+      "https://timesofindia.indiatimes.com/blogs/jawed-habib-balbharat/jawed-habib-writes-home-tips-to-stop-hair-fall",
+      "https://smytten.com/rizzlife/guides/best-shampoo-for-hair-fall-for-women-in-india-what-actually-works-and-why-most-dont"
+    ],
+    "answer": "Use a gentle, sulfate‑controlled shampoo and finish with an amla‑and‑aloe vera rinse, and avoid harsh scrubbing by massaging gently in a vertical up‑and‑down motion.",
+    "links": [
+      {
+        "domain": "indiatoday.in",
+        "brand": "",
+        "url": "https://www.indiatoday.in/information/story/how-to-use-amla-and-aloe-vera-to-stop-hair-fall-2665227-2025-01-15",
+        "title": "Stop hair fall naturally: How amla and aloe vera can boost hair growth - India Today",
+        "matched": true,
+        "quote": "final hair rinse after shampooing"
+      },
+      {
+        "domain": "smytten.com",
+        "brand": "",
+        "url": "https://smytten.com/rizzlife/guides/best-shampoo-for-hair-fall-for-women-in-india-what-actually-works-and-why-most-dont",
+        "title": "Best Shampoo for Hair Fall for Women in India: What Actually Works and Why Most Don't",
+        "matched": true,
+        "quote": "massage gently in a vertical up-and-down motion"
+      }
+    ],
+    "invalid": 0
+  }
+]

@@ -13,8 +13,9 @@ from datetime import date
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.collectors import arctic_shift, pullpush, reddit_oauth, seed
+from app.collectors import arctic_shift, pullpush, reddit_oauth, seed, tavily
 from app.collectors.base import RawSignal
+from app.collectors.discovery import fill_dates, search_india
 from app.config import get_settings
 from app.models import PipelineRun, Signal, utcnow
 
@@ -24,6 +25,8 @@ logger = logging.getLogger(__name__)
 def _sources():
     """Active (name, fetch_fn) pairs, in priority order."""
     settings = get_settings()
+    if settings.tavily_api_key:
+        return [("tavily", tavily.fetch)]
     sources = [("seed", seed.fetch)]
     if settings.enable_live_sources:
         sources.append(("pullpush", pullpush.fetch))
@@ -78,6 +81,12 @@ def collect_all(db: Session, include_seed: bool = True) -> dict:
             logger.exception("collector %s failed", name)
             continue
 
+        if name == "tavily":
+            existing = set(db.scalars(select(Signal.content_hash).where(Signal.source == name)))
+            try:
+                tavily.enrich_dates([s for s in signals if s.content_hash not in existing])
+            except Exception as exc:
+                notes.append(f"Date lookup failed: {type(exc).__name__}")
         added = 0
         for sig in signals:
             fetched += 1
@@ -91,9 +100,24 @@ def collect_all(db: Session, include_seed: bool = True) -> dict:
         per_source[name] = added
         db.commit()
 
+    settings = get_settings()
+    extra = {}
+    for task, key, action in (
+        ("firecrawl_dates", settings.firecrawl_api_key, lambda: fill_dates(db)),
+        ("serpapi_suggestions", settings.serpapi_api_key, search_india),
+    ):
+        if key:
+            try:
+                extra[task] = action()
+            except Exception as exc:
+                db.rollback()
+                notes.append(f"{task}: {type(exc).__name__}")
+                logger.warning("%s failed (%s)", task, type(exc).__name__)
+                extra[task] = None
+
     run.items_in = fetched
     run.items_new = new
-    run.status = "success"
+    run.status = "partial" if notes else "success"
     run.finished_at = utcnow()
     run.notes = "; ".join(notes + [f"new={per_source}"])
     db.commit()
@@ -104,4 +128,5 @@ def collect_all(db: Session, include_seed: bool = True) -> dict:
         "fetched": fetched,
         "new": new,
         "per_source": per_source,
+        "enrichment": extra,
     }

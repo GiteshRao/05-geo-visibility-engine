@@ -1,0 +1,45 @@
+<div class="page" hidden id="opportunities">
+ <div class="title"><div><h1>Content opportunities</h1><p>Ranked topics from the latest AI measurement, global forum discussions and Google India suggestions.</p></div>
+ {% if data.opportunities %}<span class="tag">AI run · {{data.opportunities[0].run_date}}</span>{% endif %}</div>
+ <div class="grid">
+ {% for caption,num in [('Ranked topics',data.opportunities|length),('High priority',data.opportunities|selectattr('priority','equalto','High')|list|length),('AI answers',data.opportunities|sum(attribute='answers')),('Matched threads',data.opportunities|sum(attribute='threads'))] %}
+ <div class="card"><small>{{caption}}</small><b>{{num}}</b></div>
+ {% endfor %}
+ </div>
+ <section>
+ <div class="flex">
+ <input type="search" id="oppSearch" placeholder="Find a topic or buyer question" aria-label="Search opportunities">
+ <select id="priority" aria-label="Priority"><option value="">All priorities</option><option>High</option><option>Medium</option><option>Low</option></select>
+ <select id="oppFormat" aria-label="Suggested format"><option value="">All formats</option>{% for fmt in data.opportunities|map(attribute='format')|unique %}<option>{{fmt}}</option>{% endfor %}</select>
+ <button id="oppReset">Reset</button></div>
+ <details><summary>How scores work</summary>
+ <p>This editorial ranking uses the first matching topic keyword in each question, forum title or suggestion. Each item contributes to one topic. Unmatched items and demo data are excluded.</p>
+ <p>Three distinct threads earn 25 points. Five distinct India suggestions earn 20. Smaller counts earn proportional points. Suggestions do not measure monthly search volume.</p>
+ <p>Competitor visibility earns up to 20 points for the fraction of answers mentioning any competitor. Pilgrim’s gap earns up to 20 for the fraction missing Pilgrim, including answers without any tracked brand. The latest forum post earns up to 15 points, halving every year. Unknown dates earn zero.</p>
+ <p>High starts at 65, medium at 40. Scores guide editorial review. They do not predict traffic or sales. Review the sample size and sources before commissioning a draft.</p></details>
+ <small role="status" id="oppCount"></small>
+ {% for r in data.opportunities %}
+ <details class="opportunity">
+ <summary>
+ <span class="oppHead"><span class="oppRank">{{loop.index}}</span><span><b>{{r.topic}}</b><small>{{r.format}} · {{r.threads}} threads · {{r.suggestions}} suggestions</small></span>
+ <span class="tag {{'alt' if r.priority=='High'}}">{{r.priority}}</span>
+ <span class="points"><b>{{r.score}}</b> / 100</span></span>
+ </summary>
+ <div class="oppBody">
+ <div><h2>Score breakdown</h2>
+ {% for label,value,weight in [('Forum frequency',r.forum_points,25),('India search relevance',r.search_points,20),('Competitor visibility',r.competitor_points,20),('Pilgrim visibility gap',r.gap_points,20),('Forum recency',r.recency_points,15)] %}
+ <div class="factor"><span>{{label}}</span><div class="track"><div style="width:{{100*value/weight}}%"></div></div><b>{{value}} / {{weight}}</b></div>
+ {% endfor %}
+ <p>Latest matched thread · {{r.latest or 'No known date'}}</p>
+ </div>
+ <div><div class="title"><h2>Questions to cover</h2><button data-compose="{{r.topic}}">Create draft →</button></div>
+ {% for question in r.questions %}<button class="openAnswer" data-question="{{question}}" data-date="{{r.run_date}}">{{question}} ↗</button>{% endfor %}
+ <p>Pilgrim appeared in {{r.pilgrim}} of {{r.answers}} answers. Competitors appeared in {{r.competitors}} of {{r.answers}}.</p>
+ {% if r.brands %}<p>{{r.brands|join(' · ')}}</p>{% endif %}
+ </div></div>
+ {% if r.urls %}<div class="flex"><b>Forum evidence</b>{% for url in r.urls %}<a href="{{url}}" target="_blank" rel="noopener">Thread {{loop.index}} ↗</a>{% endfor %}</div>{% endif %}
+ {% if r.terms %}<details><summary>Matched India suggestions ({{r.suggestions}})</summary><ul>{% for term in r.terms %}<li>{{term}}</li>{% endfor %}</ul></details>{% endif %}
+ </details>
+ {% else %}<p>Run a live AI measurement to rank topics.</p>{% endfor %}
+ </section>
+</div>

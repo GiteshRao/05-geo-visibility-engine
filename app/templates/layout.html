@@ -1,0 +1,55 @@
+{% macro icon(name) -%}
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ {
+'home':'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+'chart':'M4 20V10m8 10V4m8 16v-7',
+'search':'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l5 5',
+'chat':'M20 11a8 8 0 0 1-8 8H9l-6 3 1.6-6A9 9 0 1 1 20 11ZM8 10h8m-8 4h5',
+'edit':'M12 4H4v16h16v-8M10 14l1-4 8-8 3 3-8 8z',
+'moon':'M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z',
+'export':'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
+'play':'M6 3l14 9-14 9z',
+'eye':'M2 12Q12 -4 22 12Q12 28 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+'star':'M10 3Q10 12 2 12Q10 12 10 21Q10 12 18 12Q10 12 10 3ZM19 2v6m-3-3h6',
+'calendar':'M3 5h18v16H3zM7 3v5m10-5v5M3 11h18',
+'layers':'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5'
+}[name] }}"/></svg>
+{%- endmacro %}
+{% set india=data.india %}
+<aside>
+<a class="logo" href="#home" aria-label="Pilgrim overview"><span class="wordmark"></span></a>
+<div class="caption">Workspace</div>
+<nav>
+{% for key,ico,title in [('home','home','Overview'),('executive','chart','Executive report'),('advanced','star','Advanced visibility'),('monitor','calendar','Monitoring'),('actions','play','Action center'),('opportunities','layers','Opportunities'),('competitors','eye','Competitors'),('ai','chart','AI visibility'),('answers','star','AI answers'),('citations','layers','Citations'),('india','search','India search'),('forums','chat','Forum insights'),('drafts','edit','Content studio')] if (key != 'executive' or data.executive is defined) and (key != 'monitor' or data.monitor is defined) and (key != 'advanced' or data.advanced is defined) %}
+<a href="#{{key}}">{{icon(ico)}}{{title}}</a>
+{% endfor %}
+</nav>
+<button id="theme">{{icon('moon')}}<span>Dark mode</span></button>
+<div class="profile flex"><span class="avatar">P</span><div><b>Pilgrim</b><br><small>Brand workspace</small></div></div>
+</aside>
+<main><header><div class="brand">{{icon('layers')}} <b>GEO Intelligence</b><span class="muted"> / </span><span id="crumb" class="muted"></span></div>
+<div class="action"><button id="export">{{icon('export')}}Export CSV</button>
+{% if not offline %}<button id="run">{{icon('play')}}Run pipeline</button>{% else %}<small>Snapshot · {{data.executive.created if data.executive is defined else "Saved"}}</small>{% endif %}</div></header>
+<div class="wrap">
+<div id="home" class="page">
+<div class="hero">
+<div class="art" aria-hidden="true"><div class="halo"></div><div class="serum"></div></div>
+<div class="eyebrow">Hair care &nbsp; / &nbsp; India</div>
+<h1>Visibility overview</h1><p>Hair fall &amp; growth · Pilgrim vs. {{data.sov.brands|length-1}} competitors</p>
+<div class="flex">{{icon('calendar')}}<select aria-label="Overview measurement date" id="date"></select><select id="scope" aria-label="Overview model"><option value="">All models</option>{% for m in data.sov.models %}<option value="{{m}}">{{m.split(':')[0]|capitalize}}</option>{% endfor %}</select></div></div>
+<div class="grid">
+{% for title,ico,c,value,desc in [('Pilgrim visibility','eye','#00726c','—',''),('AI answers','star','#986000','—',''),('India suggestions','search','#007c89',india.rows|length,india.unique|string+' unique suggestions'),('Forum groups','chat','#bf572b',data.summary.question_groups,data.summary.signals|string+' discussions')] %}
+<div class="card"><div class="item">{{title}}<span class="icon" style="--c:{{c}}">{{icon(ico)}}</span></div><b id="k{{loop.index}}">{{value}}</b><small id="sub{{loop.index}}">{{desc}}</small></div>
+{% endfor %}</div>
+<div class="panels">
+<section id="overview"><div class="title"><h2>Brand visibility</h2><a href="#ai">View details →</a></div><p>Share of AI answers mentioning each brand</p>
+<div id="bars"></div>
+{% if data.advanced is defined %}<p><a href="#advanced">Explore product rankings across four categories →</a></p>{% endif %}<div class="insight">{{icon('star')}}<span id="lead"></span></div></section>
+<section><div class="title"><h2>India search mix</h2><a href="#india">Explore →</a></div><p>Suggestions from {{india.queries}} Google India queries</p>
+<div class="ring" id="ring"><div class="center"><b>{{india.rows|length}}</b><small>Suggestions</small></div></div>
+<div class="legend">{% for topic,n in india.topics.items() %}<button data-jump="{{topic}}"><span class="dot"></span>{{topic}} <b>{{n}}</b></button>{% endfor %}</div></section>
+</div>
+{% if data.opportunities %}<section style="margin-bottom:18px"><div class="title"><h2>Top content opportunities</h2><a href="#opportunities">View ranking →</a></div><p>Latest AI run · {{data.opportunities[0].run_date}} · Editorial score out of 100</p>
+{% for row in data.opportunities[:3] %}<div class="item" style="margin-top:12px"><span>{{loop.index}}. {{row.topic}}</span><b class="tag">{{row.score}}</b></div>{% endfor %}</section>{% endif %}
+<section><div class="title"><h2>Recurring forum questions</h2><a href="#forums">All questions →</a></div><p>Global discussions with more than one matching thread</p>
+<div class="scroll"><table><thead><tr><th>Question</th><th>Threads</th><th>Latest post</th><th>Sources</th></tr></thead>
+{% for q in data.questions if q.mentions>1 %}<tr><td>{{q.question}}</td><td><span class="tag">{{q.mentions}}</span></td><td>{{q.latest_date or 'Unknown'}}</td><td>{% for url in q.urls if url.startswith('https://') %}<a target="_blank" rel="noopener" href="{{url}}">#{{loop.index}} ↗</a>{% endfor %}</td></tr>{% else %}<tr><td colspan="4">No repeated questions yet.</td></tr>{% endfor %}</table></div></section></div>

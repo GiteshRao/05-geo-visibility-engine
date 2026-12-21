@@ -92,7 +92,7 @@ def _cluster(vectors: list, signals: list[Signal], threshold: float) -> list[Clu
 
 def _llm_label(examples: list[str]) -> str | None:
     settings = get_settings()
-    if not settings.has_openai:
+    if not settings.has_chat:
         return None
     prompt = (
         "These are real user posts about hair fall / hair growth. "
@@ -101,13 +101,14 @@ def _llm_label(examples: list[str]) -> str | None:
         + "\n".join(f"- {e[:180]}" for e in examples[:6])
     )
     try:
-        from openai import OpenAI
+        from app.llm.registry import chat_client, default_models
 
-        client = OpenAI(api_key=settings.openai_api_key)
+        model = default_models()[0] if settings.groq_api_key or settings.gemini_api_key else settings.openai_model_label
+        client, model = chat_client(model)
         response = client.chat.completions.create(
-            model=settings.openai_model_label,
+            model=model,
             temperature=0,
-            max_tokens=40,
+            max_tokens=512 if model.startswith("openai/gpt-oss") else 40,
             messages=[{"role": "user", "content": prompt}],
         )
         label = (response.choices[0].message.content or "").strip().strip('"')
@@ -126,16 +127,39 @@ def _representative(signal_members: list[Signal]) -> Signal:
     return max(signal_members, key=score)
 
 
+# Normalize common paraphrases before lexical clustering.
+TOPICS = (
+    (r"post ?partum|after pregnancy|after giving birth", "When does postpartum hair shedding settle?"),
+    (r"hard water", "Can hard water affect how my hair feels?"),
+    (r"shampoo.*dandruff|dandruff.*shampoo", "How do I choose a shampoo for a flaky scalp?"),
+    (r"conditioner.*thinning|thinning.*conditioner", "What should I look for in a conditioner for thinning hair?"),
+    (r"minoxidil.*(stops working|lose the effectiveness)", "Can minoxidil become less effective over time?"),
+    (r"minoxidil.*(liquid.*foam|foam.*liquid)", "How do liquid and foam minoxidil compare?"),
+)
+
+
+def forum_intent(title):
+    if "dilute" in title.lower():
+        return None
+    return next((label for pattern, label in TOPICS if re.search(pattern, title, re.I)), None)
+
+
 def build_groups(db: Session) -> dict:
     signals = list(
         db.scalars(select(Signal).where(Signal.is_question.is_(True))).all()
     )
+    if any(s.source == "tavily" for s in signals):
+        from app.collectors.tavily import relevant
+        signals = [s for s in signals if s.source == "tavily" and relevant(s.title)]
     if not signals:
         logger.warning("no question signals to group")
         return {"groups": 0, "signals": 0}
 
     settings = get_settings()
     texts = [_signal_text(signal) for signal in signals]
+    forum = signals[0].source == "tavily"
+    if forum:
+        texts = [forum_intent(t) or t for t in texts]
     vectors, kind = build_vectors(texts)
     threshold = (
         settings.group_dense_threshold
@@ -143,6 +167,8 @@ def build_groups(db: Session) -> dict:
         else settings.group_sparse_threshold
     )
 
+    if forum and kind == "sparse":
+        threshold = 0.75
     clusters = _cluster(vectors, signals, threshold)
     clusters.sort(key=lambda c: len(c.members), reverse=True)
 
@@ -163,10 +189,12 @@ def build_groups(db: Session) -> dict:
             suffix += 1
         used_ids.add(group_id)
 
-        if rank < LLM_LABEL_LIMIT:
+        if rank < LLM_LABEL_LIMIT and members[0].source != "tavily":
             canonical = _llm_label(member_texts)
         else:
             canonical = None
+        if forum:
+            canonical = forum_intent(members[0].title)
         if not canonical:
             canonical = (_representative(members).title or "").strip() or (
                 f"Questions about {', '.join(keywords[:3])}"
@@ -176,7 +204,7 @@ def build_groups(db: Session) -> dict:
         latest = max(dates) if dates else None
         first_seen = min(dates) if dates else None
         days_old = (now - latest).days if latest else 999
-        recency = 1.0 / (1.0 + max(days_old, 0) / 30.0)
+        recency = 1.0 / (1.0 + max(days_old, 0) / 30.0) if latest else 0.0
         mentions = len(members)
 
         rows.append(
@@ -188,7 +216,7 @@ def build_groups(db: Session) -> dict:
                 "first_seen": first_seen,
                 "latest_date": latest,
                 "recency_score": round(recency, 4),
-                "opportunity_score": round(mentions * recency, 4),
+                "opportunity_score": round(mentions * (1 + recency), 4),
                 "centroid": cluster.centroid if isinstance(cluster.centroid, list) else None,
                 "members": members,
             }

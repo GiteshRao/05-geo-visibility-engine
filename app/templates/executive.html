@@ -1,0 +1,50 @@
+{% set ex=data.executive %}
+<div class="page" id="executive" hidden>
+ <div class="title"><h1>Executive report</h1>
+ <a class="reportDownload" download="Pilgrim-GEO-Assessment.pdf" href="{{ 'Pilgrim-GEO-Assessment.pdf' if offline else '/api/assessment.pdf' }}">Download assessment PDF ↓</a></div>
+ <p>Hair fall &amp; growth · India · Report generated {{ex.created}}</p>
+ <section class="summaryLead"><div class="eyebrow">Haircare benchmark · {{ex.day or 'Pending'}}</div>
+ <h2>{{ex.lead}}</h2><p>{{ex.trend}}</p>
+ {% if ex.actions %}<p><strong>First priority</strong> · {{ex.actions[0].task}}</p>{% endif %}</section>
+ <div class="grid">
+ {% for title,value in [('Pilgrim mentions', (ex.own.hits|string+' / '+ex.total|string) if ex.own else 'Pending'),('Buyer questions',ex.questions),('Question groups shown',ex.groups),('Content drafts',ex.drafts)] %}
+ <div class="card"><small>{{title}}</small><b>{{value}}</b></div>
+ {% endfor %}
+ </div>
+ <div class="panels"><section>
+ <div class="title"><h2>Share of voice</h2><a href="#answers">Inspect answers →</a></div>
+ <p>Each answer can mention multiple brands. Change uses matching model and question pairs.</p>
+ <div class="scroll"><table><thead><tr><th>Brand</th><th>Mentions</th><th>Rate</th><th>Change</th></tr></thead>
+ <tbody>{% for b in ex.brands %}<tr><td>{{b.name}}</td><td>{{b.hits}} / {{ex.total}}</td><td>{{b.rate}}%</td><td>{{'%+g'|format(b.delta) ~ ' pp' if b.delta is not none else '—'}}</td></tr>{% endfor %}</tbody></table></div>
+ {% for m in ex.models %}<p>{{m.name}} · Pilgrim in {{m.hits}} / {{m.n}}</p>{% endfor %}
+ </section><section>
+ <div class="title"><h2>Source selection</h2><a href="#citations">Evidence →</a></div>
+ <p>Unaided responses · {% for name,count in ex.native %}{{name}} ({{count}}) {% else %}No source domains recorded{% endfor %}</p>
+ {% set cs=ex.citations %}
+ {% if cs.n %}<h3>Assisted run · {{cs.day}}</h3>
+ <p>Pilgrim pages were offered in {{cs.offered}} of {{cs.n}} answers and cited in {{cs.picked}}.</p>
+ <p>{{cs.matched}} of {{cs.links}} citations matched search excerpts. This checks wording only.</p>
+ {% for s in cs.sources %}<div class="item" style="margin-top:12px"><a target="_blank" rel="noopener noreferrer" href="{{s.url}}">{{s.site}} ↗</a><span class="tag">{{s.n}} matched</span></div>{% endfor %}
+ {% else %}<p>Waiting for assisted runs.</p>{% endif %}
+ </section></div>
+ <section><div class="title"><h2>What shoppers ask</h2><a href="#drafts">Review drafts →</a></div>
+ <p>Global forum evidence. Check older topics against current India search signals before publishing.</p>
+ {% for q in ex.topics %}<h3>{{q.question}}</h3>
+ <p>{{q.mentions}} mentions · Latest {{q.latest}} · <a href="{{q.url}}" target="_blank" rel="noopener noreferrer">{{q.site}} ↗</a></p>
+ <p>Draft · {{q.draft}}</p>{% else %}<p>No recurring groups with linked sources yet.</p>{% endfor %}
+ </section>
+ <section style="margin:18px 0"><div class="title"><h2>Publishing priorities</h2><a href="#actions">Manage actions →</a></div>
+ {% for a in ex.actions %}<h3>{{loop.index}}. {{a.topic}} <span class="tag">{{a.score}} / 100</span></h3>
+ <p>{{a.task}}</p><p>{{a.threads}} threads · {{a.suggestions}} India suggestions
+ {% if a.page %} · <a href="{{a.page.url}}" target="_blank" rel="noopener noreferrer">Review {{a.page.title}} ↗</a>{% endif %}</p>
+ {% else %}<p>Waiting for topic rankings.</p>{% endfor %}
+ <p class="insight">Record publication dates and compare the same buyer questions on the next weekly run. Check citations separately.</p></section>
+ <section><div class="title"><h2>Product discovery pilot</h2><a href="#advanced">Explore rankings →</a></div>
+ <p>{{ex.pilot.complete}} of {{ex.pilot.target}} questions complete across both models and modes. Results include partial questions. Branded prompts name Pilgrim directly.</p>
+ <div class="scroll"><table><thead><tr><th>Prompt</th><th>Mode</th><th>Pilgrim ranked</th><th>Rate</th></tr></thead>
+ {% for g in ex.pilot.groups %}<tr><td>{{g.segment}}</td><td>{{g.mode}}</td><td>{{g.hits}} / {{g.total}}</td><td>{{g.rate}}</td></tr>{% endfor %}</table></div>
+ <h3>Unbranded, unaided rankings</h3>
+ <div class="scroll"><table><thead><tr><th>Category</th><th>Most frequent</th><th>Appearances</th><th>Pilgrim</th></tr></thead>
+ {% for g in ex.pilot.categories %}<tr><td>{{g.category}}</td><td>{{g.leader}}</td><td>{{g.top}} / {{g.total}}</td><td>{{g.hits}}</td></tr>{% endfor %}</table></div>
+ </section>
+</div>

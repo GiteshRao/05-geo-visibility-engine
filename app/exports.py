@@ -60,16 +60,22 @@ def export_questions_csv(db: Session, path: Path | None = None, limit: int = 30)
     return path
 
 
-def export_share_of_voice_csv(db: Session, path: Path | None = None) -> Path:
-    path = path or (OUTPUT_DIR / "share_of_voice.csv")
-    path.parent.mkdir(parents=True, exist_ok=True)
-
+def measurement_rows(db: Session):
+    """Show demo measurements only until the first real measurement."""
     rows = db.scalars(
         select(ShareOfVoice).order_by(
             ShareOfVoice.run_date, ShareOfVoice.model, ShareOfVoice.brand
         )
     ).all()
 
+    return [row for row in rows if row.model != "offline-stub"] or rows
+
+
+def export_share_of_voice_csv(db: Session, path: Path | None = None) -> Path:
+    path = path or (OUTPUT_DIR / "share_of_voice.csv")
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    rows = measurement_rows(db)
     with path.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle)
         writer.writerow(["run_date", "model", "brand", "answers_mentioning", "total_questions"])
@@ -95,7 +101,12 @@ def export_content_drafts(db: Session, directory: Path | None = None) -> list[Pa
 
 
 def export_all(db: Session) -> dict[str, str]:
+    from app.pipeline.opportunities import rank, export_ranking
+
+    rows = rank(db, OUTPUT_DIR / "india_search.csv")
+    export_ranking(rows, OUTPUT_DIR / "opportunities.csv")
     return {
+        "opportunities": str(len(rows)),
         "questions.csv": str(export_questions_csv(db)),
         "share_of_voice.csv": str(export_share_of_voice_csv(db)),
         "content_drafts": str(len(export_content_drafts(db))),

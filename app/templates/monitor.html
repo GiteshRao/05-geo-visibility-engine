@@ -1,0 +1,18 @@
+<div class="page" hidden id="monitor">
+ <div class="title"><h1>Monitoring &amp; alerts</h1><select id="reportDay" aria-label="Report date"></select></div>
+ <p id="monitorStatus">Checking schedule…</p>
+ <div class="grid" id="reportStats"></div>
+ <section>
+  <div class="title"><h2>Alert inbox</h2><button id="ackAll">Mark visible as read</button></div>
+  <div class="flex"><select id="alertKind" aria-label="Alert type"><option value="">All types</option></select>
+  <label><input type="checkbox" id="onlyUnread"> Unread only</label></div>
+  <p id="alertNote" role="status"></p><div id="alertRows"></div>
+  <small>Read status is local to this browser. Movement alerts start at {{data.monitor.threshold}} percentage points. New pages are compared with the previous assisted run using excerpt matches.</small>
+ </section>
+ <div class="panels" style="margin-top:18px">
+  <section><h2>Weekly visibility</h2><p id="baseNote"></p>
+   <div style="overflow:auto"><table><thead><tr><th>Brand</th><th>Answers</th><th>Rate</th><th>Change</th></tr></thead><tbody id="reportBrands"></tbody></table></div>
+  </section>
+  <section><h2>Published content</h2><p>Latest Pilgrim mentions before and after marking an action Published. Same-day answers are excluded.</p><div id="publishedRows"></div><a href="#actions">Open Action Center →</a></section>
+ </div>
+</div>

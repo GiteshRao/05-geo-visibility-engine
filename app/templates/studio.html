@@ -1,0 +1,34 @@
+<div class="title"><div><h1>Content studio</h1><p>Build a brief from a ranked topic. Review every draft before publication.</p></div>
+{% if offline %}<span class="tag">Offline · local editing only</span>{% endif %}</div>
+<div class="studioGrid">
+<section>
+ <h2>Creative brief</h2>
+ <form id="brief">
+  <label>Opportunity<select id="briefTopic" required></select></label>
+  <div class="flex">
+   <label>Format<select id="briefFormat">{% for f in data.studio.formats %}<option>{{f}}</option>{% endfor %}</select></label>
+   <label>Tone<select id="briefTone"><option>Practical</option><option>Conversational</option><option>Professional</option></select></label>
+  </div>
+  <label>Pilgrim product<select id="briefProduct"></select></label>
+  <label>Writing model<select id="briefModel">{% for m in data.studio.models %}<option>{{m}}</option>{% endfor %}</select></label>
+  {% if data.studio.protected and not offline %}<label>Service key<input id="studioKey" type="password" autocomplete="off"></label><button type="button" id="unlock">Load library</button>{% endif %}
+  {% if not offline %}<button type="submit" id="generate">Generate draft →</button><small>Uses the selected provider and saves a new draft.</small>{% endif %}
+ </form>
+ <div id="briefInfo"></div>
+</section>
+<section>
+ <div class="title"><h2>Draft editor</h2><span id="wordCount" class="tag"></span></div>
+ <label>Open a draft<select id="library"></select></label>
+ <div id="origin" class="muted"></div>
+ <div class="flex"><button id="writeTab" aria-pressed="true">Markdown</button><button id="previewTab" aria-pressed="false">Preview</button></div>
+ <textarea aria-label="Markdown draft" id="editor" maxlength="30000" placeholder="Generate a draft or open an existing one."></textarea>
+ <div id="reading" hidden></div>
+ <div id="claimCheck"></div>
+ <div class="flex">
+ {% if not offline %}<button id="version">Save version</button>{% endif %}
+ <button id="downloadDraft">Download .md</button>
+ <button id="copyDraft">Copy</button></div>
+ <p id="studioStatus" role="status"></p>
+ <div id="studioEvidence"></div>
+</section>
+</div>

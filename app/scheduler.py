@@ -13,6 +13,7 @@ from datetime import datetime, timedelta, timezone
 from apscheduler.schedulers.background import BackgroundScheduler
 from sqlalchemy import func, select
 
+from app import monitor
 from app.config import get_settings
 from app.db import SessionLocal
 from app.models import Signal
@@ -21,12 +22,15 @@ from app.pipeline.run_all import run_full_pipeline
 logger = logging.getLogger(__name__)
 
 
-def _job() -> None:
+def _job(weekly=True) -> None:
     with SessionLocal() as db:
         try:
-            run_full_pipeline(db)
+            result = run_full_pipeline(db)
         except Exception:  # noqa: BLE001 - a failed run must not kill the scheduler
             logger.exception("scheduled pipeline run failed")
+            db.rollback()
+            result = {}
+        monitor.record(db, result, scheduled=weekly)
 
 
 def _is_empty() -> bool:
@@ -53,6 +57,7 @@ def start_scheduler() -> BackgroundScheduler:
             "date",
             run_date=datetime.now(timezone.utc) + timedelta(seconds=5),
             id="initial-pipeline",
+            kwargs={"weekly": False},
         )
         logger.info("empty database: queued an initial pipeline run")
 

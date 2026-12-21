@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 from app.config import get_settings
 from app.dashboard import router as dashboard_router
 from app.db import get_db, init_db
+from app.studio import router as studio_router
 from app.pipeline.run_all import run_full_pipeline
 from app.scheduler import start_scheduler
 
@@ -40,6 +41,7 @@ app = FastAPI(
     lifespan=lifespan,
 )
 app.include_router(dashboard_router)
+app.include_router(studio_router)
 
 
 @app.get("/health", tags=["ops"])
@@ -61,4 +63,7 @@ def trigger_run(
     """Run the full pipeline now (same work the weekly job does)."""
     if settings.service_api_key and x_api_key != settings.service_api_key:
         raise HTTPException(status_code=401, detail="invalid service api key")
-    return run_full_pipeline(db)
+    from app import monitor
+    result = run_full_pipeline(db)
+    monitor.record(db, result)
+    return result

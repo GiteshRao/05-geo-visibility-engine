@@ -1,0 +1,34 @@
+<div class="page" id="advanced" hidden>
+ <div class="title"><h1>Advanced visibility</h1><select id="advDate" aria-label="Ranking date"><option value="">First pass · all dates</option></select></div>
+ <p>India · Ranked product recommendations across {{data.advanced.catalog|length}} buyer questions. The <a href="#ai">original mention rate</a> stays separate.</p>
+ <p id="advProgress"></p>
+ <section style="margin-top:18px">
+  <div class="flex">
+   <select id="advSegment" aria-label="Brand prompting"><option>Unbranded</option><option>Branded</option></select>
+   <select id="advMode" aria-label="Search mode"><option>Unaided</option><option>Web-assisted</option></select>
+   <select id="advModel" aria-label="Ranking model"><option value="">All measured models</option></select>
+   <select id="advCategory" aria-label="Product category"><option value="">All categories</option></select>
+   <select id="advProduct" aria-label="Product type"><option value="">All product types</option></select>
+   <button id="advReset">Reset</button>
+  </div>
+  <p id="advCoverage" role="status"></p>
+  <details><summary>Method and coverage</summary>
+   <p>Each answer lists up to three products. A brand counts once per completed answer at its highest position. Empty lists count as completed. Failed requests are excluded. Rates pool all included answers. Model coverage can differ.</p>
+   <p>Unbranded prompts leave Pilgrim unnamed. Branded prompts ask about Pilgrim directly. Web-assisted rankings use Tavily excerpts. Links identify selected sources. Product names, opinions and claims are model output and require review.</p>
+   <p>Configured models · {{data.advanced.models|join(' · ') or 'None'}}</p>
+   <p>To run the first eight prompts locally, use <code>python -m app.pipeline.advanced --limit 8</code> and refresh.</p>
+  </details>
+ </section>
+ <div id="advStats" class="grid"></div>
+ <div class="panels">
+  <section><h2>Brand rankings</h2><p>Top ten by answer count, plus Pilgrim</p>
+   <div class="scroll"><table><thead><tr><th>Brand</th><th>Share</th><th>First</th><th>Mean rank</th></tr></thead><tbody id="advBrands"></tbody></table></div>
+  </section>
+  <section><h2>Pilgrim by category</h2><div class="scroll"><table><thead><tr><th>Category</th><th>Ranked</th><th>Share</th></tr></thead><tbody id="advGroups"></tbody></table></div>
+   <h2 style="margin-top:16px">Model assessments</h2><p id="advTone"></p></section>
+ </div>
+ <section><div class="title"><h2>Product evidence</h2><input type="search" id="advFind" aria-label="Search product evidence" placeholder="Brand, product or question"></div>
+ <p id="advCount"></p><div id="advEvidence" style="overflow-wrap:anywhere"></div><button id="advMore">Show more answers</button>
+ </section>
+ <section style="margin-top:18px"><details><summary id="advCatalog"></summary><ol id="advQuestions"></ol></details></section>
+</div>

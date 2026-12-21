@@ -9,12 +9,16 @@ services:
     envVars:
       - key: DATABASE_URL
         sync: false
-      - key: OPENAI_API_KEY
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
         sync: false
       - key: ENABLE_LIVE_SOURCES
-        value: "true"
+        value: "false"
       - key: RUN_ON_STARTUP
-        value: "true"
+        value: "false"
       - key: SERVICE_API_KEY
         sync: false
       - key: PYTHON_VERSION

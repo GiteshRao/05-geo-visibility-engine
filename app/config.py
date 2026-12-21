@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from functools import lru_cache
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -12,6 +13,18 @@ class Settings(BaseSettings):
 
     # Database
     database_url: str = "sqlite:///./geo.db"
+
+    gemini_api_key: str = ""
+    advanced_batch_size: int = Field(default=0, ge=0, le=240)
+    openrouter_api_key: str = ""
+    openrouter_model: str = ""
+    groq_api_key: str = ""
+    gemini_model: str = "gemini-3.1-flash-lite"
+    groq_model: str = "openai/gpt-oss-20b"
+
+    @property
+    def has_chat(self) -> bool:
+        return bool(self.groq_api_key or self.gemini_api_key or self.has_openai)
 
     # OpenAI
     openai_api_key: str = ""
@@ -32,9 +45,21 @@ class Settings(BaseSettings):
     reddit_user_agent: str = "geo-visibility-engine/0.1"
 
     # Sources
-    enable_live_sources: bool = True
+    firecrawl_api_key: str = ""
+    serpapi_api_key: str = ""
+    enable_citation_runs: bool = False
+    tavily_api_key: str = ""
+    enable_live_sources: bool = False
     pullpush_base_url: str = "https://api.pullpush.io"
     arctic_shift_base_url: str = "https://arctic-shift.photon-reddit.com"
+
+    alert_threshold_pp: float = Field(default=5, gt=0, le=100)
+    enable_email_reports: bool = False
+    smtp_host: str = ""
+    smtp_port: int = 587
+    smtp_user: str = ""
+    smtp_password: str = ""
+    report_to: str = ""
 
     # Scheduling
     run_hour_utc: int = 2

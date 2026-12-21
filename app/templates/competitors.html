@@ -1,0 +1,22 @@
+<div class="page" hidden id="competitors">
+ <div class="title"><div><h1>Competitor websites</h1><p>Hair care pages discovered on official brand sites. Counts reflect the indexed sample, not total inventory.</p></div></div>
+ <div id="webStats" class="grid"></div>
+ <section>
+  <div class="title"><h2>Topic coverage</h2><select id="webType" aria-label="Page type"><option value="">All page types</option><option>Product</option><option>Collection</option><option>Article</option></select></div>
+  <p>Choose a count to see its pages. Labels come from titles and URL keywords. One page can match several topics.</p>
+  <div id="gapBox" class="insight"></div>
+  <div class="scroll"><table id="matrix"></table></div>
+ </section>
+ <section id="webEvidence">
+  <div class="title"><h2>Page evidence</h2><button id="webReset">Reset filters</button></div>
+  <div class="flex">
+   <select id="webBrand" aria-label="Website brand"><option value="">All brands</option></select>
+   <select id="webTopic" aria-label="Website topic"><option value="">All topics</option></select>
+   <input id="webSearch" type="search" placeholder="Find a title or ingredient" aria-label="Search website pages">
+   <label><input type="checkbox" id="audited"> Inspected only</label>
+  </div>
+  <p id="webCount" role="status"></p>
+  <p>Spot checks look for FAQ headings and selected JSON-LD types on one product per brand. “Unchecked” includes pages we could not retrieve. Detection does not validate markup.</p>
+  <div class="scroll"><table><thead><tr><th>Page ↗</th><th>Brand</th><th>Type</th><th>FAQ heading</th><th>JSON-LD</th><th>Sampled</th></tr></thead><tbody id="webRows"></tbody></table></div>
+ </section>
+</div>

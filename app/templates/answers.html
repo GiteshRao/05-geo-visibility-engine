@@ -1,0 +1,29 @@
+<div class="page" hidden id="answers">
+ <div class="title"><div><h1>AI answer explorer</h1><p>Compare recorded responses to the same buyer question. Highlights show mentions, not endorsements.</p></div>
+ <select id="answerDate" aria-label="Answer date"></select></div>
+ <div class="grid" id="answerStats"></div>
+ <section>
+  <div class="flex">
+   <input type="search" id="answerSearch" aria-label="Search questions and answers" placeholder="Search questions and answers">
+   <select id="answerModel" aria-label="Answer model"><option value="">All models</option></select>
+   <select id="answerBrand" aria-label="Mentioned brand"><option value="">All brands</option></select>
+   <select id="answerIntent" aria-label="Question intent"><option value="">All intents</option></select>
+   <button id="clearAnswers">Reset</button>
+  </div>
+  <div class="flex" id="modes">
+   <button data-mode="all" aria-pressed="true">All answers</button>
+   <button data-mode="gap" aria-pressed="false">Competitors without Pilgrim</button>
+   <button data-mode="own" aria-pressed="false">Pilgrim mentioned</button>
+   <button data-mode="none" aria-pressed="false">No tracked brand</button>
+   <button data-mode="links" aria-pressed="false">With citations</button>
+  </div>
+  <div class="title"><small role="status" id="answerCount"></small><small>CSV includes all matching answers</small></div>
+ </section>
+ <div id="comparison">
+  <div class="title picker"><select id="questionPicker" aria-label="Buyer question"></select>
+   <div class="flex"><button id="prevQ" aria-label="Previous question">←</button><span id="position"></span><button id="nextQ" aria-label="Next question">→</button></div>
+  </div>
+  <div id="answerCards"></div>
+ </div>
+ <section id="noAnswers" hidden><h2>No matching answers</h2><p id="emptyAdvice"></p></section>
+</div>

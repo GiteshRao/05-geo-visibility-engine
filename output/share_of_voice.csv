@@ -1,7 +1,25 @@
 run_date,model,brand,answers_mentioning,total_questions
-2026-12-19,offline-stub,Mamaearth,14,25
-2026-12-19,offline-stub,Minimalist,15,25
-2026-12-19,offline-stub,Pilgrim,13,25
-2026-12-19,offline-stub,Plum,11,25
-2026-12-19,offline-stub,The Derma Co,10,25
-2026-12-19,offline-stub,WOW Skin Science,10,25
+2026-12-19,gemini:gemini-3.1-flash-lite,Mamaearth,16,25
+2026-12-19,gemini:gemini-3.1-flash-lite,Minimalist,5,25
+2026-12-19,gemini:gemini-3.1-flash-lite,Pilgrim,0,25
+2026-12-19,gemini:gemini-3.1-flash-lite,Plum,2,25
+2026-12-19,gemini:gemini-3.1-flash-lite,The Derma Co,1,25
+2026-12-19,gemini:gemini-3.1-flash-lite,WOW Skin Science,5,25
+2026-12-19,groq:openai/gpt-oss-20b,Mamaearth,7,25
+2026-12-19,groq:openai/gpt-oss-20b,Minimalist,0,25
+2026-12-19,groq:openai/gpt-oss-20b,Pilgrim,0,25
+2026-12-19,groq:openai/gpt-oss-20b,Plum,0,25
+2026-12-19,groq:openai/gpt-oss-20b,The Derma Co,0,25
+2026-12-19,groq:openai/gpt-oss-20b,WOW Skin Science,1,25
+2026-12-21,gemini:gemini-3.1-flash-lite,Mamaearth,15,25
+2026-12-21,gemini:gemini-3.1-flash-lite,Minimalist,5,25
+2026-12-21,gemini:gemini-3.1-flash-lite,Pilgrim,0,25
+2026-12-21,gemini:gemini-3.1-flash-lite,Plum,2,25
+2026-12-21,gemini:gemini-3.1-flash-lite,The Derma Co,1,25
+2026-12-21,gemini:gemini-3.1-flash-lite,WOW Skin Science,5,25
+2026-12-21,groq:openai/gpt-oss-20b,Mamaearth,9,25
+2026-12-21,groq:openai/gpt-oss-20b,Minimalist,0,25
+2026-12-21,groq:openai/gpt-oss-20b,Pilgrim,0,25
+2026-12-21,groq:openai/gpt-oss-20b,Plum,0,25
+2026-12-21,groq:openai/gpt-oss-20b,The Derma Co,0,25
+2026-12-21,groq:openai/gpt-oss-20b,WOW Skin Science,0,25

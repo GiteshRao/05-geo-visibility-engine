@@ -1,8 +1,5 @@
 """LLM provider registry: model adapters for share-of-voice measurement.
 
-Only OpenAI is wired live (that is the key we have). Gemini/Claude are a clear
-extension point: add one adapter class + one registry entry — nothing else changes.
-
 The prompt never names any brand, so measurement is not biased toward Pilgrim.
 """
 
@@ -118,14 +115,56 @@ class OfflineStubAdapter(BaseAdapter):
                 break
         text = (
             f"[offline-stub] Answer for: {question}. Commonly discussed options include "
-            f"{', '.join(picks)}. Configure OPENAI_API_KEY for real measurement."
+            f"{', '.join(picks)}. Configure a provider key for real measurement."
         )
         return AnswerResult(text=text, citations=[f"https://offline.invalid/{digest[:8]}"])
 
 
-def default_models() -> list[str]:
-    """Models measured by default: OpenAI pair when configured, else the stub."""
+def chat_client(model: str):
+    from openai import OpenAI
+
     settings = get_settings()
+    if model.startswith("openrouter:"):
+        url = "https://openrouter.ai/api/v1"
+        key = settings.openrouter_api_key
+    elif model.startswith("gemini:"):
+        url = "https://generativelanguage.googleapis.com/v1beta/openai/"
+        key = settings.gemini_api_key
+    elif model.startswith("groq:"):
+        url = "https://api.groq.com/openai/v1"
+        key = settings.groq_api_key
+    else:
+        return OpenAI(api_key=settings.openai_api_key), model
+    if not key:
+        raise ValueError("Missing provider key")
+    return OpenAI(api_key=key, base_url=url, timeout=30, max_retries=2), model.split(":", 1)[1]
+
+
+class CompatibleAdapter(BaseAdapter):
+    def __init__(self, model: str):
+        self.name = model
+
+    def answer(self, question: str) -> AnswerResult:
+        client, model = chat_client(self.name)
+        response = client.chat.completions.create(
+            model=model, temperature=0,
+            messages=[{"role": "user", "content": PROMPT_TEMPLATE.format(question=question)}],
+        )
+        text = (response.choices[0].message.content or "").strip()
+        if not text:
+            raise ValueError("Empty model answer")
+        return AnswerResult(text, _dedupe(_URL.findall(text)))
+
+
+def default_models() -> list[str]:
+    settings = get_settings()
+    models = []
+    if settings.groq_api_key:
+        models.append("groq:" + settings.groq_model)
+    if settings.gemini_api_key:
+        models.append("gemini:" + settings.gemini_model)
+    if models:
+        return models
     if not settings.has_openai:
         return ["offline-stub"]
     models = [settings.openai_model_sov]
@@ -140,4 +179,6 @@ def default_models() -> list[str]:
 def get_adapter(model: str) -> BaseAdapter:
     if model == "offline-stub":
         return OfflineStubAdapter()
+    if model.startswith(("groq:", "gemini:")):
+        return CompatibleAdapter(model)
     return OpenAIAdapter(model)

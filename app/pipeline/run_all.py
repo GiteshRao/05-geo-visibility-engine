@@ -12,6 +12,9 @@ from datetime import date
 from sqlalchemy.orm import Session
 
 from app.collectors.runner import collect_all
+from app.collectors.competitors import collect as collect_websites
+from app.config import get_settings
+from app.pipeline.citations import measure
 from app.exports import export_all
 from app.pipeline.content import build_content_drafts
 from app.pipeline.grouping import build_groups
@@ -26,10 +29,18 @@ def run_full_pipeline(db: Session) -> dict:
 
     result: dict = {"run_date": run_date}
     result["collect"] = collect_all(db)
+    result["websites"] = collect_websites()
     result["grouping"] = build_groups(db)
     result["sov"] = run_sov(db, run_date=run_date)
+    if get_settings().enable_citation_runs:
+        result["citations"] = measure()
+    if get_settings().advanced_batch_size:
+        from app.pipeline.advanced import measure as measure_products
+        result["advanced"] = measure_products(get_settings().advanced_batch_size)
     result["content"] = build_content_drafts(db)
     result["exports"] = export_all(db)
 
+    from app.dashboard import export_assessment
+    result["exports"]["assessment"] = export_assessment(db)
     logger.info("pipeline done %s", run_date)
     return result

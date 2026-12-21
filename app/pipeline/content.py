@@ -2,7 +2,7 @@
 
 The three best question groups become three publishable drafts (FAQ / blog /
 comparison). Every draft is passed through a medical-claim sanitiser so nothing
-reads as medical advice, and each cites the real Reddit threads it is built from.
+reads as medical advice, and each cites the public discussion titles and links it is built from.
 
 Runs with or without an OpenAI key: the LLM writes the draft when a key is set,
 otherwise a deterministic template grounded in the same real threads is used.
@@ -164,7 +164,7 @@ def _answer_for(text: str) -> str:
 def _group_summary(group: QuestionGroup) -> str:
     keywords = ", ".join((group.keywords or [])[:4]) or "hair fall and hair growth"
     return (
-        f"Across {group.mentions} recent threads the recurring themes were {keywords}. "
+        f"Across {group.mentions} threads the recurring themes were {keywords}. "
         "Here is what people asked and a clear, non-medical answer to each."
     )
 
@@ -188,7 +188,7 @@ def _offline_draft(group: QuestionGroup, sources: list[dict], fmt: str) -> str:
             lines += [
                 f"### {source['title']}",
                 _answer_for(source["title"]),
-                f"_Source: r/{source['subreddit']}_",
+                f"_Source: {source['subreddit'] or 'public forum'}_",
                 "",
             ]
     elif fmt == "blog":
@@ -197,7 +197,7 @@ def _offline_draft(group: QuestionGroup, sources: list[dict], fmt: str) -> str:
             "grounded explainer built from those threads — not a claims piece.",
             "",
             "## What people are really asking",
-            *[f"- {source['title']} _(r/{source['subreddit']})_" for source in sources],
+            *[f"- {source['title']} _({source['subreddit'] or 'public forum'})_" for source in sources],
             "",
             "## The grounded take",
             _group_summary(group),
@@ -233,7 +233,7 @@ def _offline_draft(group: QuestionGroup, sources: list[dict], fmt: str) -> str:
 
 def _llm_draft(group: QuestionGroup, sources: list[dict], fmt: str) -> str | None:
     settings = get_settings()
-    if not settings.has_openai:
+    if not settings.has_chat:
         return None
     threads = "\n".join(
         f"- {source['title']} ({source['url']})" for source in sources if source.get("url")
@@ -241,22 +241,30 @@ def _llm_draft(group: QuestionGroup, sources: list[dict], fmt: str) -> str | Non
     prompt = (
         f"Write a publishable {fmt} article in markdown for an Indian hair-care brand. "
         f"The headline should answer this real user question: \"{group.canonical_question}\".\n"
-        f"Ground it in these real Reddit threads (do not invent sources):\n{threads}\n\n"
+        f"Ground it in these public discussion titles and links (do not invent sources):\n{threads}\n\n"
         "Rules: no medical claims (never say a product cures, treats, heals or guarantees "
         "regrowth); no medical advice; suggest seeing a professional where relevant; end "
         "with a 'Sources' section listing the thread links. Output markdown only."
     )
     try:
-        from openai import OpenAI
+        from app.llm.registry import chat_client, default_models
 
-        client = OpenAI(api_key=settings.openai_api_key)
+        model = default_models()[0] if settings.groq_api_key or settings.gemini_api_key else settings.openai_model_content
+        client, model = chat_client(model)
         response = client.chat.completions.create(
-            model=settings.openai_model_content,
+            model=model,
             temperature=0.4,
             max_tokens=900,
             messages=[{"role": "user", "content": prompt}],
         )
-        return (response.choices[0].message.content or "").strip() or None
+        choice = response.choices[0]
+        if choice.finish_reason != "stop":
+            return None
+        body = (choice.message.content or "").strip()
+        missing = [s for s in sources if s.get("url") and s["url"] not in body]
+        if body and missing:
+            body += "\n\n## Source discussions\n\n" + _source_list_md(missing)
+        return body or None
     except Exception as exc:  # noqa: BLE001 - fall back to the template
         logger.warning("llm content failed, using template: %s", exc)
         return None

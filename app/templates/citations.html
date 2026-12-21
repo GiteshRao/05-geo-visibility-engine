@@ -1,0 +1,22 @@
+<div class="page" hidden id="citations">
+ <div class="title"><h1>Citation tracker</h1><select id="citeDay" aria-label="Measurement date"></select></div>
+ <p>Source-assisted answers use up to five Tavily search excerpts per question. These results are separate from AI visibility.</p>
+ <div class="flex">
+  <select id="citeModel" aria-label="Citation model"><option value="">All models</option></select>
+  <input id="citeQuery" type="search" placeholder="Search questions or domains" aria-label="Search questions or domains">
+  <select id="citeState" aria-label="Answer evidence"><option value="">All answers</option><option value="matched">Has a matched quote</option><option value="review">Needs review</option><option value="none">No usable links</option></select>
+  <button id="citeReset">Reset</button>
+ </div>
+ <div class="grid" id="citeStats" aria-live="polite"></div>
+ <div class="panels">
+  <section><h2>Official brand websites</h2><p>Answers where the site was offered, cited or cited with a matching quote.</p>
+   <div style="overflow:auto"><table><thead><tr><th>Brand</th><th>Offered</th><th>Cited</th><th>Matched</th></tr></thead><tbody id="citeBrands"></tbody></table></div>
+  </section>
+  <section><h2>Most cited domains</h2><p>Select a site to see answers citing it.</p>
+   <div style="overflow:auto;max-height:310px"><table><thead><tr><th>Domain</th><th>Cited</th><th>Matched</th></tr></thead><tbody id="citeSites"></tbody></table></div>
+  </section>
+ </div>
+ <section><h2>Answer evidence</h2>
+ <p>A match means 5–12 quoted words appeared in the search excerpt, ignoring case and spacing. Review the original page to check the claim. Filters and CSV include all links in each matching answer.</p>
+ <div id="citeRows" style="overflow-wrap:anywhere"></div></section>
+</div>

@@ -44,3 +44,28 @@ def test_share_of_voice_csv_schema(tmp_path) -> None:
     lines = path.read_text(encoding="utf-8").splitlines()
     assert lines[0] == "run_date,model,brand,answers_mentioning,total_questions"
     assert len(lines) == 1 + len(BRANDS)
+
+
+def test_provider_selection(monkeypatch):
+    from app.config import get_settings
+    from app.llm.registry import default_models, get_adapter, CompatibleAdapter
+
+    settings = get_settings()
+    monkeypatch.setattr(settings, "groq_api_key", "test")
+    monkeypatch.setattr(settings, "gemini_api_key", "test")
+    models = default_models()
+    assert models == ["groq:" + settings.groq_model, "gemini:" + settings.gemini_model]
+    assert all(isinstance(get_adapter(m), CompatibleAdapter) for m in models)
+
+
+def test_failed_calls_are_excluded(monkeypatch):
+    from app.llm.registry import OfflineStubAdapter
+
+    def fail(self, question):
+        raise RuntimeError("quota")
+
+    monkeypatch.setattr(OfflineStubAdapter, "answer", fail)
+    with SessionLocal() as db:
+        result = run_sov(db, models=[MODEL])
+        assert result["results"][MODEL]["total_questions"] == 0
+        assert not db.scalars(select(ShareOfVoice)).all()

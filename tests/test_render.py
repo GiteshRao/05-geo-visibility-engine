@@ -121,8 +121,23 @@ def test_archive_missing_does_not_erase_submission(monkeypatch):
     monkeypatch.setattr(weekly, "archive_state", "initial")
     def fail(*args, **kw):
         raise httpx.ReadTimeout("offline")
+    monkeypatch.setattr(weekly, "resolve_head", lambda: None)
     monkeypatch.setattr(weekly.httpx, "get", fail)
     with SessionLocal() as db:
         weekly.restore(db)
         assert weekly.archive_state == "unavailable"
         assert len(snapshot(db)["answers"]) == 100
+
+
+def test_github_api_limit_uses_git_ref(monkeypatch):
+    import httpx
+    from app import weekly
+    from types import SimpleNamespace
+    def limited(*args,**kwargs):
+        raise httpx.ReadTimeout("rate limited")
+    monkeypatch.setattr(weekly.httpx,"get",limited)
+    monkeypatch.setattr(weekly.subprocess,"run",lambda *a,**k: SimpleNamespace(
+        stdout="b"*40+"\trefs/heads/codex/weekly-data\n"))
+    assert weekly.resolve_head()=="b"*40
+    monkeypatch.setattr(weekly.subprocess,"run",lambda *a,**k: SimpleNamespace(stdout=""))
+    assert weekly.resolve_head() is None

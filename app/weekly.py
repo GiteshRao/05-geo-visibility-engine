@@ -3,6 +3,7 @@ import json
 import logging
 import os
 import re
+import subprocess
 from functools import lru_cache
 
 import httpx
@@ -52,25 +53,54 @@ def archive(db):
     return {"version": 1, "data": json.loads(export_public(db)), "history": monitor.history()}
 
 
+def resolve_head():
+    """Prefer the public GitHub API, then read the public Git ref directly."""
+    try:
+        response = httpx.get(f"https://api.github.com/repos/{REPO}/commits/{BRANCH}",
+                             params={"v": os.urandom(6).hex()}, timeout=5)
+        response.raise_for_status()
+        sha = response.json()["sha"]
+        if re.fullmatch("[0-9a-f]{40}", sha):
+            return sha
+    except (httpx.HTTPError,KeyError,ValueError):
+        LOG.warning("GitHub API unavailable, resolving public Git ref")
+    try:
+        proc = subprocess.run(["git", "ls-remote", "--refs",
+                               f"https://github.com/{REPO}.git", f"refs/heads/{BRANCH}"],
+                              timeout=7, capture_output=True, check=True, text=True,
+                              env={"PATH":os.environ.get("PATH",""),"GIT_TERMINAL_PROMPT":"0"})
+        sha = proc.stdout.partition("\t")[0]
+        if re.fullmatch("[0-9a-f]{40}", sha):
+            return sha
+    except (OSError,subprocess.SubprocessError):
+        LOG.warning("Git ref unavailable, reading public branch")
+    return None
+
+
+def download():
+    sha = resolve_head()
+    for ref in ([sha, BRANCH] if sha else [BRANCH]):
+        try:
+            response = httpx.get(f"https://raw.githubusercontent.com/{REPO}/{ref}/weekly.json",
+                                 params={"v":os.urandom(6).hex()}, timeout=10)
+            if response.status_code == 404 and ref == BRANCH and not sha:
+                return None, None
+            response.raise_for_status()
+            return response.json(), sha if ref == sha else None
+        except (httpx.HTTPError,ValueError):
+            if ref == BRANCH:
+                raise
+            LOG.warning("Commit download unavailable, reading public branch")
+
+
 def restore(db):
     global archive_state, archive_sha
     if hosted():
         try:
-            # Resolve the head first. The raw branch URL can serve the previous
-            # checkpoint for several minutes after a successful commit.
-            response = httpx.get(f"https://api.github.com/repos/{REPO}/commits/{BRANCH}",
-                                 params={"v": os.urandom(6).hex()}, timeout=8)
-            if response.status_code == 404:
+            payload, sha = download()
+            if payload is None:
                 archive_state = "initial"
             else:
-                response.raise_for_status()
-                sha = response.json()["sha"]
-                if not re.fullmatch("[0-9a-f]{40}", sha):
-                    raise ValueError("Unexpected checkpoint revision")
-                response = httpx.get(f"https://raw.githubusercontent.com/{REPO}/{sha}/weekly.json",
-                                     timeout=12)
-                response.raise_for_status()
-                payload = response.json()
                 if payload["version"] != 1 or not payload["data"]["ai_answers"]:
                     raise ValueError("Invalid archive")
                 history = payload["history"]

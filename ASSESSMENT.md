@@ -44,6 +44,10 @@ If asked about **Advanced visibility**, show the completion count. Branded promp
 | Citation evidence | [Linked pages](output/citations.csv) and the dashboard’s answer evidence | The unaided sample returned no source domains. |
 | Weekly operation | Scheduler and [two-week regression test](tests/test_assessment.py) | GitHub Actions triggers the hosted job and archives public measurements. The downloadable snapshot is static. |
 
+## Production verification
+
+The [commissioning workflow](https://github.com/GiteshRao/05-geo-visibility-engine/actions/runs/50781578087) archived a partial batch. One Groq answer needed a retry. After a Render restart, the [recovery workflow](https://github.com/GiteshRao/05-geo-visibility-engine/actions/runs/50782905265) completed all 50 answers and saved the [verified checkpoint](https://github.com/GiteshRao/05-geo-visibility-engine/commit/845f576d08f8e70c97ea21a1cf17ab6e16f9be09). Release pushes triggered both runs during setup. Regular runs now use the Monday schedule. The first calendar-triggered execution remains to be observed.
+
 ## Draft review
 
 The postpartum draft attributes its timeline to the [American Academy of Dermatology](https://www.aad.org/public/diseases/hair-loss/insider/new-moms) and avoids promising a product outcome. The shampoo guide points to [label and use guidance](https://www.aad.org/public/everyday-care/hair-scalp-care/scalp/treat-dandruff). The water comparison links to [NSF standards](https://www.nsf.org/consumer-resources/articles/standards-water-treatment-systems) and separates water-treatment claims from hair growth. The automated check flags selected risky phrases and missing thread links. It cannot certify medical accuracy or publication readiness.

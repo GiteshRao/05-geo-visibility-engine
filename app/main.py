@@ -57,6 +57,7 @@ def health() -> dict:
     from app.monitor import last_weekly
     return {
         "archive": weekly.archive_state,
+        "restored_commit": weekly.archive_sha,
         "weekly_revision": 2,
         "weekly": last_weekly(),
         "status": "ok",

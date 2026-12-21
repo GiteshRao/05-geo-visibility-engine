@@ -73,8 +73,15 @@ def test_weekly_round_trip(monkeypatch):
     Base.metadata.create_all(engine)
     monkeypatch.setattr(weekly, "hosted", lambda: True)
     monkeypatch.setattr(weekly, "archive_state", "initial")
-    monkeypatch.setattr(weekly.httpx, "get", lambda *a,**kw: SimpleNamespace(
-        status_code=200,raise_for_status=lambda:None,json=lambda:payload))
+    monkeypatch.setattr(weekly, "archive_sha", None)
+    def checkpoint(url, **kwargs):
+        if "api.github.com" in url:
+            response = {"sha":"a"*40}
+        else:
+            assert url.endswith("/" + "a"*40 + "/weekly.json")
+            response = payload
+        return SimpleNamespace(status_code=200,raise_for_status=lambda:None,json=lambda:response)
+    monkeypatch.setattr(weekly.httpx, "get", checkpoint)
     with SessionLocal() as db:
         weekly.restore(db)
         assert weekly.archive_state == "restored"

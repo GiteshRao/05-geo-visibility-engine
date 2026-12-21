@@ -2,6 +2,7 @@
 import json
 import logging
 import os
+import re
 from functools import lru_cache
 
 import httpx
@@ -19,6 +20,7 @@ AUD = "https://pilgrim-geo-visibility-veq6.onrender.com/weekly"
 WORKFLOW = f"{REPO}/.github/workflows/weekly.yml@{REF}"
 LOG = logging.getLogger(__name__)
 archive_state = "local"
+archive_sha = None
 
 
 def hosted():
@@ -42,7 +44,7 @@ def authorize(token):
         raise HTTPException(403, "Invalid workflow identity") from None
     if (claims.get("repository_id") != "1505187349" or claims.get("repository") != REPO
             or claims.get("workflow_ref") != WORKFLOW or claims.get("ref") != REF
-            or claims.get("event_name") not in {"schedule","workflow_dispatch","push"}):
+            or claims.get("event_name") not in {"schedule","workflow_dispatch"}):
         raise HTTPException(403, "Unauthorized workflow")
 
 
@@ -51,14 +53,22 @@ def archive(db):
 
 
 def restore(db):
-    global archive_state
+    global archive_state, archive_sha
     if hosted():
         try:
-            response = httpx.get(f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/weekly.json",
+            # Resolve the head first. The raw branch URL can serve the previous
+            # checkpoint for several minutes after a successful commit.
+            response = httpx.get(f"https://api.github.com/repos/{REPO}/commits/{BRANCH}",
                                  params={"v": os.urandom(6).hex()}, timeout=8)
             if response.status_code == 404:
                 archive_state = "initial"
             else:
+                response.raise_for_status()
+                sha = response.json()["sha"]
+                if not re.fullmatch("[0-9a-f]{40}", sha):
+                    raise ValueError("Unexpected checkpoint revision")
+                response = httpx.get(f"https://raw.githubusercontent.com/{REPO}/{sha}/weekly.json",
+                                     timeout=12)
                 response.raise_for_status()
                 payload = response.json()
                 if payload["version"] != 1 or not payload["data"]["ai_answers"]:
@@ -81,6 +91,7 @@ def restore(db):
                             last["excluded"] = len(excluded)
                     exports.OUTPUT_DIR.mkdir(exist_ok=True, parents=True)
                     (exports.OUTPUT_DIR/"monitor.json").write_text(json.dumps(history),encoding="utf8")
+                archive_sha = sha
                 archive_state = "restored"
                 return
         except Exception:

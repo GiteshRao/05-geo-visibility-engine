@@ -22,3 +22,27 @@ def test_fresh_assessment_service(monkeypatch):
         assert 'id="studioKey"' in page
         with SessionLocal() as db:
             assert not restore_empty(db)
+
+
+def test_background_progress_and_recovery(monkeypatch):
+    from app.pipeline.run_all import pipeline_lock
+    monkeypatch.setattr(settings, "service_api_key", "test")
+    headers = {"X-API-Key": "test"}
+    with TestClient(app) as c:
+        path = "/run?background=true"
+        assert c.post(path).status_code == 401
+        with pipeline_lock:
+            assert c.post(path, headers=headers).status_code == 409
+        assert c.get("/run/unknown").status_code == 404
+        def broken(*args):
+            raise RuntimeError("private failure")
+        with monkeypatch.context() as patch:
+            patch.setattr("app.main.run_full_pipeline", broken)
+            failed = c.post(path, headers=headers).json()["id"]
+            state = c.get("/run/" + failed).json()
+            assert state["status"] == "failed" and "private" not in str(state)
+        job = c.post(path, headers=headers).json()["id"]
+        state = c.get("/run/" + job).json()
+        assert state["status"] == "done"
+        assert state["fresh"] == state["expected"] > 0
+        assert state["retained"] == 0

@@ -3,7 +3,7 @@ let savedDrafts=[], currentDraft=null, busy=false;
 const editor=$('editor'), briefTopic=$('briefTopic'), formatField=$('briefFormat');
 const products=(data.websites||[]).filter(p=>p.brand==='Pilgrim'&&p.kind==='Product');
 const report=msg=>$('studioStatus').textContent=msg;
-const dirty=()=>editor.value!==(currentDraft?.markdown||'');
+const dirty=()=>editor.value!==(currentDraft?.markdown||'').replace(/\r\n?/g,'\n');
 const abandon=()=>!dirty()||confirm('Discard unsaved edits?');
 window.addEventListener('beforeunload',e=>{if(dirty()){e.preventDefault();e.returnValue=''}});
 function sourceLink(label,url){

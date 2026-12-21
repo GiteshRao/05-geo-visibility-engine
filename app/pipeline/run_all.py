@@ -7,6 +7,7 @@ of duplicating it. Used by the scheduler and the manual /run endpoint.
 from __future__ import annotations
 
 import logging
+from threading import Lock
 from datetime import date
 
 from sqlalchemy.orm import Session
@@ -23,21 +24,30 @@ from app.pipeline.sov import run_sov
 logger = logging.getLogger(__name__)
 
 
-def run_full_pipeline(db: Session) -> dict:
+pipeline_lock = Lock()
+
+
+def run_full_pipeline(db: Session, progress=lambda stage: None) -> dict:
     run_date = date.today().isoformat()
     logger.info("pipeline start %s", run_date)
 
     result: dict = {"run_date": run_date}
+    progress("Collecting signals")
     result["collect"] = collect_all(db)
+    progress("Checking competitors")
     result["websites"] = collect_websites()
+    progress("Grouping discussions")
     result["grouping"] = build_groups(db)
+    progress("Measuring AI answers")
     result["sov"] = run_sov(db, run_date=run_date)
     if get_settings().enable_citation_runs:
         result["citations"] = measure()
     if get_settings().advanced_batch_size:
         from app.pipeline.advanced import measure as measure_products
         result["advanced"] = measure_products(get_settings().advanced_batch_size)
+    progress("Preparing drafts")
     result["content"] = build_content_drafts(db)
+    progress("Exporting reports")
     result["exports"] = export_all(db)
 
     from app.dashboard import export_assessment

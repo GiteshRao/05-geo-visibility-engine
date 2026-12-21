@@ -17,12 +17,22 @@ from app import monitor
 from app.config import get_settings
 from app.db import SessionLocal
 from app.models import Signal
-from app.pipeline.run_all import run_full_pipeline
+from app.pipeline.run_all import pipeline_lock, run_full_pipeline
 
 logger = logging.getLogger(__name__)
 
 
 def _job(weekly=True) -> None:
+    if not pipeline_lock.acquire(blocking=False):
+        logger.info("Skipping scheduled run while pipeline is busy")
+        return
+    try:
+        _scheduled_run(weekly)
+    finally:
+        pipeline_lock.release()
+
+
+def _scheduled_run(weekly):
     with SessionLocal() as db:
         try:
             result = run_full_pipeline(db)

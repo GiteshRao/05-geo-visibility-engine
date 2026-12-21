@@ -81,30 +81,7 @@ function model(){
  chart();
 }
 $('model').onchange=model;$('day').onchange=chart;model();
-if($('run'))$('run').onclick=async()=>{
- if(!confirm('Run all collectors and AI measurements? This uses API credits and replaces today’s measurements and drafts.'))return;
- $('run').disabled=true;$('run').textContent='Running…';
- try{
-  const headers={};
-  if(data.studio.protected){
-   const key=$('studioKey')?.value;
-   if(!key){
-    $('run').disabled=false;$('run').textContent='Run pipeline';
-    location.hash='drafts';
-    alert('Enter the owner service key in Content Studio, then select Run pipeline again.');
-    $('studioKey')?.focus();
-    return;
-   }
-   headers['X-API-Key']=key;
-  }
-  let r=await fetch('/run',{method:'POST',headers});
-  if(!r.ok)throw Error('HTTP '+r.status);
-  const result=await r.json();
-  if(result.websites?.not_refreshed?.length)alert("Website data could not refresh for "+result.websites.not_refreshed.join(", "));
-  if(Object.values(result.collect?.enrichment||{}).includes(null))alert('A data provider failed. Previous results may still be shown.');
-  location.reload();
- }catch(e){alert('Run failed. '+e.message);$('run').disabled=false;$('run').textContent='Run pipeline'}
-};
+{% if not offline %}{% include 'pipeline.js' %}{% endif %}
 {% include 'answers.js' %}
 {% include 'citations.js' %}
 {% if data.advanced is defined %}{% include 'advanced.js' %}{% endif %}

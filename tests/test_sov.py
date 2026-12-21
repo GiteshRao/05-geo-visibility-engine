@@ -69,3 +69,29 @@ def test_failed_calls_are_excluded(monkeypatch):
         result = run_sov(db, models=[MODEL])
         assert result["results"][MODEL]["total_questions"] == 0
         assert not db.scalars(select(ShareOfVoice)).all()
+
+
+def test_retry_only_missing_and_keep_previous(monkeypatch):
+    from collections import Counter
+    from app.llm.registry import OfflineStubAdapter
+    original = OfflineStubAdapter.answer
+    calls = Counter()
+    monkeypatch.setattr("app.pipeline.sov.time.sleep", lambda _: None)
+    with SessionLocal() as db:
+        run_sov(db, models=[MODEL])
+        first, second = db.scalars(select(AiAnswer).order_by(AiAnswer.id)).fetchmany(2)
+        previous = first.answer_text
+
+        def intermittent(self, question):
+            calls[question] += 1
+            if question == first.question or (question == second.question and calls[question] == 1):
+                raise RuntimeError("quota")
+            return original(self, question)
+
+        monkeypatch.setattr(OfflineStubAdapter, "answer", intermittent)
+        result = run_sov(db, models=[MODEL])
+        row = result["results"][MODEL]
+        assert row["retained"] == 1 and row["fresh"] == result["questions"] - 1
+        assert sum(calls.values()) == result["questions"] + 2
+        assert first.answer_text == previous
+        assert all(s.total_questions == result["questions"] for s in db.scalars(select(ShareOfVoice)))

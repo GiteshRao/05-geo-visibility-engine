@@ -112,6 +112,8 @@ def record(db, result, scheduled=False):
     if not sov or not sov.get("results") or sov.get("models") == ["offline-stub"]:
         warn("No live visibility run completed. Check the pipeline and model settings.")
     for model, info in sov.get("results", {}).items():
+        if info.get("retained"):
+            warn(f"{model} returned {info['fresh']} fresh answers. Kept {info['retained']} earlier answers.")
         if info["total_questions"] < sov["questions"]:
             warn(f"{model} returned {info['total_questions']} of {sov['questions']} answers.")
     if cfg.enable_citation_runs and result.get("citations", {}).get("status") != "success":

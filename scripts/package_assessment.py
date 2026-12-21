@@ -28,7 +28,7 @@ def package():
     files = [Path(n) for n in names]
     for directory in ("app","scripts","tests"):
         files.extend(p for p in Path(directory).rglob("*") if p.is_file() and
-                     p.suffix in {".py",".ps1",".js",".cjs",".html",".css",".jsonl"} and "__pycache__" not in p.parts)
+                     p.suffix in {".py",".ps1",".js",".cjs",".html",".css",".jsonl",".json"} and "__pycache__" not in p.parts)
     files.extend(root/n for n in ("questions.csv","share_of_voice.csv","citations.csv",
                                   "competitors.csv","india_search.csv","opportunities.csv","citation_runs.json"))
     files.extend((root/"content").glob("*.md"))

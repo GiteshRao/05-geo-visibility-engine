@@ -18,6 +18,7 @@ _tmp = tempfile.NamedTemporaryFile(suffix=".db", delete=False)
 _tmp.close()
 os.environ["DATABASE_URL"] = f"sqlite:///{_tmp.name}"
 os.environ["ENABLE_LIVE_SOURCES"] = "false"  # deterministic: seed collector only
+os.environ["RESTORE_ASSESSMENT"] = "false"
 os.environ["RUN_ON_STARTUP"] = "false"  # no background pipeline jobs during tests
 
 

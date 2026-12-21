@@ -211,7 +211,7 @@ def snapshot(db: Session) -> dict:
                    "protected": bool(studio.get_settings().service_api_key)},
         "websites": competitors(),
         "india": india_search(),
-        "questions": _questions(db),
+        "questions": _questions(db, limit=10000),
         "sov": _sov(db),
         "sources": _sources(db),
         "drafts": _drafts(db),

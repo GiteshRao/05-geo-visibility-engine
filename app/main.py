@@ -25,7 +25,15 @@ _scheduler = None
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     global _scheduler
+    if settings.restore_assessment and not settings.service_api_key:
+        raise RuntimeError("Set SERVICE_API_KEY before hosting the assessment")
     init_db()
+    if settings.restore_assessment:
+        from app.assessment_seed import restore_empty
+        from app.db import SessionLocal
+        with SessionLocal() as db:
+            if restore_empty(db):
+                logger.info("Restored recorded assessment into empty SQLite database")
     _scheduler = start_scheduler()
     try:
         yield

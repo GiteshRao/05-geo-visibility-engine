@@ -1,14 +1,16 @@
 services:
   - type: web
-    name: geo-visibility-engine
+    name: pilgrim-geo-visibility
     runtime: python
     plan: free
-    buildCommand: pip install uv && uv sync --frozen
-    startCommand: uv run uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    buildCommand: pip install uv && uv sync --frozen --no-dev
+    startCommand: .venv/bin/uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     envVars:
       - key: DATABASE_URL
-        sync: false
+        value: "sqlite:///./geo.db"
+      - key: RESTORE_ASSESSMENT
+        value: "true"
       - key: TAVILY_API_KEY
         sync: false
       - key: GEMINI_API_KEY
@@ -20,6 +22,6 @@ services:
       - key: RUN_ON_STARTUP
         value: "false"
       - key: SERVICE_API_KEY
-        sync: false
+        generateValue: true
       - key: PYTHON_VERSION
         value: "3.12.7"

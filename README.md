@@ -89,6 +89,15 @@ FastAPI serves the dashboard. SQLAlchemy stores signals, groups and benchmark hi
 
 ### Deployment
 
+[Deploy the full application to Render](https://dashboard.render.com/blueprint/new?repo=https://github.com/GiteshRao/05-geo-visibility-engine)
+
+The free Blueprint sets RESTORE_ASSESSMENT=true and creates a service key. On an empty SQLite database it loads the assessment once. The snapshot excludes raw post bodies, author fields, private Studio drafts and credentials. The live dashboard serves the PDF and all recorded measurements on the same domain.
+
+Set Tavily, Gemini and Groq keys in Render. Add SERPAPI_API_KEY and FIRECRAWL_API_KEY for fresh search suggestions and date enrichment. The owner enters the generated SERVICE_API_KEY in Content Studio to run generation or the pipeline. Never share credentials with reviewers.
+
+Free services sleep after inactivity and the filesystem is temporary. Edits can disappear on restart or redeployment, and sleeping workers can miss scheduled runs. Keep the local collector as the durable source for this demo.
+
+
 For Railway Websites, run `./scripts/railway_site.ps1` in PowerShell to validate and stage the two-file website locally. Use `./scripts/railway_site.ps1 -Publish` to sign in and publish it publicly. Use `-Refresh -Publish` on the collector machine to publish new measurements later. Requires Node, npm and the project virtual environment. Only the dashboard and companion PDF are deployed. Anyone with the link can access all embedded answer data. The public site has no runtime API or background jobs. Keep the collector running separately.
 
 The review archive contains a read-only site with an index page and companion PDF. For a live server, use a single always-on worker, durable database and persistent output volume. Configure the secrets privately and restrict write endpoints before granting access. The Render blueprint is a starting configuration. A sleeping instance can miss scheduled jobs. Confirm /health and a second dated measurement before claiming unattended production operation.
